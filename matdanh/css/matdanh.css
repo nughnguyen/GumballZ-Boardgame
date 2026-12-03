@@ -1,0 +1,71 @@
+/* 🔍 Mật Danh – lưới 25 từ, 2 đội Đỏ / Xanh */
+.arena{max-width:860px;margin:0 auto;padding:10px 12px 28px}
+.topbar .round{font-size:15px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.team{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card)}
+.team.on{box-shadow:0 0 0 2px var(--ink,#4A3E5C) inset}
+.team.t-r.on{border-color:#D92632;background:#FFF0F0}
+.team.t-b.on{border-color:#2563EB;background:#EFF4FF}
+.team.t-a.on{border-color:#0E9F6E;background:#EBFBF3}
+.team b{font-size:15px}
+.team small{font-weight:700;color:var(--mut,#6b6480)}
+.team .mb{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:#f1edf7;font-size:13px;font-weight:800}
+.team .mb.spy{background:#FFE3A3}
+.clue-bar{min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;padding:8px 12px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:16px}
+.clue-bar .cl{font-weight:800}
+.clue-bar .cl.t-r{color:#D92632}
+.clue-bar .cl.t-b{color:#2563EB}
+.clue-bar b{font-size:20px}
+.clue-bar em{font-style:normal;font-weight:800;background:var(--ink,#4A3E5C);color:#fff;border-radius:999px;padding:1px 10px}
+.clue-bar small{color:var(--mut,#6b6480);font-weight:700}
+.clue-bar .sd{color:#D92632}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.wc{position:relative;min-height:64px;padding:8px 4px 6px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink,#4A3E5C);font:800 15px/1.25 Nunito,sans-serif;cursor:default;overflow:hidden;word-break:break-word}
+.wc span{position:relative;z-index:1}
+.wc.can{cursor:pointer}
+.wc.can:hover:not(.rev){border-color:var(--ink,#4A3E5C);transform:translateY(-1px)}
+.wc.mk{box-shadow:0 0 0 2px #FFB020}
+.wc .mks{position:absolute;left:4px;top:2px;display:flex;gap:2px;z-index:2}
+.wc .mks i{font-style:normal;font-size:11px;font-weight:800;background:#FFB020;color:#4A3E5C;border-radius:999px;width:17px;height:17px;line-height:17px;text-align:center}
+.wc .sn{position:absolute;right:4px;top:2px;font-size:11px;font-style:normal;z-index:2}
+.wc .bk{position:absolute;right:4px;bottom:2px;font-size:13px;font-style:normal;letter-spacing:1px;z-index:2}
+.wc.key::before{content:"";position:absolute;inset:0;opacity:.28}
+.wc.key.k-r::before{background:#FCA5A5}
+.wc.key.k-b::before{background:#93C5FD}
+.wc.key.k-n::before{background:#E7E0C8}
+.wc.key.k-x::before{background:#3f3f46}
+.wc.key.k-g::before{background:#86EFAC}
+.wc.rev{color:#fff;border-color:transparent}
+.wc.rev.k-r{background:#D92632}
+.wc.rev.k-b{background:#2563EB}
+.wc.rev.k-n{background:#C9BFA3;color:#4A3E5C}
+.wc.rev.k-x{background:#18181B}
+.wc.rev.k-g{background:#0E9F6E}
+.msg{min-height:24px;margin:10px 0 8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{flex:1 1 160px}
+.cf{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.cf input{flex:1 1 200px;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);font:800 16px Nunito,sans-serif;background:var(--card);color:var(--ink,#4A3E5C)}
+.cf .nums{display:flex;gap:4px;flex-wrap:wrap}
+.cf .nb{min-width:38px;min-height:48px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink,#4A3E5C);font:800 16px Nunito,sans-serif;cursor:pointer}
+.cf .nb.on{background:var(--ink,#4A3E5C);color:#fff}
+.clue-log{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:26px}
+.clue-log span{padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;background:#f1edf7}
+.clue-log span.t-r{background:#FFE1E1;color:#B91C1C}
+.clue-log span.t-b{background:#DBEAFE;color:#1D4ED8}
+.clue-log span.t-a,.clue-log span.t-b2{background:#D1FAE5;color:#047857}
+.keyinfo{margin-top:6px;font-size:13px;color:var(--mut,#6b6480)}
+.peek{border-style:dashed}
+.endcard{margin:14px 0;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:center;font-size:18px}
+.endcard b{font-size:22px}
+.endcard .t-r{color:#D92632}
+.endcard .t-b{color:#2563EB}
+.home-card .hero-cards{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.home-card .hero-cards .wc{flex:1;max-width:110px;min-height:56px;pointer-events:none;font-size:14px}
+@media (max-width:560px){
+  .grid{gap:6px}
+  .wc{min-height:56px;font-size:13px;padding:6px 2px 4px}
+  .teams{grid-template-columns:1fr 1fr;gap:6px}
+  .team b{font-size:13px}
+  .clue-bar{font-size:14px}
+}

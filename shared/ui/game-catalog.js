@@ -122,6 +122,12 @@ export const GAME_CATALOG = [
   { id: 'doandb', name: 'Đoán Dragon Ball', min: 1, max: 16, hasBot: true },
   { id: 'doanninja', name: 'Đoán Naruto', min: 1, max: 16, hasBot: true },
   { id: 'ghepnguyento', name: 'Ghép Nguyên Tố', min: 1, max: 16, hasBot: true },
+  { id: 'netrau', name: 'Né Trâu', min: 2, max: 10, hasBot: true },
+  { id: 'sansao', name: 'Săn Sao', min: 2, max: 5, hasBot: true },
+  { id: 'matdanh', name: 'Mật Danh', min: 2, max: 16, hasBot: true },
+  { id: 'boba', name: 'Bộ Ba', min: 3, max: 6, hasBot: true },
+  { id: 'baysac', name: 'Bảy Sắc', min: 2, max: 4, hasBot: true },
+  { id: 'noidoi', name: 'Bài Nói Dối', min: 2, max: 6, hasBot: true },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

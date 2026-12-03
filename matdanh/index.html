@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mật Danh online – đoán từ theo đội, 2–16 người | GumballZ Boardgame</title>
+<meta name="description" content="Mật Danh online: Chỉ huy gợi ý 1 từ, cả đội đoán mật danh trên bàn 25 từ. 2–16 người, chơi online qua mã phòng, đấu với máy hoặc chuyền tay nhau chơi chung 1 máy.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/matdanh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mật Danh online – đoán từ theo đội, 2–16 người | GumballZ Boardgame">
+<meta property="og:description" content="Chỉ huy gợi ý 1 từ, cả đội đoán mật danh trên bàn 25 từ – đụng sát thủ là thua ngay! 2–16 người, online qua mã phòng, đấu máy hoặc chuyền tay.">
+<meta property="og:url" content="https://gumballzgames.vercel.app/matdanh/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=7">
+<link rel="stylesheet" href="css/matdanh.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=23">
+<link rel="stylesheet" href="../shared/css/input-ui.css?v=1">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=8">
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=8"></script>
+<script src="../shared/ui/footer.js?v=29"></script>
+
+<!-- TRANG CHỦ -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero">
+      <svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><g stroke="#4A3E5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="52" width="52" height="52" rx="10" fill="#D92632"/><rect x="58" y="52" width="52" height="52" rx="10" fill="#2563EB"/><rect x="36" y="12" width="52" height="52" rx="10" fill="#FFE3A3"/><circle cx="62" cy="38" r="14" fill="none" stroke-width="5"/><path d="M72 48 L84 60" stroke-width="6"/><path d="M40 78 h20 M40 88 h14" stroke="#fff" stroke-width="4"/><path d="M84 78 h20 M84 88 h14" stroke="#fff" stroke-width="4"/></g></svg>
+    </div>
+    <h1 class="logo" translate="no">Mật <span>Danh</span></h1>
+    <p class="tag">Chỉ huy gợi ý 1 từ, cả đội đoán mật danh – đụng sát thủ là thua ngay! 🔍🕵️</p>
+    <div class="hero-cards" aria-hidden="true"><div class="wc rev k-r"><span>BIỂN</span></div><div class="wc rev k-b"><span>CÁ MẬP</span></div><div class="wc rev k-n"><span>SÓNG THẦN</span></div></div>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <div class="btn-col">
+      <button class="btn big pri" id="btn-create">✨ Tạo phòng online</button>
+      <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      <button class="btn big" id="btn-offline">🤖 Chơi với máy</button>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+    </div>
+    <p class="note">2–16 người · 2 đội Đỏ / Xanh hoặc hợp tác Duet · online, đấu máy hoặc chuyền tay.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🔍 Trên bàn có 25 từ. Mỗi đội có mật danh riêng – chỉ <b>Chỉ huy</b> 🎩 mới thấy bản đồ bí mật.</li>
+          <li>💬 Chỉ huy nói <b>1 từ gợi ý + 1 số</b> (VD: «biển 3»). Không được dùng từ đang trên bàn.</li>
+          <li>🎯 Đặc vụ đoán tối đa <b>số + 1</b> từ. Trúng từ đội mình thì đoán tiếp, dân thường / từ đội bạn thì hết lượt, <b>sát thủ 💀 thì thua ngay</b>.</li>
+          <li>🤝 2–3 người sẽ chơi kiểu <b>Hợp tác</b>: 2 phía cùng tìm đủ 15 từ xanh trong số lượt giới hạn.</li>
+        </ul>
+        <div id="opts"></div>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start">🔍 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <header class="topbar">
+    <button class="chip ic" id="btn-leave" title="Rời ván" aria-label="Rời ván">←</button>
+    <div class="round" id="round" aria-live="polite"></div>
+    <span class="sp"></span>
+    <div class="tools">
+      <span class="chip" id="timer" aria-live="polite"></span>
+      <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+      <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+    </div>
+  </header>
+  <div class="arena" id="arena">
+    <div class="teams" id="teams"></div>
+    <div class="clue-bar" id="clue"></div>
+    <div class="grid" id="grid"></div>
+    <div class="msg" id="msg"></div>
+    <div class="acts" id="acts"></div>
+    <div class="clue-log" id="log"></div>
+    <div class="keyinfo" id="keyinfo"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=54"></script>
+</body>
+</html>

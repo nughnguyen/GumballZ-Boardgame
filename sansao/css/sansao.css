@@ -1,0 +1,61 @@
+/* ⭐ Săn Sao – giao diện riêng (khung chung ở shared/ui/gamekit.css) */
+:root{--acc:#b45309;--acc2:#fbbf24;--bg:#fdf6ec;--line:#ead9bd}
+body{background:radial-gradient(900px 500px at 0 -10%,#ffe9a8 0,transparent 60%),radial-gradient(800px 520px at 100% 0,#ffe3c2 0,transparent 60%),var(--bg)}
+.home-card .hero{height:130px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:10px}
+.home-card .hero .dc{margin:0 -8px}
+.home-card .hero .h0{transform:rotate(-14deg) translateY(4px)}
+.home-card .hero .h1{transform:translateY(-8px)}
+.home-card .hero .h2{transform:rotate(14deg) translateY(4px)}
+#screen-game.active{display:flex;flex-direction:column;min-height:100dvh}
+.round{font:800 14.5px "Baloo 2",Nunito,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:42px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.arena{flex:1;display:flex;flex-direction:column;gap:8px;padding:2px 10px max(8px,env(safe-area-inset-bottom));width:100%;max-width:900px;margin:0 auto}
+/* lá 2 đầu số: số trên to, số dưới nhỏ ở góc đối diện, màu theo số trên */
+.dc{--w:clamp(46px,11vw,64px);width:var(--w);height:calc(var(--w) * 1.45);border-radius:calc(var(--w) * .12);flex:none;position:relative;background:linear-gradient(160deg,hsl(var(--h) 85% 62%),hsl(var(--h) 80% 48%));border:2px solid #2a2340;box-shadow:0 3px 0 #2a2340;color:#fff}
+.dc b{position:absolute;top:6%;left:0;right:0;text-align:center;font:800 calc(var(--w) * .52)/1 "Baloo 2",Nunito,sans-serif;text-shadow:0 2px 0 #0003}
+.dc i{position:absolute;bottom:5%;right:9%;font:800 calc(var(--w) * .26)/1 Nunito,sans-serif;font-style:normal;opacity:.85}
+.dc.sm{--w:34px}
+.dc.tb{--w:clamp(40px,9.5vw,56px)}
+.dc.gone{opacity:.25}
+.opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opp{background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 9px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font:800 13px Nunito,sans-serif;min-width:0}
+.opp .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.opp .sco{margin-left:auto;font:800 15px "Baloo 2",Nunito,sans-serif}
+.opp .st{display:flex;gap:8px;color:var(--muted);font-size:12px;width:100%}
+.opp.on{border-color:var(--acc);box-shadow:0 0 0 3px #b4530922}
+.opp.won{background:#fff4d6;border-color:#f1cf7a}
+.rdy{font-style:normal;color:var(--muted)}
+.rdy.ok{color:#12a66a}
+.stage{background:radial-gradient(ellipse at 50% 40%,#3a7d5c,#1d5c40);border-radius:22px;padding:12px 14px;box-shadow:inset 0 0 0 4px #ffffff1f;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.stage .own{color:#fff;font:800 14.5px Nunito,sans-serif}
+.stage .set{display:flex;align-items:center;gap:10px}
+.stage .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.stage .cards .dc{margin-left:calc(var(--w) * -.28)}
+.stage .cards .dc:first-child{margin-left:0}
+.sc-b{display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:52px;border-radius:12px;border:2px solid #2a2340;background:#ffd273;color:#2a2340;font:800 18px "Baloo 2",Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #2a2340}
+.sc-b small{font:800 11px Nunito,sans-serif}
+.msg{min-height:24px;text-align:center;font:800 15px Nunito,sans-serif}
+.msg small{color:var(--muted);font-weight:700}
+.msg .pk{margin-top:4px}
+.msg .lastm{margin-top:2px}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:46px}
+.acts .btn{flex:0 1 180px;min-height:46px}
+.score table{margin:0 auto;border-collapse:collapse;font:800 13.5px Nunito,sans-serif;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.score th,.score td{padding:5px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.score th:first-child,.score td:first-child{text-align:left}
+.hand{padding:10px 4px 4px;min-height:110px}
+.hand .row{display:flex;justify-content:safe center;align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px}
+.hand .row::-webkit-scrollbar{display:none}
+.hand .hc{--w:clamp(48px,12vw,66px);flex:none;background:none;border:0;padding:0;margin-left:calc(var(--w) * -.32);cursor:pointer;transition:transform .12s}
+.hand .hc:first-child{margin-left:0}
+.hand .hc .dc{--w:inherit}
+.hand .hc.sel{transform:translateY(-14px)}
+.hand .hc.sel .dc{box-shadow:0 0 0 3px #2a2340,0 10px 18px -8px #000a}
+.hand .hc.sel.ok .dc{box-shadow:0 0 0 3px #12a66a,0 10px 18px -8px #000a}
+.hand .hc.sel.weak .dc,.hand .hc.sel.bad .dc{box-shadow:0 0 0 3px #c9283f,0 10px 18px -8px #000a}
+.hand .row.hold .hc{opacity:.55}
+.holding{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:800 14px Nunito,sans-serif;margin-bottom:6px}
+.ins{flex:none;width:26px;height:calc(clamp(48px,12vw,66px) * 1.45);border-radius:10px;border:2px dashed #b45309;background:#fff7e0;color:#b45309;font:800 18px Nunito,sans-serif;cursor:pointer;align-self:center}
+.guide h3{font-size:17px;margin:12px 0 4px}
+.guide p,.guide li{font-size:15px}
+.guide ul{margin:0;padding-left:20px}
+@media (max-width:600px){.opps{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{padding:10px;border-radius:18px}}

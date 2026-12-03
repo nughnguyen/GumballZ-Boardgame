@@ -107,6 +107,12 @@ NAMES = {
     "doandb": "Đoán Dragon Ball",
     "doanninja": "Đoán Naruto",
     "ghepnguyento": "Ghép Nguyên Tố",
+    "netrau": "Né Trâu",
+    "sansao": "Săn Sao",
+    "matdanh": "Mật Danh",
+    "boba": "Bộ Ba",
+    "baysac": "Bảy Sắc",
+    "noidoi": "Bài Nói Dối",
 }
 
 # Illustration crop (x0, y0, x1, y1) inside the game's current og jpg.
@@ -177,6 +183,12 @@ CROPS = {
     "doandb": (60, 40, 620, 600),
     "doanninja": (60, 40, 620, 600),
     "ghepnguyento": (60, 40, 620, 600),
+    "netrau": (60, 40, 620, 600),
+    "sansao": (60, 40, 620, 600),
+    "matdanh": (60, 40, 620, 600),
+    "boba": (60, 40, 620, 600),
+    "baysac": (60, 40, 620, 600),
+    "noidoi": (60, 40, 620, 600),
     "covay": (700, 70, 1140, 565),
     "ranvathang": (725, 55, 1155, 520),
 }

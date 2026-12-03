@@ -1286,5 +1286,29 @@ export const TUT = {
  "ghepnguyento": {
   "name": "Ghép Nguyên Tố",
   "steps": []
+ },
+ "netrau": {
+  "name": "Né Trâu (6 nimmt!)",
+  "steps": []
+ },
+ "sansao": {
+  "name": "Săn Sao (SCOUT)",
+  "steps": []
+ },
+ "matdanh": {
+  "name": "Mật Danh",
+  "steps": []
+ },
+ "boba": {
+  "name": "Bộ Ba (Nana)",
+  "steps": []
+ },
+ "baysac": {
+  "name": "Bảy Sắc (Red7)",
+  "steps": []
+ },
+ "noidoi": {
+  "name": "Bài Nói Dối (Liar's Bar)",
+  "steps": []
  }
 };
