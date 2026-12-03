@@ -1270,5 +1270,21 @@ export const TUT = {
  "nganha": {
   "name": "Săn Thú Ngân Hà (Siêu Thú Ngân Hà)",
   "steps": []
+ },
+ "doanop": {
+  "name": "Đoán One Piece (Onepiecedle)",
+  "steps": []
+ },
+ "doandb": {
+  "name": "Đoán Dragon Ball (Dragonballdle)",
+  "steps": []
+ },
+ "doanninja": {
+  "name": "Đoán Naruto (Narutodle)",
+  "steps": []
+ },
+ "ghepnguyento": {
+  "name": "Ghép Nguyên Tố",
+  "steps": []
  }
 };
