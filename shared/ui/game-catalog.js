@@ -128,6 +128,12 @@ export const GAME_CATALOG = [
   { id: 'boba', name: 'Bộ Ba', min: 3, max: 6, hasBot: true },
   { id: 'baysac', name: 'Bảy Sắc', min: 2, max: 4, hasBot: true },
   { id: 'noidoi', name: 'Bài Nói Dối', min: 2, max: 6, hasBot: true },
+  { id: 'duongdua', name: 'Đường Đua Kỳ Ảo', min: 2, max: 5, hasBot: true },
+  { id: 'nayso', name: 'Nảy Số', min: 3, max: 8, hasBot: true },
+  { id: 'vuadaulau', name: 'Vua Đầu Lâu', min: 2, max: 8, hasBot: true },
+  { id: 'upmo', name: 'Úp Mở', min: 2, max: 5, hasBot: true },
+  { id: 'bangxx', name: 'CÀ ĐÙNG! Xúc Xắc', min: 4, max: 8, hasBot: true },
+  { id: 'bingo', name: 'Bingo Siêu Tốc', min: 1, max: 16, hasBot: true },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

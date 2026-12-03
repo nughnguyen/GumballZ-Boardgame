@@ -1310,5 +1310,29 @@ export const TUT = {
  "noidoi": {
   "name": "Bài Nói Dối (Liar's Bar)",
   "steps": []
+ },
+ "duongdua": {
+  "name": "Đường Đua Kỳ Ảo",
+  "steps": []
+ },
+ "nayso": {
+  "name": "Nảy Số (Blank Slate)",
+  "steps": []
+ },
+ "vuadaulau": {
+  "name": "Vua Đầu Lâu (Skull King)",
+  "steps": []
+ },
+ "upmo": {
+  "name": "Úp Mở (Cabo)",
+  "steps": []
+ },
+ "bangxx": {
+  "name": "CÀ ĐÙNG! Xúc Xắc (Bang! The Dice Game)",
+  "steps": []
+ },
+ "bingo": {
+  "name": "Bingo Siêu Tốc",
+  "steps": []
  }
 };

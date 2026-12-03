@@ -1,0 +1,92 @@
+/* 🎱 Bingo Siêu Tốc – giao diện riêng (khung chung ở shared/ui/gamekit.css) */
+:root{--acc:#7b5cff;--acc2:#ffb23d;--bg:#f2f0ff;--line:#ddd3f5}
+body{background:radial-gradient(900px 480px at 0 -10%,#ffd9c7 0,transparent 60%),radial-gradient(800px 520px at 100% 0,#c9b8ff 0,transparent 60%),var(--bg)}
+.home-card .hero{height:130px;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px}
+.hb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif;color:#fff;box-shadow:inset 0 -6px 0 #0002,0 10px 18px -10px #2a2340;animation:gk-bob 2.6s ease-in-out infinite}
+.hb.b{background:#4d8dff}.hb.i{background:#e0432f}.hb.n{background:#12a66a}.hb.g{background:#ff9f1c}.hb.o{background:#7b5cff}
+.hb:nth-child(2){animation-delay:.2s}.hb:nth-child(3){animation-delay:.4s;width:70px;height:70px;font-size:32px}.hb:nth-child(4){animation-delay:.6s}.hb:nth-child(5){animation-delay:.8s}
+#screen-game.active{display:flex;flex-direction:column;min-height:100dvh}
+.round{font:800 14.5px "Baloo 2",Nunito,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:42px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.arena{flex:1;display:flex;flex-direction:column;gap:10px;padding:2px 10px calc(86px + env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}
+/* máy rao số */
+.caller{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:10px 14px}
+.ballwrap{position:relative;flex:none;width:84px;height:84px}
+.ballwrap .ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ballwrap .ring circle{fill:none;stroke-width:6}
+.ballwrap .ring circle:first-child{stroke:#eee6ff}
+#ring{stroke:#7b5cff;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0}
+.ball{position:absolute;inset:9px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2340;background:radial-gradient(circle at 32% 28%,#fff 0 16%,#c9b8ff 17% 100%);box-shadow:inset 0 -7px 0 #0002,0 10px 20px -10px #2a2340}
+.ball i{font:800 13px "Baloo 2",sans-serif;font-style:normal;color:#7b5cff;line-height:1}
+.ball b{font:800 30px/1 "Baloo 2",sans-serif}
+.ball.pop{animation:bg-pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes bg-pop{from{transform:scale(.3) rotate(-40deg);opacity:0}}
+.cinfo{flex:1;min-width:0}
+.recent{display:flex;gap:5px;flex-wrap:wrap;min-height:30px}
+.recent i{flex:none;font:800 12px Nunito,sans-serif;font-style:normal;padding:3px 8px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.recent i.rb{background:#e3ecff;border-color:#b9ccff}.recent i.ri{background:#ffe3e0;border-color:#ffc4be}.recent i.rn{background:#ddf5e6;border-color:#a9e2c0}.recent i.rg{background:#fff3d6;border-color:#ffd98a}.recent i.ro{background:#efe8ff;border-color:#cdbcf7}
+.cmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font:800 13.5px Nunito,sans-serif;color:var(--muted)}
+.cmeta b{color:#2a2340}
+/* người chơi */
+.seats{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}.seats::-webkit-scrollbar{display:none}
+.seat{position:relative;flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font:800 13px Nunito,sans-serif}
+.seat small{color:var(--muted);font-weight:800}.seat.hot{border-color:#ff7a45;background:#fff1e6}.seat.hot small{color:#e0432f}.seat.win{border-color:#12a66a;background:#e6f8ee}.seat.away{opacity:.5}.seat.me{box-shadow:0 0 0 2px #2a234022}
+/* thẻ bingo */
+.cards{display:grid;gap:10px}
+.cards.n1{grid-template-columns:minmax(0,460px);justify-content:center}
+.cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.n3,.cards.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.cards.n3,.cards.n4{grid-template-columns:repeat(2,minmax(0,320px));justify-content:center}}
+.card{background:#fff;border:2.5px solid #7b5cff;border-radius:14px;padding:8px;box-shadow:0 14px 28px -22px #2a2340}
+.card.ready{border-color:#12a66a;box-shadow:0 0 0 3px #12a66a33,0 14px 28px -22px #2a2340}
+.card.won{border-color:#12a66a;background:#eefaf2}
+.card-head{display:flex;align-items:center;gap:2px;margin-bottom:6px}
+.card-head i{flex:1;text-align:center;font:800 15px "Baloo 2",sans-serif;font-style:normal;color:#fff;border-radius:6px;padding:2px 0}
+.card-head i.hb{background:#4d8dff}.card-head i.hi{background:#e0432f}.card-head i.hn{background:#12a66a}.card-head i.hg{background:#ff9f1c}.card-head i.ho{background:#7b5cff}
+.card-head b{margin-left:6px;font:800 13px Nunito,sans-serif;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.cell{position:relative;aspect-ratio:1;background:#f4f1ff;border:1.5px solid #e2d9fb;border-radius:8px;padding:0;display:grid;place-items:center;font:800 clamp(16px,5vw,24px)/1 "Baloo 2",Nunito,sans-serif;color:#2a2340;cursor:pointer}
+.cell span{pointer-events:none}
+.cell em{position:absolute;right:1px;top:0;font-size:11px;font-style:normal;pointer-events:none}
+.cell.free{background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8);border-color:#f0d98a;color:#b8860b;cursor:default}
+.cell.hot{animation:bg-hot 1s ease-in-out infinite}@keyframes bg-hot{50%{background:#fff0a0}}
+.cell.m{background:#7b5cff;color:#fff;border-color:#7b5cff}
+.cell.m::after{content:"";position:absolute;inset:14% 14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6,#fff0);box-shadow:inset 0 0 0 2.5px #ffffff88}
+.cell.pre{opacity:.75;border-style:dashed}
+.cell.w{background:#c8f5d8;border-color:#12a66a}
+.cell.no{animation:bg-no .3s}@keyframes bg-no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bingo-mini{width:100%;margin-top:8px;min-height:42px;font:800 17px "Baloo 2",sans-serif;letter-spacing:1px}
+.bingo-mini.go{animation:bg-go .7s ease-in-out infinite}@keyframes bg-go{50%{transform:scale(1.04);box-shadow:0 0 0 7px #7b5cff33}}
+/* thanh phép */
+.pbar{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px}
+.charge{flex:1;display:flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif}
+.charge .bar{flex:1;height:12px;border-radius:999px;background:#eee6ff;overflow:hidden}
+.charge .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb23d,#ff7a45);transition:width .3s}
+.pbar .pw{min-height:44px;font-size:15px}
+.pbar .pw.go{animation:bg-go .7s ease-in-out infinite}
+.x2{font:800 13px Nunito,sans-serif;color:#e0432f;white-space:nowrap}
+/* nhật ký */
+.feed{display:flex;flex-direction:column;gap:4px;font:700 13.5px/1.4 Nunito,sans-serif}
+.feed div{background:#fff9;border:1px solid var(--line);border-radius:10px;padding:5px 10px}
+/* nút dưới */
+.acts{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.acts .btn{min-height:56px;font-size:18px}
+.acts .bingo{flex:1;max-width:340px;font:800 26px "Baloo 2",sans-serif;letter-spacing:3px;background:linear-gradient(180deg,#8b6cff,#6a3df0);color:#fff;border-color:#6a3df0}
+.acts .bingo.go{animation:bg-go .7s ease-in-out infinite}
+/* màn nghỉ / kết quả */
+.brk{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.brk h2{margin:0 0 6px;font:800 22px "Baloo 2",sans-serif}
+.brk p{margin:6px 0;font-weight:700;color:var(--muted)}
+.buy{margin:10px 0}
+.buy b{display:block;margin-bottom:8px}
+.rank{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.rank li{display:flex;align-items:center;gap:8px;background:#f8f6ff;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font:800 14.5px Nunito,sans-serif}
+.rank li.me{border-color:#7b5cff;background:#efeaff}
+.rank .md{width:26px;text-align:center}
+.rank small{color:var(--muted)}
+.rank .sc{margin-left:auto;font:800 17px "Baloo 2",sans-serif}
+/* bảng số đã ra */
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.board i{font:800 13px Nunito,sans-serif;font-style:normal;padding:6px 2px;text-align:center;border-radius:8px;background:#f3ecdc;color:#b3a78c}
+.board i.on{background:#c9b8ff;color:#2a2340}.board i.last{background:#e0432f;color:#fff}
+.board i.bb.on{background:#c3d4ff}.board i.bi.on{background:#ffc9c4}.board i.bn.on{background:#b5e8c8}.board i.bg.on{background:#ffe1a1}.board i.bo.on{background:#d9ccff}
+.guide h3{font-size:17px;margin:12px 0 4px}.guide p,.guide li{font-size:15px}.guide ul{margin:0;padding-left:20px}
+@media (min-width:900px){.arena{max-width:680px}}

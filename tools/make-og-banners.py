@@ -113,6 +113,12 @@ NAMES = {
     "boba": "Bộ Ba",
     "baysac": "Bảy Sắc",
     "noidoi": "Bài Nói Dối",
+    "duongdua": "Đường Đua Kỳ Ảo",
+    "nayso": "Nảy Số",
+    "vuadaulau": "Vua Đầu Lâu",
+    "upmo": "Úp Mở",
+    "bangxx": "CÀ ĐÙNG! Xúc Xắc",
+    "bingo": "Bingo Siêu Tốc",
 }
 
 # Illustration crop (x0, y0, x1, y1) inside the game's current og jpg.
@@ -189,6 +195,12 @@ CROPS = {
     "boba": (60, 40, 620, 600),
     "baysac": (60, 40, 620, 600),
     "noidoi": (60, 40, 620, 600),
+    "duongdua": (60, 40, 620, 600),
+    "nayso": (60, 40, 620, 600),
+    "vuadaulau": (60, 40, 620, 600),
+    "upmo": (60, 40, 620, 600),
+    "bangxx": (60, 40, 620, 600),
+    "bingo": (60, 40, 620, 600),
     "covay": (700, 70, 1140, 565),
     "ranvathang": (725, 55, 1155, 520),
 }

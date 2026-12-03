@@ -1,0 +1,62 @@
+/* 🎲 Nảy Số – giao diện riêng (khung chung ở shared/ui/gamekit.css). Kiểu giấy ghi chú: vàng nắng, chữ to, thẻ lật bài nổi bật. */
+:root{--acc:#d9480f;--acc2:#0b7285;--bg:#fff8e7;--line:#f2d492;--paper:#fffdf4;--ink:#2a2340}
+body{background:radial-gradient(900px 480px at 0 -10%,#ffd8a8 0,transparent 60%),radial-gradient(800px 520px at 100% 0,#b2f2e5 0,transparent 60%),var(--bg)}
+.home-card .hero{height:96px;display:grid;place-items:center;margin-bottom:10px}
+.hero .demo{display:flex;align-items:center;gap:8px;font:800 18px Nunito,sans-serif;flex-wrap:wrap;justify-content:center}
+.hero .demo b{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink)}
+.hero .demo b i{font-style:normal;color:var(--acc)}
+#screen-game.active{display:flex;flex-direction:column;min-height:100dvh}
+.round{font:800 14.5px "Baloo 2",Nunito,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:42px;display:flex;align-items:center;white-space:nowrap}
+.arena{flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 12px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.seat{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:5px 9px;font:800 13.5px/1.2 Nunito,sans-serif;min-width:0}
+.seat .sc{flex:none;min-width:30px;text-align:center;background:#ffe8cc;border-radius:10px;font:800 16px "Baloo 2",Nunito,sans-serif;color:var(--acc);padding:2px 4px}
+.seat .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat small{display:block;color:#6b5f8a;font-size:12px}
+.seat.done{border-color:var(--acc2)}
+.seat.done .sc{background:#c3fae8;color:#087f5b}
+/* tấm thẻ gợi ý: giấy ghi chú vàng, chỗ trống tô màu */
+.card{position:relative;background:linear-gradient(180deg,#fff3bf,#ffe066);border:2.5px solid var(--ink);border-radius:20px;box-shadow:3px 3px 0 var(--ink);padding:18px 14px 14px;text-align:center}
+.card .lbl{font:800 12.5px Nunito,sans-serif;color:#7a5c00;text-transform:uppercase;letter-spacing:.08em}
+.card .w{font:800 clamp(34px,11vw,54px)/1.15 Nunito,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.card .w i{font-style:normal;color:var(--acc);text-decoration:underline wavy var(--acc2) 3px;text-underline-offset:.5em;text-decoration-skip-ink:none;padding-bottom:.28em;display:inline-block;line-height:1.25}
+.card .who{font:700 13.5px Nunito,sans-serif;color:#7a5c00;margin-top:4px}
+.card .clk{position:absolute;right:10px;top:8px;min-width:44px;font:800 20px "Baloo 2",Nunito,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:0 8px}
+.card .clk.low{background:#ffe1dc;color:#c42a1e;animation:ns-p .8s infinite}
+.card .bar{height:6px;border-radius:99px;background:#fff3bf;margin-top:12px;overflow:hidden;border:1px solid #e9c46a}
+.card .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px;transition:width .25s linear}
+.card.pop{animation:ns-pop .28s ease-out}
+.msg{min-height:40px;text-align:center;font:800 15px/1.35 Nunito,sans-serif;display:grid;place-items:center}
+.msg small{color:#6b5f8a;font-weight:700}
+.say{display:flex;align-items:stretch;gap:8px;background:#fff3bf;border:3px solid var(--ink);border-radius:18px;padding:6px;box-shadow:3px 3px 0 var(--ink)}
+.say input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;outline:0;font:800 22px Nunito,sans-serif;padding:12px 14px;background:#fff;color:var(--ink)}
+.say input::placeholder{color:#8b7e9e;font-weight:700}
+.say:focus-within{border-color:var(--acc);box-shadow:3px 3px 0 var(--ink),0 0 0 4px #d9480f33}
+.say input:focus{border-color:var(--acc)}
+.say .btn{flex:none;border-radius:12px;min-width:88px;min-height:60px;box-shadow:none;margin:0;font-size:20px}
+.say.off{opacity:.5;pointer-events:none}
+@media (max-width:420px){.say{gap:6px;padding:5px}.say input{font-size:20px;padding:11px 10px}.say .btn{min-width:76px;min-height:56px;font-size:18px}}
+/* kết quả lật bài: nhóm trùng nhau, +3 xanh lá, +1 vàng, +0 xám */
+.res .groups{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res .groups li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font:800 15px Nunito,sans-serif}
+.res .groups li .w{flex:none}
+.res .groups li .who{flex:1;min-width:0;color:#6b5f8a;font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .groups li.pair{border-color:#087f5b;background:#d3f9d8}
+.res .groups li.multi{border-color:#e67700;background:#ffec99}
+.res .groups li.solo{opacity:.65}
+.pts{flex:none;min-width:38px;text-align:center;border-radius:999px;padding:2px 8px;font:800 15px "Baloo 2",Nunito,sans-serif}
+.pts.p3{background:#087f5b;color:#fff}
+.pts.p1{background:#e67700;color:#fff}
+.pts.p0{background:#adb5bd;color:#fff}
+.res .none,.res .hints{text-align:center;margin-top:8px;font:700 13.5px Nunito,sans-serif;color:#6b5f8a}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.acts .btn{min-height:44px}
+@keyframes ns-p{50%{opacity:.5}}
+@keyframes ns-pop{0%{transform:scale(.94) rotate(-1deg)}60%{transform:scale(1.03) rotate(.5deg)}}
+@media (orientation:landscape) and (max-height:520px){.arena{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-content:start}.seats{grid-column:1/-1}.card{grid-row:2/5;align-self:start}.card .w{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.card.pop,.card .clk.low{animation:none}}
+
+/* ===== Neo-Brutalism GumballZ: CHỈ chrome ngoài – nền trang + khung hero màn chủ + viên lượt ở topbar. KHÔNG đụng bàn chơi/lá bài. ===== */
+body{background:radial-gradient(900px 480px at 0 -10%,#FFD8A866 0,transparent 60%),radial-gradient(800px 520px at 100% 0,#ABE0C666 0,transparent 60%),#FFF8EE}
+.home-card .hero{background:#FFD8A8;border:3px solid #4A3E5C;border-radius:16px;box-shadow:3px 3px 0 rgba(74,62,92,.13);box-sizing:border-box;padding:6px 4px}
+.round{border:2.5px solid #2a2340!important;box-shadow:3px 3px 0 rgba(42,35,64,.16)}
