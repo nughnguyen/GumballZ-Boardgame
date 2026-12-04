@@ -119,6 +119,11 @@ NAMES = {
     "upmo": "Úp Mở",
     "bangxx": "CÀ ĐÙNG! Xúc Xắc",
     "bingo": "Bingo Siêu Tốc",
+    "loandau": "Loạn Đấu Hầm Ngục",
+    "baityphu": "Bài Tỷ Phú",
+    "macarong": "Đêm Ma Cà Rồng",
+    "phoxucxac": "Phố Xúc Xắc",
+    "thapdongho": "Đêm Tháp Đồng Hồ",
 }
 
 # Illustration crop (x0, y0, x1, y1) inside the game's current og jpg.
@@ -201,6 +206,11 @@ CROPS = {
     "upmo": (60, 40, 620, 600),
     "bangxx": (60, 40, 620, 600),
     "bingo": (60, 40, 620, 600),
+    "loandau": (60, 40, 620, 600),
+    "baityphu": (60, 40, 620, 600),
+    "macarong": (60, 40, 620, 600),
+    "phoxucxac": (60, 40, 620, 600),
+    "thapdongho": (60, 40, 620, 600),
     "covay": (700, 70, 1140, 565),
     "ranvathang": (725, 55, 1155, 520),
 }

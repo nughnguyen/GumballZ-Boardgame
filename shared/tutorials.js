@@ -1334,5 +1334,25 @@ export const TUT = {
  "bingo": {
   "name": "Bingo Siêu Tốc",
   "steps": []
+ },
+ "loandau": {
+  "name": "Loạn Đấu Hầm Ngục",
+  "steps": []
+ },
+ "baityphu": {
+  "name": "Bài Tỷ Phú (Monopoly Deal)",
+  "steps": []
+ },
+ "macarong": {
+  "name": "Đêm Ma Cà Rồng (Dracula vs Van Helsing)",
+  "steps": []
+ },
+ "phoxucxac": {
+  "name": "Phố Xúc Xắc (Machi Koro 2)",
+  "steps": []
+ },
+ "thapdongho": {
+  "name": "Chơi Đêm Tháp Đồng Hồ (Blood on the Clocktower)",
+  "steps": []
  }
 };

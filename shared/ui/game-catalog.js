@@ -134,6 +134,11 @@ export const GAME_CATALOG = [
   { id: 'upmo', name: 'Úp Mở', min: 2, max: 5, hasBot: true },
   { id: 'bangxx', name: 'CÀ ĐÙNG! Xúc Xắc', min: 4, max: 8, hasBot: true },
   { id: 'bingo', name: 'Bingo Siêu Tốc', min: 1, max: 16, hasBot: true },
+  { id: 'loandau', name: 'Loạn Đấu Hầm Ngục', min: 2, max: 4, hasBot: true },
+  { id: 'baityphu', name: 'Bài Tỷ Phú', min: 2, max: 5, hasBot: true },
+  { id: 'macarong', name: 'Đêm Ma Cà Rồng', min: 2, max: 2, hasBot: true },
+  { id: 'phoxucxac', name: 'Phố Xúc Xắc', min: 2, max: 5, hasBot: true },
+  { id: 'thapdongho', name: 'Đêm Tháp Đồng Hồ', min: 5, max: 12, hasBot: true },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

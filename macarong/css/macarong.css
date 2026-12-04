@@ -1,0 +1,127 @@
+/* 🧛 Đêm Ma Cà Rồng – giao diện riêng (khung chung ở shared/ui/gamekit.css, lá bài tự vẽ bằng CSS) */
+:root{--acc:#8b1e3f;--acc2:#f5b301;--bg:#14092b;--line:#3d2b5c;--cw:clamp(52px,13vw,74px)}
+body{background:radial-gradient(900px 500px at 50% -10%,#3b1a63 0,transparent 60%),radial-gradient(700px 500px at 100% 110%,#5c1030 0,transparent 55%),var(--bg);color:#f3eaff}
+#screen-game.active{display:flex;flex-direction:column;min-height:100dvh;background:radial-gradient(900px 500px at 50% -10%,#3b1a63 0,transparent 60%),radial-gradient(700px 500px at 100% 110%,#5c1030 0,transparent 55%),#14092b;color:#f3eaff}
+#screen-game .topbar{background:transparent}
+.round{font:800 14.5px "Baloo 2",Nunito,sans-serif;background:#241640;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:42px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#ffe9a8}
+.arena{flex:1;display:flex;flex-direction:column;gap:8px;padding:2px 10px max(8px,env(safe-area-inset-bottom));width:100%;max-width:900px;margin:0 auto}
+.home-card .hero{height:140px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:56px;position:relative;overflow:hidden}
+.hero-moon{font-size:64px;filter:drop-shadow(0 0 18px #ffe9a8)}
+.hero-bat{font-size:30px;position:absolute;top:14px;animation:fly 5s ease-in-out infinite}
+.hero-bat.b1{left:18%}.hero-bat.b2{right:16%;animation-delay:1.2s}
+@keyframes fly{50%{transform:translateY(-10px) rotate(8deg)}}
+.hero-vs{font:800 22px "Bungee",sans-serif;color:#f5b301}
+
+/* lá bài */
+.cd{width:var(--cw);height:calc(var(--cw) * 1.4);border-radius:calc(var(--cw) * .12);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px #0006,inset 0 0 0 2px #ffffff55;user-select:none;position:relative}
+.cd b{font:800 calc(var(--cw) * .52)/1 "Baloo 2",Nunito,sans-serif;text-shadow:0 2px 0 #0003}
+.cd .gl{font-style:normal;font-size:calc(var(--cw) * .22);opacity:.9}
+.cd small{font:800 calc(var(--cw) * .15)/1.2 Nunito,sans-serif;opacity:.95}
+.cd u{text-decoration:none;font-size:calc(var(--cw) * .2);line-height:1}
+.cd.k0{background:linear-gradient(160deg,#ff5a4e,#b3122e)}
+.cd.k1{background:linear-gradient(160deg,#9b59d0,#5b2a86)}
+.cd.k2{background:linear-gradient(160deg,#3fbf5a,#146c2e)}
+.cd.k3{background:linear-gradient(160deg,#ffd93b,#d99a00);color:#4a3200}
+.cd.back{background:linear-gradient(160deg,#2c1b4d,#160a2e);box-shadow:0 4px 10px #0006,inset 0 0 0 2px #6b4fa155}
+.cd.back span{font-size:calc(var(--cw) * .4);filter:drop-shadow(0 0 6px #8b5cf6)}
+.cd.empty{background:transparent;box-shadow:none;border:2px dashed #ffffff33}
+.cd.seen{box-shadow:0 0 0 3px #ffd54a,0 0 14px #ffd54a88}
+.cd.peek{box-shadow:0 0 0 3px #4aa8ff,0 0 14px #4aa8ff88}
+.cd.peeked{box-shadow:0 0 0 3px #ff7ab8,0 0 14px #ff7ab888}
+.cd.a-draw{animation:dr .3s ease}
+.cd.a-drop{animation:dr .3s ease}
+@keyframes dr{0%{transform:translateY(-8px) scale(1.06)}100%{transform:none}}
+
+/* máu Dracula */
+.hpbar{display:flex;align-items:center;gap:10px;background:#241640;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;font:800 14px Nunito,sans-serif}
+.hpbar .lbl{white-space:nowrap}
+.hpbar .drops{flex:1;display:flex;gap:2px;justify-content:center;min-width:0}
+.hpbar .drop{font-size:17px;filter:grayscale(1) opacity(.35);transition:filter .3s}
+.hpbar .drop.on{filter:none}
+.hpbar .drop.drip{animation:drip 1s ease var(--t,0s) both}
+@keyframes drip{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}100%{transform:translateY(2px)}}
+.hpbar b{color:#ff5a7a;font-size:17px}
+
+/* bảng thứ hạng màu */
+.rankbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#1b0f33;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;font:800 13.5px Nunito,sans-serif}
+.rankbar .lbl{color:#cbb8f0;margin-right:2px}
+.rankbar em{font-style:normal;color:#8f7bbd}
+.rk{border-radius:999px;padding:3px 10px;background:#ffffff14;color:#e8ddff;white-space:nowrap}
+.rk.k0{background:#b3122e}.rk.k1{background:#5b2a86}.rk.k2{background:#146c2e}.rk.k3{background:#d99a00;color:#241a00}
+.rk.trump{box-shadow:0 0 0 2.5px #ffd54a,0 0 12px #ffd54a66;color:#fff}
+.rankbar.a-rank{animation:rk .5s ease}
+@keyframes rk{50%{transform:scale(1.03)}}
+
+/* tên người chơi */
+.plbl{display:flex;align-items:center;gap:8px;font:800 14.5px Nunito,sans-serif;min-width:0;flex-wrap:wrap}
+.plbl .nm,.plbl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plbl .role{border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
+.plbl .role.rd{background:#5c1030;color:#ffb3c6}
+.plbl .role.rv{background:#123a5c;color:#a8d8ff}
+.plbl small{color:#b9a8dd;font-weight:700}
+.plbl .tn{color:#ffd54a;animation:pk 1s ease-in-out infinite}
+@keyframes pk{50%{opacity:.5}}
+
+/* 5 cột khu phố */
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:#1e1038;border:1.5px solid var(--line);border-radius:16px;padding:8px 4px}
+.col.iwin{border-color:#12a66a;box-shadow:0 0 0 2px #12a66a44}
+.col.owin{border-color:#c9283f;box-shadow:0 0 0 2px #c9283f44}
+.slot{background:none;border:0;padding:0;cursor:default}
+.slot.can{cursor:pointer}
+.slot.can .cd{animation:pk 1s ease-in-out infinite}
+.slot.can .cd:hover{transform:translateY(-4px)}
+.slot.sel .cd{box-shadow:0 0 0 3px #4aa8ff,0 0 14px #4aa8ff88}
+.dist{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font:800 12.5px Nunito,sans-serif;color:#d9ccf5}
+.dist .dn{white-space:nowrap}
+.dist .toks{display:flex;gap:1px;font-size:15px}
+.dist .home{filter:grayscale(.4);opacity:.75}
+.dist .home.vh{filter:none;opacity:1}
+.dist .home.turn{animation:turn .6s ease}
+@keyframes turn{50%{transform:scale(1.5)}}
+.dist.hot .dn{color:#ff8fa8}
+.dist .rw{color:#ffd54a;white-space:nowrap}
+.hitfx{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:26px;z-index:2;pointer-events:none;animation:hit .9s ease both}
+@keyframes hit{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* chồng bài / chồng bỏ / lá vừa bốc */
+.piles{display:flex;justify-content:center;gap:14px;align-items:flex-start}
+.pile{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 12.5px Nunito,sans-serif;color:#cbb8f0;background:none;border:0;padding:0}
+.pile span{text-align:center}
+.pile.deck.can{cursor:pointer}
+.pile.deck.can .cd{animation:pk 1s ease-in-out infinite}
+.pile.hand.on .cd{box-shadow:0 0 0 3px #ffd54a,0 0 16px #ffd54a66}
+
+.msg{min-height:24px;text-align:center;font:800 15px Nunito,sans-serif}
+.msg small{color:#b9a8dd;font-weight:700}
+.msg .t0{color:#ff8a80}.msg .t1{color:#c99aff}.msg .t2{color:#7be495}.msg .t3{color:#ffd54a}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:46px;align-items:center}
+.acts .btn{flex:0 1 170px;min-height:46px}
+.acts small{color:#b9a8dd;font-weight:700}
+
+/* banner giữa màn */
+.mban{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%) scale(.9);z-index:60;background:#241640f2;border:2px solid #f5b301;border-radius:18px;padding:16px 22px;text-align:center;font:800 17px Nunito,sans-serif;color:#ffe9a8;box-shadow:0 12px 40px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw}
+.mban.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mban small{display:block;font-size:13.5px;color:#d9ccf5;margin-top:4px}
+.mban.night{border-color:#8b5cf6}
+.mban.end.d{border-color:#ff5a7a}
+.mban.end.v{border-color:#4aa8ff}
+
+.guide h3{font-size:17px;margin:12px 0 4px}
+.guide p,.guide li{font-size:15px}
+.guide ul{margin:0;padding-left:20px}
+.efx{list-style:none;padding:0;margin:8px 0}
+.efx li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.efx li b{display:inline-block;min-width:22px}
+
+#screen-game.shake{animation:shk .35s ease}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#screen-game.blood{box-shadow:inset 0 0 60px #c9283f55}
+body.is-d .round{border-color:#8b1e3f}
+@media (max-width:600px){
+  .cols{gap:4px}
+  .col{padding:6px 2px}
+  .dist .toks{font-size:12px}
+  .hpbar .drop{font-size:13px}
+  .hero-moon{font-size:48px}
+}
