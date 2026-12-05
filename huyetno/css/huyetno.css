@@ -1,0 +1,86 @@
+/* ⚔️ Huyết Nộ Viking – giao diện riêng (khung chung ở shared/ui/gamekit.css). Đá lạnh phương Bắc + đỏ máu. */
+:root{--acc:#b91c1c;--acc2:#f59e0b;--bg:#f3efe6;--line:#d9cfbd;--ink:#2a2340}
+body{background:radial-gradient(900px 520px at 0 -10%,#c9dbe8 0,transparent 60%),radial-gradient(800px 520px at 100% 0,#f0d9b5 0,transparent 60%),var(--bg)}
+.home-card .hero{height:150px;display:grid;place-items:center;margin-bottom:6px}
+.hero .hw{font-size:96px;line-height:1;filter:drop-shadow(0 8px 10px rgba(42,35,64,.25))}
+#screen-game{background:linear-gradient(#1b2533,#26323f 300px,#2b2420);color:#f3efe6;min-height:100dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#screen-game .topbar{background:#0f1620cc;backdrop-filter:blur(4px)}
+#screen-game .topbar .round{color:#fff;font:800 15px "Baloo 2",Nunito,sans-serif;white-space:nowrap}
+.arena{display:grid;gap:10px;padding:8px max(10px,env(safe-area-inset-left)) 0 max(10px,env(safe-area-inset-right));max-width:1200px;margin:0 auto}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pl{background:#f6f1e6;color:var(--ink);border-radius:14px;padding:6px 8px;border-left:5px solid var(--c,#999);box-shadow:0 6px 14px -8px #000;min-width:0}
+.pl.cur{outline:3px solid var(--acc2);outline-offset:1px}
+.pl.passed{opacity:.6}
+.pt{display:flex;align-items:center;gap:5px;font:800 14px "Baloo 2",Nunito,sans-serif;min-width:0}
+.pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pt .gl{margin-left:auto;font-size:15px;color:#92400e;white-space:nowrap}
+.ps{display:flex;flex-wrap:wrap;gap:2px 8px;font:700 12px Nunito,sans-serif;color:#4b4166}
+.pu{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.pu i{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px var(--k,#999);font-size:11px;font-weight:800;padding:0 3px;cursor:default}
+.pp{font:700 12px Nunito,sans-serif;color:#6b5f80}
+.mapcol{position:relative}
+.board{width:100%;max-width:min(100%,560px);margin:0 auto;aspect-ratio:1}
+.map{width:100%;height:100%;display:block;user-select:none}
+.map .pv{cursor:pointer}
+.map .pv circle{transition:filter .2s}
+.map .pv.hi circle{filter:brightness(1.12) drop-shadow(0 0 10px #ffd34d);stroke:#ffd34d!important;stroke-width:5!important}
+.map .pv.hi{animation:hn-glow 1.1s ease-in-out infinite}
+@keyframes hn-glow{50%{opacity:.82}}
+.map .fj{cursor:pointer}
+.map .fjw{fill:#5fc3e61f;stroke:none}
+.map .fjb{fill:none;stroke:#e8f7ff8c;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 7}
+.map .pn{font:800 15px "Baloo 2",Nunito,sans-serif;text-anchor:middle;fill:#4a2c10}
+.map .pn.yn{fill:#1f3d12;font-size:17px;paint-order:stroke;stroke:#e8f5c8;stroke-width:5px}
+.map .pr{font:800 12px Nunito,sans-serif;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#2a1608aa;stroke-width:4px}
+.map .dead .pn{fill:#fca5a5}
+.map .tkt{font-size:15px;text-anchor:middle;fill:#fff}
+.map .ygt{font-size:26px;text-anchor:middle}
+.map .dd{font-size:34px;text-anchor:middle}
+.map .fgt{text-anchor:middle;fill:#fff}
+.doom{margin:4px 0 0;text-align:center;font:700 13px Nunito,sans-serif;color:#fca5a5}
+.bbox{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;background:#1b1410f2;color:#fff;border:2px solid var(--acc2);border-radius:18px;padding:10px 14px;min-width:220px;max-width:92%;text-align:center;transition:.25s;box-shadow:0 18px 40px #000a;z-index:5}
+.bbox.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.bbox b{font:800 20px "Baloo 2",Nunito,sans-serif;color:#fcd34d}
+.bbox table{width:100%;margin:6px 0;border-collapse:collapse;font:700 13px Nunito,sans-serif}
+.bbox td{padding:3px 4px;border-top:1px solid #fff2;text-align:left}
+.bbox td:last-child{text-align:right}
+.bbox tr.w td{color:#fcd34d}
+.bbox small{font:700 13px Nunito,sans-serif;display:block}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel2{position:relative;background:#f6f1e6;color:var(--ink);border-radius:16px;padding:10px;box-shadow:0 8px 20px -10px #000}
+.panel2 .q,.panel2 .tick{font:700 14px/1.35 Nunito,sans-serif}
+.panel2 .tick{color:#4b4166}
+.panel2 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.panel2 .btn{min-height:40px;padding:4px 14px;font-size:15px}
+.panel2 .btn.ch{background:#fff}
+.panel2 .btn.ch.on{background:#2a2340;color:#fff;border-color:#2a2340}
+.panel2 .btn small{opacity:.75;font-size:12px}
+.panel2 .btn:disabled{opacity:.45}
+.bp{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--c,#999);margin:2px 2px 0 0;font:700 12px Nunito,sans-serif}
+.hand h4{margin:2px 0 4px;font:800 13px Nunito,sans-serif;color:#e5dccb}
+.cards{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.bc{flex:none;width:128px;min-height:160px;padding:0;border:0;border-radius:14px;background:#fbf6ea;color:var(--ink);display:flex;flex-direction:column;align-items:stretch;text-align:left;box-shadow:inset 0 0 0 3px var(--k,#8a5a2b),0 8px 14px -8px #000;overflow:hidden;cursor:pointer;transition:transform .15s;font-family:Nunito,sans-serif}
+.bc:hover{transform:translateY(-4px)}
+.bc.sel{box-shadow:inset 0 0 0 3px var(--k,#8a5a2b),0 0 0 3px var(--acc2),0 8px 14px -8px #000}
+.bc .kh{display:flex;justify-content:space-between;gap:4px;padding:7px 8px 3px;font:800 13px/1.2 "Baloo 2",Nunito,sans-serif}
+.bc .kh span{white-space:nowrap}
+.bc .kt{padding:0 8px;font:800 11px Nunito,sans-serif;color:#7c3aed;text-transform:uppercase}
+.bc .ke{padding:4px 8px 8px;font:700 12px/1.35 Nunito,sans-serif;color:#4b4166;flex:1}
+.bc .kc{padding:0 8px 8px;font:800 13px Nunito,sans-serif;color:#92400e}
+.bc.t-B{--k:#c22e1f}.bc.t-Q{--k:#7b4fd0}.bc.t-U{--k:#2e8b57}
+.log{list-style:none;margin:0;padding:0 2px;display:flex;flex-direction:column;gap:2px;max-height:150px;overflow:auto}
+.log li{font:700 12.5px/1.4 Nunito,sans-serif;color:#cfc6b8}
+.log li b{color:#fcd34d}
+.res{width:100%;border-collapse:collapse;font:700 13px Nunito,sans-serif}
+.res th,.res td{padding:5px 6px;border-bottom:1px solid #ddd;text-align:right}
+.res th:first-child,.res td:first-child{text-align:left}
+.res tr.win td{background:#fff7e0}
+.guide h3{margin:12px 0 4px}
+.guide ul{margin:4px 0;padding-left:20px}
+.guide li{margin:3px 0}
+@media (min-width:900px){
+  .arena{grid-template-columns:340px 1fr 360px;align-items:start}
+  .players{grid-template-columns:1fr}
+  .mapcol{order:2}
+  .side{order:3}
+}

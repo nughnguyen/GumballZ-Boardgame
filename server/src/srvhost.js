@@ -76,6 +76,11 @@ import { DEF as D_baityphu } from '../../baityphu/js/def.js';
 import { DEF as D_macarong } from '../../macarong/js/def.js';
 import { DEF as D_phoxucxac } from '../../phoxucxac/js/def.js';
 import { DEF as D_thapdongho } from '../../thapdongho/js/def.js';
+import { DEF as D_kyquan } from '../../kyquan/js/def.js';
+import { DEF as D_huyetno } from '../../huyetno/js/def.js';
+import { DEF as D_haitac } from '../../haitac/js/def.js';
+import { DEF as D_phetich } from '../../phetich/js/def.js';
+import { DEF as D_phaan } from '../../phaan/js/def.js';
 import { setDict as noituDict, addWords as noituAdd, norm as noituNorm } from '../../noitu/js/engine.js';
 import noituW1 from '../../noitu/words.txt';
 import noituW2 from '../../noitu/words-wikt.txt';
@@ -213,7 +218,7 @@ export function makeSimpleHost(cfg, env) {
 }
 
 /* game nhỏ dùng khung chung (shared/net/simplenet.js): luật khai báo ở <game>/js/def.js */
-const SIMPLE = { baitan: D_baitan, cholon: D_cholon, loto: D_loto, tala: D_tala, thathaythach: D_thathaythach, tusac: D_tusac, sam: D_sam, baucua: D_baucua, noitu: D_noitu, xuyenviet: D_xuyenviet, khaihoang: D_khaihoang, daochinh: D_daochinh, cuuho: D_cuuho, xiecthu: D_xiecthu, dovui: D_dovui, hoisanquai: D_hoisanquai, lansau: D_lansau, vuatiengviet: D_vuatiengviet, doannhac: D_doannhac, honkem: D_honkem, nganha: D_nganha, doanop: D_doanop, doandb: D_doandb, doanninja: D_doanninja, ghepnguyento: D_ghepnguyento, netrau: D_netrau, sansao: D_sansao, matdanh: D_matdanh, boba: D_boba, baysac: D_baysac, noidoi: D_noidoi, nayso: D_nayso, vuadaulau: D_vuadaulau, upmo: D_upmo, bangxx: D_bangxx, bingo: D_bingo, loandau: D_loandau, baityphu: D_baityphu, macarong: D_macarong, phoxucxac: D_phoxucxac, thapdongho: D_thapdongho };
+const SIMPLE = { baitan: D_baitan, cholon: D_cholon, loto: D_loto, tala: D_tala, thathaythach: D_thathaythach, tusac: D_tusac, sam: D_sam, baucua: D_baucua, noitu: D_noitu, xuyenviet: D_xuyenviet, khaihoang: D_khaihoang, daochinh: D_daochinh, cuuho: D_cuuho, xiecthu: D_xiecthu, dovui: D_dovui, hoisanquai: D_hoisanquai, lansau: D_lansau, vuatiengviet: D_vuatiengviet, doannhac: D_doannhac, honkem: D_honkem, nganha: D_nganha, doanop: D_doanop, doandb: D_doandb, doanninja: D_doanninja, ghepnguyento: D_ghepnguyento, netrau: D_netrau, sansao: D_sansao, matdanh: D_matdanh, boba: D_boba, baysac: D_baysac, noidoi: D_noidoi, nayso: D_nayso, vuadaulau: D_vuadaulau, upmo: D_upmo, bangxx: D_bangxx, bingo: D_bingo, loandau: D_loandau, baityphu: D_baityphu, macarong: D_macarong, phoxucxac: D_phoxucxac, thapdongho: D_thapdongho, kyquan: D_kyquan, huyetno: D_huyetno, haitac: D_haitac, phetich: D_phetich, phaan: D_phaan };
 let noituReady = false, noituExtraAt = 0;
 const noituBase = () => { if (!noituReady) { noituDict((noituW1 + '\n' + noituW2 + '\n' + noituW3 + '\n' + noituW4).split('\n')); noituReady = true; } };
 /* kho từ cộng đồng (từ được bỏ phiếu nhận, chờ duyệt tay) – nạp lại tối đa 10 phút/lần khi mở phòng Nối từ */

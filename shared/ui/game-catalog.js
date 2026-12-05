@@ -1,5 +1,5 @@
 // 📚 Danh mục game cho "Đổi game trong phòng" (patch goto).
-//   import { GAME_CATALOG, gameById, fitting, tooSmall, tooBig } from './game-catalog.js?v=4'
+//   import { GAME_CATALOG, gameById, fitting, tooSmall, tooBig } from './game-catalog.js?v=10'
 // Nguồn min/max (đọc từ code ở origin/main -187, KHÔNG đoán):
 //   • makeNet({min, max}) trong <game>/js/main.js — 62 game.
 //   • makeNet KHÔNG khai min/max → mặc định của simplenet (MIN = cfg.min || 2,
@@ -139,6 +139,12 @@ export const GAME_CATALOG = [
   { id: 'macarong', name: 'Đêm Ma Cà Rồng', min: 2, max: 2, hasBot: true },
   { id: 'phoxucxac', name: 'Phố Xúc Xắc', min: 2, max: 5, hasBot: true },
   { id: 'thapdongho', name: 'Đêm Tháp Đồng Hồ', min: 5, max: 12, hasBot: true },
+  { id: 'kyquan', name: 'Bảy Kỳ Quan', min: 3, max: 7, hasBot: true },
+  { id: 'huyetno', name: 'Huyết Nộ Viking', min: 2, max: 5, hasBot: true },
+  { id: 'haitac', name: 'Đua Thuyền Hải Tặc', min: 2, max: 6, hasBot: true },
+  { id: 'rungloan', name: 'Rừng Loạn', min: 2, max: 4, hasBot: true },
+  { id: 'phetich', name: 'Phế Tích Bí Ẩn', min: 1, max: 4, hasBot: true },
+  { id: 'phaan', name: 'Hồ Sơ Phá Án', min: 1, max: 16, hasBot: false },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

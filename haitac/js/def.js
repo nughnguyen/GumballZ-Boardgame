@@ -1,0 +1,9 @@
+// Khai báo luật + máy cho lớp mạng dùng chung (shared/net/simplenet.js) + máy chủ (server/src/srvhost.js).
+import * as E from './engine.js?v=1';
+import { botAction, botDelay } from './bot.js?v=1';
+export const DEF = {
+  srv: true, autoAway: true,
+  game: 'haitac', min: 2, max: 6, minMsg: 'Cần ít nhất 2 thuyền: mời bạn hoặc thêm máy.',
+  defaults: E.DEFAULT_OPTS, optOk: E.optOk, create: E.createGame, apply: E.applyAction, view: E.viewFor, actors: E.actors,
+  bot: botAction, botDelay, botNames: ['Mochi', 'Bơ', 'Kẹo', 'Tôm', 'Pudding', 'Xoài'],
+};

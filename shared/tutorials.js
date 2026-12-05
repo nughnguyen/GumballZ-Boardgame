@@ -1354,5 +1354,29 @@ export const TUT = {
  "thapdongho": {
   "name": "Chơi Đêm Tháp Đồng Hồ (Blood on the Clocktower)",
   "steps": []
+ },
+ "kyquan": {
+  "name": "Bảy Kỳ Quan (7 Wonders)",
+  "steps": []
+ },
+ "huyetno": {
+  "name": "Huyết Nộ Viking (Blood Rage)",
+  "steps": []
+ },
+ "haitac": {
+  "name": "Đua Thuyền Hải Tặc (Jamaica)",
+  "steps": []
+ },
+ "rungloan": {
+  "name": "Rừng Loạn (Root)",
+  "steps": []
+ },
+ "phetich": {
+  "name": "Phế Tích Bí Ẩn (Lost Ruins of Arnak)",
+  "steps": []
+ },
+ "phaan": {
+  "name": "Hồ Sơ Phá Án",
+  "steps": []
  }
 };

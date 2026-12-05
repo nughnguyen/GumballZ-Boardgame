@@ -1,0 +1,84 @@
+/* 🏴‍☠️ Đua Thuyền Hải Tặc – giao diện riêng (nền dùng gamekit.css) */
+:root { --ink: #2b2140; --muted: #6d6484; }
+.arena { max-width: 980px; margin: 0 auto; padding: 10px 12px 40px; }
+.hero { display: flex; justify-content: center; gap: 10px; font-size: 44px; margin-bottom: 4px; }
+.hero .cv { animation: bob 2.2s ease-in-out infinite; display: inline-block; }
+.hero .cv:nth-child(2) { animation-delay: .3s; }
+.hero .cv:nth-child(3) { animation-delay: .6s; }
+.hero .cv:nth-child(4) { animation-delay: .9s; }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(5deg); } }
+.logo span { color: #0e7490; }
+
+/* thanh điểm */
+.score { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.sc { flex: 1 1 160px; background: #fff; border: 2.5px solid var(--c, #888); border-radius: 12px; padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; box-shadow: 0 2px 0 #0001; }
+.sc b { font-size: 14px; }
+.sc .holds, .sc .trs { font-size: 13px; }
+.sc .pts { font-size: 12.5px; font-weight: 800; color: #7a5b00; }
+.sc.turn { outline: 3px solid var(--c); outline-offset: 1px; background: color-mix(in srgb, var(--c) 12%, #fff); }
+.sc.me { box-shadow: 0 0 0 2px #ffd447 inset; }
+.sc .mut { color: var(--muted); }
+.sc .tr { font-size: 15px; }
+.ic { width: 18px; height: 18px; vertical-align: -3px; }
+
+/* khung màn */
+.ht-stage { background: linear-gradient(180deg, #dff3fb, #bfe6f5); border: 3px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 0 8px 0 #0001; }
+.ht-stage.end { background: linear-gradient(180deg, #fff8ee, #ffefd6); }
+.bw { position: relative; }
+.board-svg { width: 100%; height: auto; display: block; }
+.board-svg .cell text { fill: #2b2140; font-family: Nunito, sans-serif; }
+.ships { position: absolute; inset: 0; pointer-events: none; }
+.ship { position: absolute; transform: translate(-50%, -50%); transition: left .55s ease, top .55s ease; text-align: center; }
+.ship .boat { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c); border: 2.5px solid #fff; box-shadow: 0 3px 8px #0005; font-size: 22px; }
+.ship.home .boat { outline: 3px solid #ffd447; }
+.ship-nm { display: block; font-size: 11px; font-weight: 800; color: #2b2140; background: #ffffffcc; border-radius: 6px; padding: 0 4px; margin-top: 1px; white-space: nowrap; }
+.dice-bar { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 8px; min-height: 34px; font-size: 20px; }
+.dice-bar .dice { font-size: 30px; letter-spacing: 2px; }
+.dice-bar .ord { font-size: 15px; font-weight: 800; background: #fff; border-radius: 999px; padding: 3px 12px; border: 2px solid var(--ink); }
+.fight-bar { text-align: center; min-height: 26px; }
+.fight { display: inline-block; background: #fff1f1; border: 2px solid #e5484d; border-radius: 999px; padding: 3px 14px; font-size: 14px; font-weight: 700; }
+.fight .vs { color: #e5484d; margin: 0 6px; }
+
+/* khu hành động */
+.acts { margin-top: 10px; }
+.acts .who { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.acts .wait { background: #fff; border: 2px dashed var(--muted); border-radius: 12px; padding: 14px; text-align: center; color: var(--muted); font-weight: 700; }
+.hand { display: flex; gap: 8px; flex-wrap: wrap; }
+.card { flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; background: #fffdf5; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px; cursor: pointer; font: inherit; text-align: left; box-shadow: 0 3px 0 #0002; }
+.card:hover { transform: translateY(-2px); border-color: #0e7490; }
+.card .c-act { font-size: 14px; font-weight: 800; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.dice-pick { display: flex; gap: 10px; flex-wrap: wrap; }
+.dice-pick .btn { flex: 1 1 200px; }
+
+/* nhật ký */
+.glog { margin-top: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; }
+.glog ol { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+.glog li { margin: 1px 0; }
+
+/* kết thúc */
+.over { text-align: center; padding: 10px 0 4px; }
+.over .trophy { font-size: 54px; }
+.over h2 { margin: 4px 0; font: 800 26px "Baloo 2", Nunito, sans-serif; }
+.sum-tbl { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; margin-top: 10px; }
+.sum-tbl th, .sum-tbl td { padding: 7px 8px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+.sum-tbl tr.me { background: #fff7cc; }
+.sum-tbl td:last-child { font-weight: 800; }
+.note { color: var(--muted); font-size: 13px; text-align: center; }
+
+/* modal hướng dẫn */
+.guide h2 { margin-top: 0; }
+.guide h3 { margin: 14px 0 4px; }
+.guide ul { margin: 4px 0; padding-left: 20px; line-height: 1.55; }
+.guide .note { text-align: left; }
+.guide .btns { margin-top: 14px; text-align: center; }
+
+/* confetti */
+.cf { position: absolute; top: -8px; width: 9px; height: 14px; border-radius: 2px; animation: cfall 2s ease-in forwards; z-index: 5; }
+@keyframes cfall { to { transform: translateY(340px) rotate(540deg); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .ship .boat { width: 30px; height: 30px; font-size: 18px; }
+  .ship-nm { font-size: 10px; }
+  .card { flex-basis: 44%; }
+}

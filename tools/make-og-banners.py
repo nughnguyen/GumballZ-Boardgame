@@ -124,6 +124,12 @@ NAMES = {
     "macarong": "Đêm Ma Cà Rồng",
     "phoxucxac": "Phố Xúc Xắc",
     "thapdongho": "Đêm Tháp Đồng Hồ",
+    "kyquan": "Bảy Kỳ Quan",
+    "huyetno": "Huyết Nộ Viking",
+    "haitac": "Đua Thuyền Hải Tặc",
+    "rungloan": "Rừng Loạn",
+    "phetich": "Phế Tích Bí Ẩn",
+    "phaan": "Hồ Sơ Phá Án",
 }
 
 # Illustration crop (x0, y0, x1, y1) inside the game's current og jpg.
@@ -211,6 +217,12 @@ CROPS = {
     "macarong": (60, 40, 620, 600),
     "phoxucxac": (60, 40, 620, 600),
     "thapdongho": (60, 40, 620, 600),
+    "kyquan": (60, 40, 620, 600),
+    "huyetno": (60, 40, 620, 600),
+    "haitac": (60, 40, 620, 600),
+    "rungloan": (60, 40, 620, 600),
+    "phetich": (60, 40, 620, 600),
+    "phaan": (60, 40, 620, 600),
     "covay": (700, 70, 1140, 565),
     "ranvathang": (725, 55, 1155, 520),
 }
