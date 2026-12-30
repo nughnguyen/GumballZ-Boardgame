@@ -8,7 +8,7 @@ const GAME = location.pathname.replace(/\/+$/, '').split('/').pop();
 const KEY = 'gumballz-ingame-' + GAME;
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 
 const CSS = `
 .gz-glow{position:relative;z-index:3;animation:gz-pulse 1.1s ease-in-out infinite!important;outline:3px solid #FFB020!important;outline-offset:2px}
@@ -33,18 +33,19 @@ const visible = el => {
   const c = getComputedStyle(el);
   return c.display !== 'none' && c.visibility !== 'hidden' && c.opacity !== '0' && c.pointerEvents !== 'none';
 };
-const inGame = () => { const s = $('#screen-game'); return s && (s.classList.contains('active') || getComputedStyle(s).display !== 'none') && visible(s); };
+const rootEl = () => $$('section.screen.active, section[id^="screen-"].active').find(s => !/screen-(home|lobby)/.test(s.id)) || $('#screen-game');
+const inGame = () => { const s = rootEl(); return s && !/screen-(home|lobby)/.test(s.id) && visible(s); };
 // nút không phải hành động chơi: thanh công cụ, đóng/mở hộp, nhạc, cài đặt…
 const SKIP = /^(←|✕|🏠|🎵|⚙️|📜|🗺️|🎯|😂|🔊|🔇)/;
 function actionButtons(data) {
   if (!inGame()) return [];
-  const root = $('#screen-game');
+  const root = rootEl();
   let els = [];
   if (data && data.glow) for (const g of data.glow) {
-    if (g.startsWith('#') || g.startsWith('.') || g.includes(' ')) els.push(...$$(g));
-    else els.push(...$$('#screen-game button').filter(b => b.textContent.includes(g)));
+    if (/^[#.\[]/.test(g) || g.includes('>')) { try { els.push(...$$(g, root)); } catch (e) {} }
+    else els.push(...$$('button', root).filter(b => b.textContent.includes(g)));
   }
-  if (!els.length) els = $$('#screen-game button').filter(b =>
+  if (!els.length) els = $$('button', root).filter(b =>
     (b.classList.contains('pri') || b.classList.contains('main') || b.id === 'rollfab') &&
     !b.closest('.topbar,.tools,.modal,#modal,.log,aside') && !SKIP.test(b.textContent.trim()));
   return [...new Set(els)].filter(visible).slice(0, 3);
@@ -58,8 +59,8 @@ function glow() {
   if (tour) place();
 }
 function findTarget(step) {
-  if (step.sel) { const el = $(step.sel); if (visible(el)) return el; }
-  if (step.txt) { const el = $$('#screen-game button, #screen-game [role="button"]').find(b => b.textContent.includes(step.txt) && visible(b)); if (el) return el; }
+  if (step.sel) { try { const el = $(step.sel); if (visible(el)) return el; } catch (e) {} }
+  if (step.txt) { const el = $$('button, [role="button"]', rootEl()).find(b => b.textContent.includes(step.txt) && visible(b)); if (el) return el; }
   return null;
 }
 function stepsFor() {
@@ -120,12 +121,12 @@ addEventListener('click', e => {
 let tick = 0;
 function scan() {
   const now = performance.now(); if (now - tick < 250) return; tick = now;
-  glow();
+  try { glow(); } catch (e) {}
   if (!tour && !ls.get(KEY) && inGame()) setTimeout(startTour, 600);
   if (tour && !inGame()) endTour(false);
 }
 async function init() {
-  try { DATA = (await import('../ingame-steps.js?v=1')).STEPS[GAME] || null; } catch (e) {}
+  try { DATA = (await import('../ingame-steps.js?v=2')).STEPS[GAME] || null; } catch (e) {}
   new MutationObserver(scan).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled', 'style'] });
   addEventListener('resize', place);
   scan();
