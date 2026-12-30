@@ -7,7 +7,7 @@ import { LOCKED_PARTS, itemLabel } from '../js/avatar-parts.js?v=1'; /* 🧸 Lin
 import { gameXp, xpAdjOf } from '../titles.js?v=7'; /* XP cân theo game: poker/xidach/bacao ¼, catte ½ · ✏️ xpAdj: XP do Quản trị sửa tay (patch -167) */
 const KEY = 'gumballz-stats';
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-export const GAME_NAMES = { bang: 'CÀ ĐÙNG!', uno: 'UNÔ', typhu: 'Cờ Tỷ Phú', scribble: 'Scribble it!', meono: 'Mèo Nổ', tamquoc: 'Tam Quốc Sát', masoi: 'Ma Sói', camel: 'Đua Lạc Đà', cangua: 'Cờ cá ngựa', tienlen: 'Tiến Lên', catte: 'Cát tê', bacao: 'Ba Cào', xidach: 'Xì dách', poker: 'Poker', solitaire: 'Xếp bài', cotuong: 'Cờ tướng', thathaythach: 'Thật hay Thách', baitan: 'Bài Tấn', loto: 'Lô tô', covua: 'Cờ vua', tala: 'Tá lả', cholon: 'Chợ Lớn', tusac: 'Tứ sắc', bantau: 'Bắn Tàu', oanquan: 'Ô Ăn Quan', caro: 'Cờ Caro', tictactoe: 'TicTacToe', memory: 'Memory', covay: 'Cờ Vây', cothu: 'Cờ Thú', ranvathang: 'Rắn và Thang', sam: 'Sâm lốc', baucua: 'Bầu cua', noitu: 'Nối từ', xuyenviet: 'Tàu Xuyên Việt', khaihoang: 'Đảo Khai Hoang', daochinh: 'Đảo Chính', cuuho: 'Đội Cứu Hộ', xiecthu: 'Gánh Xiếc Thú', giandiep: 'Ai là Gián Điệp', codam: 'Cờ Đam', lieng: 'Liêng', maubinh: 'Mậu Binh', xito: 'Xì Tố', colat: 'Cờ Lật', domino: 'Domino', connect4: 'Connect 4', matthu: 'Mật Thư', avalon: 'Avalon', spyfall: 'Spyfall', sudoku: 'Sudoku', wordle: 'Wordle', domi: 'Dò Mìn', s2048: '2048', matchu: 'Mạt Chược', loveletter: 'Love Letter', sushigo: 'Sushi Go', lay6: 'Lấy 6', saboteur: 'Saboteur', skull: 'Skull', hanabi: 'Hanabi', chan: 'Chắn', totom: 'Tổ Tôm', carcassonne: 'Carcassonne', azul: 'Azul', splendor: 'Splendor', conhay: 'Cờ Nhảy', backgammon: 'Backgammon', rummikub: 'Rummikub', quoridor: 'Quoridor', blokus: 'Blokus', scrabble: 'Scrabble', mastermind: 'Mastermind', ailatrieuphu: 'Ai Là Triệu Phú', haithat1gia: '2 Thật 1 Giả', doanhdong: 'Đoán Hành Động', wavelength: 'Wavelength', resistance: 'The Resistance', vetruyentin: 'Vẽ Truyền Tin', tetris: 'Tetris', ransanmoi: 'Rắn Săn Mồi', xepkeo: 'Xếp Kẹo', banbong: 'Bắn Bóng', nonogram: 'Nonogram', ghephinh: 'Ghép Hình', nhen: 'Nhện', bida8: 'Bida 8-ball', dapenalty: 'Đá Penalty', phitieu: 'Phi Tiêu', keobuabao: 'Kéo Búa Bao', dovui: 'Đố Vui', hoisanquai: 'Hội Săn Quái', lansau: 'Lặn Sâu', vuatiengviet: 'Vua Tiếng Việt', doannhac: 'Đoán Nhạc', honkem: 'Hơn Hay Kém', nganha: 'Săn Thú Ngân Hà', doanop: 'Đoán One Piece', doandb: 'Đoán Dragon Ball', doanninja: 'Đoán Naruto', ghepnguyento: 'Ghép Nguyên Tố', netrau: 'Né Trâu', sansao: 'Săn Sao', matdanh: 'Mật Danh', boba: 'Bộ Ba', baysac: 'Bảy Sắc', noidoi: 'Bài Nói Dối', duongdua: 'Đường Đua Kỳ Ảo', nayso: 'Nảy Số', vuadaulau: 'Vua Đầu Lâu', upmo: 'Úp Mở', bangxx: 'CÀ ĐÙNG! Xúc Xắc', bingo: 'Bingo Siêu Tốc', loandau: 'Loạn Đấu Hầm Ngục', baityphu: 'Bài Tỷ Phú', macarong: 'Đêm Ma Cà Rồng', phoxucxac: 'Phố Xúc Xắc', thapdongho: 'Đêm Tháp Đồng Hồ', kyquan: 'Bảy Kỳ Quan', huyetno: 'Huyết Nộ Viking', haitac: 'Đua Thuyền Hải Tặc', rungloan: 'Rừng Loạn', phetich: 'Phế Tích Bí Ẩn', phaan: 'Hồ Sơ Phá Án' };
+export const GAME_NAMES = { bang: 'CÀ ĐÙNG!', uno: 'UNÔ', typhu: 'Cờ Tỷ Phú', scribble: 'Scribble it!', meono: 'Mèo Nổ', tamquoc: 'Tam Quốc Sát', masoi: 'Ma Sói', camel: 'Đua Lạc Đà', cangua: 'Cờ cá ngựa', tienlen: 'Tiến Lên', catte: 'Cát tê', bacao: 'Ba Cào', xidach: 'Xì dách', poker: 'Poker', solitaire: 'Xếp bài', cotuong: 'Cờ tướng', thathaythach: 'Thật hay Thách', baitan: 'Bài Tấn', loto: 'Lô tô', covua: 'Cờ vua', tala: 'Tá lả', cholon: 'Chợ Lớn', tusac: 'Tứ sắc', bantau: 'Bắn Tàu', oanquan: 'Ô Ăn Quan', caro: 'Cờ Caro', tictactoe: 'TicTacToe', memory: 'Memory', covay: 'Cờ Vây', cothu: 'Cờ Thú', ranvathang: 'Rắn và Thang', sam: 'Sâm lốc', baucua: 'Bầu cua', noitu: 'Nối từ', xuyenviet: 'Tàu Xuyên Việt', khaihoang: 'Đảo Khai Hoang', daochinh: 'Đảo Chính', cuuho: 'Đội Cứu Hộ', xiecthu: 'Gánh Xiếc Thú', giandiep: 'Ai là Gián Điệp', codam: 'Cờ Đam', lieng: 'Liêng', maubinh: 'Mậu Binh', xito: 'Xì Tố', colat: 'Cờ Lật', domino: 'Domino', connect4: 'Connect 4', matthu: 'Mật Thư', avalon: 'Avalon', spyfall: 'Spyfall', sudoku: 'Sudoku', wordle: 'Wordle', domi: 'Dò Mìn', s2048: '2048', matchu: 'Mạt Chược', loveletter: 'Love Letter', sushigo: 'Sushi Go', lay6: 'Lấy 6', saboteur: 'Saboteur', skull: 'Skull', hanabi: 'Hanabi', chan: 'Chắn', totom: 'Tổ Tôm', carcassonne: 'Carcassonne', azul: 'Azul', splendor: 'Splendor', conhay: 'Cờ Nhảy', backgammon: 'Backgammon', rummikub: 'Rummikub', quoridor: 'Quoridor', blokus: 'Blokus', scrabble: 'Scrabble', mastermind: 'Mastermind', ailatrieuphu: 'Ai Là Triệu Phú', haithat1gia: '2 Thật 1 Giả', doanhdong: 'Đoán Hành Động', wavelength: 'Wavelength', resistance: 'The Resistance', vetruyentin: 'Vẽ Truyền Tin', tetris: 'Tetris', ransanmoi: 'Rắn Săn Mồi', xepkeo: 'Xếp Kẹo', banbong: 'Bắn Bóng', nonogram: 'Nonogram', ghephinh: 'Ghép Hình', nhen: 'Nhện', bida8: 'Bida 8-ball', dapenalty: 'Đá Penalty', phitieu: 'Phi Tiêu', keobuabao: 'Kéo Búa Bao', dovui: 'Đố Vui', hoisanquai: 'Hội Săn Quái', lansau: 'Lặn Sâu', vuatiengviet: 'Vua Tiếng Việt', doannhac: 'Đoán Nhạc', honkem: 'Hơn Hay Kém', nganha: 'Săn Thú Ngân Hà', doanop: 'Đoán One Piece', doandb: 'Đoán Dragon Ball', doanninja: 'Đoán Naruto', ghepnguyento: 'Ghép Nguyên Tố', netrau: 'Né Trâu', sansao: 'Săn Sao', matdanh: 'Mật Danh', boba: 'Bộ Ba', baysac: 'Bảy Sắc', noidoi: 'Bài Nói Dối', duongdua: 'Đường Đua Kỳ Ảo', nayso: 'Nảy Số', vuadaulau: 'Vua Đầu Lâu', upmo: 'Úp Mở', bangxx: 'CÀ ĐÙNG! Xúc Xắc', bingo: 'Bingo Siêu Tốc', loandau: 'Loạn Đấu Hầm Ngục', baityphu: 'Bài Tỷ Phú', macarong: 'Đêm Ma Cà Rồng', phoxucxac: 'Phố Xúc Xắc', thapdongho: 'Đêm Tháp Đồng Hồ', kyquan: 'Bảy Kỳ Quan', huyetno: 'Huyết Nộ Viking', haitac: 'Đua Thuyền Hải Tặc', rungloan: 'Rừng Loạn', phetich: 'Phế Tích Bí Ẩn', phaan: 'Hồ Sơ Phá Án', chuongtraicay: 'Chuông Trái Cây', soidongco: 'Sói Đồng Cỏ', noithu: 'Nối Thú', phamau: 'Pha Màu', baccarat: 'Baccarat', cotuongup: 'Cờ Úp' };
 const byId = (v, id) => (v.players || []).find(p => p.id === id);
 const isMe = (v, me) => id => id === me;
 const SIDE = { bang: { law: ['sheriff', 'deputy'], outlaw: ['outlaw'], renegade: ['renegade'] }, tamquoc: { lord: ['lord', 'loyal'], rebel: ['rebel'], spy: ['spy'] } };
@@ -66,6 +66,12 @@ const OVER = {
   loveletter: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null, /* thắng = đủ dấu Yêu trước / đối thủ xin thua; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
   sushigo: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null, /* thắng = nhiều điểm nhất / đối thủ xin thua; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
   lay6: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null, /* thắng = ít đầu bò nhất / đối thủ xin thua; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
+  chuongtraicay: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null,
+  soidongco: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null,
+  noithu: (v, me) => v.phase === 'ended' ? { won: (v.winnerIds || []).includes(me) ? true : (v.losers || []).includes(me) ? false : null } : null,
+  phamau: (v, me) => v.phase === 'ended' ? { won: (v.winnerIds || []).includes(me) ? true : (v.losers || []).includes(me) ? false : null } : null,
+  baccarat: (v, me) => v.phase === 'ended' ? { won: (v.winnerIds || []).includes(me) ? true : (v.losers || []).includes(me) ? false : null } : null,
+  cotuongup: (v, me) => v.phase === 'ended' ? { won: (v.winnerIds || []).includes(me) ? true : (v.losers || []).includes(me) && v.winnerIds.length ? false : null } : null,
   saboteur: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null, /* thắng = nhiều vàng nhất sau 3 vòng / đối thủ xin thua; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
   skull: (v, me) => v.phase === 'ended' ? { won: v.winner === me ? true : (v.losers || []).includes(me) ? false : null } : null, /* thắng = đủ 2 điểm hoặc là người sống sót cuối cùng / đối thủ xin thua; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
   hanabi: (v, me) => v.phase === 'ended' ? { won: (v.winners || []).includes(me) } : null, /* thắng cả đội khi ≥20 điểm; mọi chế độ đều qua simplenet nên watch() tự record, main.js KHÔNG gọi record() tay */
@@ -238,7 +244,7 @@ export const ACHS = [
   { id: 'c-lose500', icon: '🎲', name: 'Thua 500 Ván Vẫn Cười', desc: 'Thua tổng cộng 500 ván', xu: 50, ok: t => Object.values(t.g).reduce((n, x) => n + (x.l || 0), 0) >= 500, of: t => [Math.min(Object.values(t.g).reduce((n, x) => n + (x.l || 0), 0), 500), 500] },
 ];
 /* thành tích theo từng game: thắng đầu tiên + 10 ván thắng; game không tính thắng thua thì chơi đầu tiên + 10 ván */
-export const GAME_ICON = { bang: '🤠', uno: '🃏', typhu: '🏙️', scribble: '🎨', meono: '💣', tamquoc: '⚔️', masoi: '🐺', camel: '🐪', cangua: '🐴', tienlen: '🐷', catte: '🂡', bacao: '👑', xidach: '🃏', poker: '♠️', solitaire: '🃏', cotuong: '♟️', thathaythach: '🎯', baitan: '🃏', loto: '🎪', covua: '♟️', tala: '🀄', cholon: '🏮', tusac: '🀄', bantau: '🚢', oanquan: '🪨', caro: '✖️', tictactoe: '❌', memory: '🃏', covay: '⚫', cothu: '🦁', ranvathang: '🐍', sam: '🃏', baucua: '🎲', noitu: '🔤', xuyenviet: '🚂', khaihoang: '🏝️', daochinh: '🎭', cuuho: '🦸', xiecthu: '🎪', giandiep: '🕵️', codam: '🔴', lieng: '🎴', maubinh: '🀄', xito: '♣️', colat: '🔄', domino: '🎲', connect4: '🔴', matthu: '🔐', avalon: '🛡️', spyfall: '🕵️', sudoku: '🔢', wordle: '🟩', domi: '🧨', s2048: '2️⃣', matchu: '🀅', loveletter: '💌', sushigo: '🍣', lay6: '🐂', saboteur: '⛏️', skull: '💀', hanabi: '🎆', chan: '🀄', totom: '👴', carcassonne: '🏰', azul: '🎨', splendor: '💎', conhay: '⭐', backgammon: '🎲', rummikub: '🧩', quoridor: '🧱', blokus: '🟦', scrabble: '🔤', mastermind: '🧠', ailatrieuphu: '💰', haithat1gia: '🤥', doanhdong: '🎭', wavelength: '🌈', resistance: '🕶️', vetruyentin: '🖌️', tetris: '🟪', ransanmoi: '🍎', xepkeo: '🍬', banbong: '🏓', nonogram: '⬛', ghephinh: '🖼️', nhen: '🕷️', bida8: '🎱', dapenalty: '⚽', phitieu: '🎯', keobuabao: '✌️', dovui: '❓', hoisanquai: '🐾', lansau: '🤿', vuatiengviet: '👑', doannhac: '🎧', honkem: '📊', nganha: '🌌', doanop: '🏴‍☠️', doandb: '🐉', doanninja: '🍥', ghepnguyento: '⚗️', netrau: '🐂', sansao: '⭐', matdanh: '🕵️', boba: '3️⃣', baysac: '🌈', noidoi: '🤥', duongdua: '🏇', nayso: '🔤', vuadaulau: '💀', upmo: '🃏', bangxx: '🎲', bingo: '🔢', loandau: '⚔️', baityphu: '💰', macarong: '🧛', phoxucxac: '🚀', thapdongho: '🕰️', kyquan: '🏛️', huyetno: '🪓', haitac: '⛵', rungloan: '🌲', phetich: '🏺', phaan: '🔍' };
+export const GAME_ICON = { bang: '🤠', uno: '🃏', typhu: '🏙️', scribble: '🎨', meono: '💣', tamquoc: '⚔️', masoi: '🐺', camel: '🐪', cangua: '🐴', tienlen: '🐷', catte: '🂡', bacao: '👑', xidach: '🃏', poker: '♠️', solitaire: '🃏', cotuong: '♟️', thathaythach: '🎯', baitan: '🃏', loto: '🎪', covua: '♟️', tala: '🀄', cholon: '🏮', tusac: '🀄', bantau: '🚢', oanquan: '🪨', caro: '✖️', tictactoe: '❌', memory: '🃏', covay: '⚫', cothu: '🦁', ranvathang: '🐍', sam: '🃏', baucua: '🎲', noitu: '🔤', xuyenviet: '🚂', khaihoang: '🏝️', daochinh: '🎭', cuuho: '🦸', xiecthu: '🎪', giandiep: '🕵️', codam: '🔴', lieng: '🎴', maubinh: '🀄', xito: '♣️', colat: '🔄', domino: '🎲', connect4: '🔴', matthu: '🔐', avalon: '🛡️', spyfall: '🕵️', sudoku: '🔢', wordle: '🟩', domi: '🧨', s2048: '2️⃣', matchu: '🀅', loveletter: '💌', sushigo: '🍣', lay6: '🐂', saboteur: '⛏️', skull: '💀', hanabi: '🎆', chan: '🀄', totom: '👴', carcassonne: '🏰', azul: '🎨', splendor: '💎', conhay: '⭐', backgammon: '🎲', rummikub: '🧩', quoridor: '🧱', blokus: '🟦', scrabble: '🔤', mastermind: '🧠', ailatrieuphu: '💰', haithat1gia: '🤥', doanhdong: '🎭', wavelength: '🌈', resistance: '🕶️', vetruyentin: '🖌️', tetris: '🟪', ransanmoi: '🍎', xepkeo: '🍬', banbong: '🏓', nonogram: '⬛', ghephinh: '🖼️', nhen: '🕷️', bida8: '🎱', dapenalty: '⚽', phitieu: '🎯', keobuabao: '✌️', dovui: '❓', hoisanquai: '🐾', lansau: '🤿', vuatiengviet: '👑', doannhac: '🎧', honkem: '📊', nganha: '🌌', doanop: '🏴‍☠️', doandb: '🐉', doanninja: '🍥', ghepnguyento: '⚗️', netrau: '🐂', sansao: '⭐', matdanh: '🕵️', boba: '3️⃣', baysac: '🌈', noidoi: '🤥', duongdua: '🏇', nayso: '🔤', vuadaulau: '💀', upmo: '🃏', bangxx: '🎲', bingo: '🔢', loandau: '⚔️', baityphu: '💰', macarong: '🧛', phoxucxac: '🚀', thapdongho: '🕰️', kyquan: '🏛️', huyetno: '🪓', haitac: '⛵', rungloan: '🌲', phetich: '🏺', phaan: '🔍', chuongtraicay: '🔔', soidongco: '🐺', noithu: '🐾', phamau: '🎨', baccarat: '🎴', cotuongup: '🎴' };
 for (const [g, name] of Object.entries(GAME_NAMES)) {
   const ic = GAME_ICON[g] || '🎲';
   if (g === 'thathaythach') {
@@ -734,6 +740,23 @@ const SPECIAL = [
   { id: 'xiecthu-star', icon: '🌟', name: 'Ngôi Sao Sân Khấu', desc: 'Thuê thú giá 9 đầu tiên', ok: () => false, soon: true },
   { id: 'xiecthu-worm', icon: '🐛', name: 'Đuổi Sâu Khỏi Gánh', desc: 'Mời ra cả 2 Sâu khỏi gánh', ok: () => false, soon: true },
   { id: 'dl-7', icon: '🎁', name: 'Điểm Danh 7 Ngày', desc: 'Điểm danh 7 ngày liên tiếp', ok: t => (t.dlStreak || 0) >= 7, of: t => [t.dlStreak || 0, 7] },
+  { id: 'ctc-fast', icon: '🔔', name: 'Tay Chuông Nhanh', desc: 'Thắng ván Chuông Trái Cây với ít nhất 5 lần đập đúng', ok: () => false },
+  { id: 'ctc-clean', icon: '🍓', name: 'Không Đập Nhầm', desc: 'Thắng ván Chuông Trái Cây mà không đập sai lần nào', ok: () => false },
+  { id: 'ctc-crowd', icon: '🍌', name: 'Chuông Đông Vui', desc: 'Thắng ván Chuông Trái Cây đủ 6 người', ok: () => false },
+  { id: 'sdc-wolf', icon: '🐺', name: 'Bắt Sói Chuẩn', desc: 'Thắng ván Sói Đồng Cỏ với ít nhất 3 lần hô SÓI đúng', ok: () => false },
+  { id: 'sdc-clean', icon: '🌙', name: 'Nguyên Ba Mạng', desc: 'Thắng ván Sói Đồng Cỏ mà không mất mạng nào', ok: () => false },
+  { id: 'sdc-crowd', icon: '🌾', name: 'Đồng Cỏ Đông Vui', desc: 'Thắng ván Sói Đồng Cỏ từ 8 người trở lên', ok: () => false },
+  { id: 'nt-fast', icon: '🐾', name: 'Dọn Bàn Thần Tốc', desc: 'Thắng ván Nối Thú còn thừa ít nhất 60 giây', ok: () => false },
+  { id: 'nt-combo', icon: '🔥', name: 'Combo Thú', desc: 'Thắng ván Nối Thú với combo từ 8 trở lên', ok: () => false },
+  { id: 'nt-clean', icon: '🦁', name: 'Mắt Tinh Không Gợi Ý', desc: 'Thắng ván Nối Thú không dùng gợi ý và không xáo bàn', ok: () => false },
+  { id: 'pm-perfect', icon: '🎨', name: 'Pha Chuẩn 100%', desc: 'Có vòng Pha Màu đạt đúng 100 điểm', ok: () => false },
+  { id: 'pm-sticker', icon: '🏷️', name: 'Dán Hình Đầu Tiên', desc: 'Có vòng Pha Màu đạt từ 90 điểm', ok: () => false },
+  { id: 'pm-steady', icon: '🌈', name: 'Tay Pha Ổn Định', desc: 'Thắng ván Pha Màu mà mọi vòng đều từ 70 điểm', ok: () => false },
+  { id: 'bc-tie', icon: '🎴', name: 'Trúng Cửa Hoà', desc: 'Ăn cửa Hoà ít nhất 1 lần ở Baccarat', ok: () => false },
+  { id: 'bc-pair', icon: '👯', name: 'Trúng Cửa Đôi', desc: 'Ăn cửa Đôi ít nhất 1 lần ở Baccarat', ok: () => false },
+  { id: 'bc-rich', icon: '💰', name: 'Gấp Đôi Vốn', desc: 'Kết ván Baccarat với ít nhất 2.000 xu ảo', ok: () => false },
+  { id: 'ctu-flip', icon: '♟️', name: 'Lật Ra Xe', desc: 'Lật được Xe trong ván Cờ Úp và thắng', ok: () => false },
+  { id: 'ctu-fast', icon: '⚡', name: 'Chiếu Bí Nhanh', desc: 'Thắng ván Cờ Úp trong tối đa 40 nước', ok: () => false },
   { id: 'dl-30', icon: '📅', name: 'Điểm Danh 30 Ngày', desc: 'Điểm danh tổng cộng 30 ngày', ok: t => (t.dlTotal || 0) >= 30, of: t => [t.dlTotal || 0, 30] },
 ];
 /* 💰 thưởng xu thành tựu (patch -191): SPECIAL mặc định 25 xu; feat hiếm/hoàn hảo/dọn sạch/điểm tối đa/ván đông người = 50 xu;
@@ -1025,6 +1048,45 @@ const SP = {
       if ((p.taken || 0) >= 5) out.push('l6-taker');
       if ((v.players || []).length === 10) out.push('l6-crowd');
       if ((p.bullheads || 0) <= 3) out.push('l6-tight');
+      return out; } },
+  chuongtraicay: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if (!w) return out;
+      if ((p.correctRings || 0) >= 5) out.push('ctc-fast');
+      if ((p.falseRings || 0) === 0 && (p.correctRings || 0) >= 1) out.push('ctc-clean');
+      if ((v.players || []).length === 6) out.push('ctc-crowd');
+      return out; } },
+  soidongco: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if (!w) return out;
+      if ((p.challengeWins || 0) >= 3) out.push('sdc-wolf');
+      if ((p.livesLost || 0) === 0) out.push('sdc-clean');
+      if ((v.players || []).length >= 8) out.push('sdc-crowd');
+      return out; } },
+  noithu: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if (!w) return out;
+      if ((p.timeLeftSec || 0) >= 60) out.push('nt-fast');
+      if ((p.bestCombo || 0) >= 8) out.push('nt-combo');
+      if ((p.hintsUsed || 0) === 0 && (p.shufflesUsed || 0) === 0) out.push('nt-clean');
+      return out; } },
+  phamau: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if ((p.bestRound || 0) >= 100) out.push('pm-perfect');
+      if ((p.bestRound || 0) >= 90) out.push('pm-sticker');
+      if (w && (p.minRound || 0) >= 70) out.push('pm-steady');
+      return out; } },
+  baccarat: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if ((p.tieHits || 0) >= 1) out.push('bc-tie');
+      if ((p.pairHits || 0) >= 1) out.push('bc-pair');
+      if ((p.finalXu || 0) >= 2000) out.push('bc-rich');
+      return out; } },
+  cotuongup: {
+    end(v, me, m, w) { const out = [], p = spBy(v, me);
+      if (!w) return out;
+      if ((p.flippedRook || 0) >= 1) out.push('ctu-flip');
+      if ((p.moves || 999) <= 40) out.push('ctu-fast');
       return out; } },
   saboteur: {
     end(v, me, m, w) { const out = [], p = spBy(v, me);

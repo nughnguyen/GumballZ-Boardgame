@@ -145,6 +145,12 @@ export const GAME_CATALOG = [
   { id: 'rungloan', name: 'Rừng Loạn', min: 2, max: 4, hasBot: true },
   { id: 'phetich', name: 'Phế Tích Bí Ẩn', min: 1, max: 4, hasBot: true },
   { id: 'phaan', name: 'Hồ Sơ Phá Án', min: 1, max: 16, hasBot: false },
+  { id: 'chuongtraicay', name: 'Chuông Trái Cây', min: 2, max: 6, hasBot: true },
+  { id: 'soidongco', name: 'Sói Đồng Cỏ', min: 2, max: 10, hasBot: true },
+  { id: 'noithu', name: 'Nối Thú', min: 1, max: 8, hasBot: true },
+  { id: 'phamau', name: 'Pha Màu', min: 1, max: 12, hasBot: true },
+  { id: 'baccarat', name: 'Baccarat', min: 1, max: 8, hasBot: true },
+  { id: 'cotuongup', name: 'Cờ Úp', min: 2, max: 2, hasBot: true },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

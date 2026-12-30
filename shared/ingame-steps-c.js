@@ -114,6 +114,14 @@ export const STEPS_C = {
       { sel: '#screen-game', t: '🏆 Trụ lại cuối cùng', d: 'Mỗi người 1 khẩu ổ quay với 1 viên đạn bí mật. Trúng đạn là bị loại — người cuối còn trụ thắng.' },
     ],
   },
+  noithu: {
+    glow: ['#board'],
+    steps: [
+      { sel: '#board', t: '🐾 Chạm hai con giống nhau', d: 'Chạm chọn <b>2 con thú giống nhau</b> nối được bằng đường <b>rẽ không quá 2 lần</b> qua ô trống — vòng ra ngoài mép bàn cũng được!' },
+      { sel: '#controls', t: '💡 Gợi ý và xáo bàn', d: 'Bí quá thì bấm <b>Gợi ý</b> (3 lần) hoặc <b>Xáo bàn</b> (2 lần). Hết đường nối bàn <b>tự xáo miễn phí</b>, đừng lo.' },
+      { sel: '#hud', t: '⏱️ Canh giờ, ăn combo', d: 'Dọn sạch bàn trước khi hết giờ. Nối liên tiếp trong 5 giây ăn <b>combo</b> cộng điểm, sạch bàn còn thừa giờ cộng 1 điểm/giây!' },
+    ],
+  },
   noitu: {
     glow: ['#btn-say'],
     steps: [
@@ -144,6 +152,14 @@ export const STEPS_C = {
       { sel: '#board', t: '📂 Đọc tài liệu chặng này', d: 'Đọc kỹ hồ sơ trên bàn. Ổ khoá chặn tài liệu thì <b>tìm mã</b> trong các tài liệu khác (số, từ, mã Morse…).' },
       { sel: '#acts', t: '🔓 Mở khoá, trả lời, nộp chứng cứ', d: 'Trả lời câu hỏi chặng rồi <b>nộp đúng tài liệu</b> làm bằng chứng để sang chặng sau.' },
       { sel: '#screen-game', t: '⭐ Giữ điểm càng cao càng tốt', d: 'Bắt đầu 1000đ: sai mã −20, trả lời sai −100, nộp sai −50, xin gợi ý −100. Trên 850đ được 3 sao ⭐⭐⭐.' },
+    ],
+  },
+  phamau: {
+    glow: ['#jars', '#btn-lock'],
+    steps: [
+      { sel: '#stage', t: '🎯 Màu mẫu và chén của bạn', d: 'Bên trái là <b>màu mẫu</b>, bên phải là <b>chén của bạn</b>. Cả phòng cùng pha một màu!' },
+      { sel: '#jars', t: '🫙 Nhỏ giọt từng hũ', d: 'Bấm <b>hũ sơn</b> để nhỏ giọt, dấu <b>trừ</b> để bớt, 🚿 rửa chén pha lại. Màu tính theo <b>tỉ lệ</b>, chén tối đa 16 giọt.' },
+      { sel: '#btn-lock', t: '✅ Chốt khi thấy giống', d: 'Thấy hai nửa giống nhau thì bấm <b>Chốt</b> — chốt rồi không sửa được. Giống hệt được <b>100 điểm</b>!' },
     ],
   },
   phetich: {

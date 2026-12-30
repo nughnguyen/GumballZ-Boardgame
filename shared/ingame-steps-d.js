@@ -34,6 +34,14 @@ export const STEPS_D = {
       { sel: '#status', t: '🏆 2 điểm là thắng', d: 'Lật đủ toàn hoa hồng được <b>1 điểm</b>, đủ 2 điểm thắng trận. Trúng đầu lâu là mất 1 đĩa!' },
     ],
   },
+  soidongco: {
+    glow: ['#btn-bid', '#btn-wolf'],
+    steps: [
+      { sel: '#players', t: '🐺 Bài trên trán mọi người', d: 'Bạn thấy lá của <b>mọi người</b> nhưng không thấy lá của mình. Cộng thử các lá đang thấy, lá của bạn thường tầm <b>3–5</b> nữa.' },
+      { sel: '#controls', t: '🗣️ Hô số cao hơn', d: 'Tới lượt, nhập số đoán <b>tổng tất cả các lá</b> ít nhất là bấy nhiêu rồi bấm <b>Hô số</b> — phải <b>cao hơn</b> số người trước hô. Nút +1/+2/+5 cho nhanh.' },
+      { sel: '#btn-wolf', t: '🌙 Hô SÓI bắt người hô lố', d: 'Nghĩ người trước hô lố thì bấm <b>SÓI!</b> để lật bài: tổng nhỏ hơn số hô thì người hô mất mạng, không thì bạn mất. Cẩn thận lá <b>❓ 🌙 ✖2</b>!' },
+    ],
+  },
   solitaire: {
     glow: ['#board'],
     steps: [
