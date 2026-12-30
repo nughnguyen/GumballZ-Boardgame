@@ -1,0 +1,103 @@
+/* 🎨 Pha Màu — xưởng sơn pastel: nền kem, ô màu mẫu/chén to hai
+   nửa, hũ sơn chạm lớn. Điện thoại: hũ + nút Chốt dính đáy. */
+.pm-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.pm-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.pm-topbar .back-hub { position: static; flex: none; }
+.pm-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.pm-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: pmbounce 1.6s ease-in-out infinite; }
+@keyframes pmbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD */
+.pm-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.pm-round, .pm-mode, .pm-score { font-weight: 900; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 14px; }
+.pm-mode { background: #ffe3f0; }
+.pm-score { background: #ffeec2; }
+.pm-timer { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 4px 14px; min-width: 118px; text-align: center; }
+.pm-timer.low { background: #ffe3e9; color: #b3232a; animation: pmpulse 1s ease-in-out infinite; }
+@keyframes pmpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.pm-hintbar { text-align: center; font-weight: 900; font-size: 18px; min-height: 26px; margin-bottom: 8px; color: #5b2a86; }
+
+/* sân khấu: mẫu trái, chén phải */
+.pm-stage { display: flex; align-items: stretch; justify-content: center; gap: 14px; max-width: 720px; margin: 0 auto 14px; }
+.pm-side { flex: 1; margin: 0; text-align: center; }
+.pm-swatch { height: clamp(150px, 34vw, 240px); border: 4px solid #2a2340; border-radius: 26px; box-shadow: 5px 5px 0 rgba(42,35,64,.2); display: flex; align-items: center; justify-content: center; background: #faf8f0; transition: background .25s ease; position: relative; overflow: hidden; }
+.pm-swatch span { font-size: 54px; filter: drop-shadow(0 3px 0 rgba(42,35,64,.25)); }
+.pm-swatch.hidden-color { background: repeating-linear-gradient(45deg, #efe9fb 0 18px, #e2d8f7 18px 36px) !important; }
+.pm-side figcaption { font-weight: 900; margin-top: 8px; font-size: 16px; }
+.pm-vs { align-self: center; font-size: 30px; }
+
+/* hũ sơn */
+.pm-jars { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.pm-jar { width: 118px; min-height: 104px; border: 3.5px solid #2a2340; border-radius: 20px; background: #fffdf5; box-shadow: 4px 4px 0 rgba(42,35,64,.22); cursor: pointer; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Baloo 2', sans-serif; color: #2a2340; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.pm-jar:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.22); }
+.pm-jar:disabled { opacity: .45; cursor: default; filter: grayscale(.5); }
+.pm-jar .paint { width: 54px; height: 54px; border-radius: 50% 50% 46% 46%; border: 3px solid #2a2340; box-shadow: inset -8px -10px 0 rgba(0,0,0,.14), inset 6px 8px 0 rgba(255,255,255,.35); }
+.pm-jar .nm { font-weight: 800; font-size: 17px; line-height: 1; }
+.pm-jar .row { display: flex; align-items: center; gap: 8px; }
+.pm-jar .cnt { background: #2a2340; color: #fff; border-radius: 999px; min-width: 30px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; padding: 0 7px; }
+.pm-jar .minus { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #2a2340; background: #ffe3e9; font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.pm-jar .minus:disabled { opacity: .4; cursor: default; }
+
+/* điều khiển */
+.pm-controls { display: flex; gap: 12px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-bottom: 14px; }
+.pm-tool { min-width: 132px; min-height: 64px; border: 3.5px solid #2a2340; border-radius: 18px; background: #d6e9ff; box-shadow: 4px 4px 0 rgba(42,35,64,.22); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px; color: #2a2340; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; padding: 8px 16px; }
+.pm-tool span { font-size: 17px; }
+.pm-tool:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.22); }
+.pm-tool:disabled { opacity: .45; cursor: default; filter: grayscale(.5); }
+#btn-lock { min-height: 64px; font-size: 20px; padding: 8px 30px; }
+.pm-controls .btn { align-self: center; }
+
+/* người chơi + nhật ký */
+.pm-players { display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto 12px; }
+.pm-player { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 6px 12px; }
+.pm-player.me { border-color: #2a2340; background: #eaf6e3; }
+.pm-player .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-player .chip-color { width: 34px; height: 34px; border-radius: 10px; border: 2.5px solid #2a2340; flex: none; }
+.pm-player.out { opacity: .45; filter: grayscale(.7); }
+.pm-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.pm-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.pm-log .win { color: #1c7c3c; font-weight: 900; }
+.pm-log .out { color: #b3232a; font-weight: 800; }
+.pm-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* hộp lật kết quả + sổ dán hình + màu hôm nay */
+.pm-reveal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 12px 0; }
+.pm-reveal-cell { text-align: center; font-weight: 800; font-size: 14px; }
+.pm-reveal-cell .sw { height: 74px; border: 3px solid #2a2340; border-radius: 16px; margin-bottom: 5px; }
+.pm-recipe { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+.pm-recipe i { font-style: normal; font-weight: 900; border: 2.5px solid #2a2340; border-radius: 999px; padding: 3px 11px; color: #2a2340; }
+.pm-stickers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+.pm-sticker { aspect-ratio: 1; border: 3px dashed rgba(42,35,64,.4); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: #fffdf5; }
+.pm-sticker.got { border-style: solid; border-color: #2a2340; background: #fff3c9; }
+.pm-sticker.miss { filter: grayscale(1); opacity: .35; }
+.pm-daily-row { display: flex; align-items: center; gap: 10px; font-weight: 800; margin: 8px 0; }
+.pm-daily-row .sw { width: 52px; height: 52px; border-radius: 14px; border: 3px solid #2a2340; flex: none; }
+
+/* điện thoại */
+@media (max-width: 900px) {
+  .pm-jar { width: 104px; }
+}
+@media (max-width: 640px) {
+  .pm-wrap { padding: 8px 6px 190px; }
+  .pm-stage { gap: 8px; }
+  .pm-swatch span { font-size: 40px; }
+  .pm-vs { font-size: 22px; }
+  .pm-jars { gap: 7px; }
+  .pm-jar { width: calc(20% - 7px); min-width: 62px; min-height: 96px; padding: 7px 2px; border-radius: 16px; }
+  .pm-jar .paint { width: 40px; height: 40px; }
+  .pm-jar .nm { font-size: 14px; }
+  .pm-jar .minus { width: 30px; height: 30px; }
+  .pm-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,250,238,.96); border-top: 3px solid #2a2340; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); margin: 0; }
+  .pm-tool { min-width: 108px; min-height: 60px; }
+  #btn-lock { flex: 1; min-height: 60px; }
+  .pm-timer { font-size: 19px; min-width: 104px; }
+}
+@media (max-width: 480px) {
+  .pm-player { font-size: 14px; }
+  .pm-stickers { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .pm-sticker { font-size: 34px; }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cờ Úp online – cờ tướng úp 2 người, đấu máy 3 mức | GumballZ Boardgame</title>
+<meta name="description" content="Cờ Úp (cờ tướng úp) online miễn phí: 15 quân mỗi bên úp kín, đi theo ô đang đứng rồi mới lật. Đấu bạn qua link, 2 người cùng máy hoặc đấu máy Dễ–Vừa–Khó.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/cotuongup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cờ Úp online – cờ tướng úp 2 người, đấu máy 3 mức | GumballZ Boardgame">
+<meta property="og:description" content="Nắp này là Xe hay là Tốt? Đi rồi mới biết 🎴 Cờ tướng úp hồi hộp từng nước.">
+<meta property="og:url" content="https://gumballzgames.vercel.app/cotuongup/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/cotuongup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/cotuongup.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'cotuongup', name: 'Cờ Úp', gid: 'cotuongup', color: '#8A5A2B', icon: '🎴' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span class="hero-piece black">將</span><span class="hero-piece down">🎴</span><span class="hero-piece red">帥</span></div>
+    <h1 class="logo" translate="no">Cờ <span>Úp</span></h1>
+    <p class="tag">Nắp này là <b>Xe</b> hay là <b>Tốt</b>? Đi rồi mới biết 🎴</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg seg-wrap">
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-medium" aria-pressed="false">😐 Máy Vừa</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="pvp" aria-pressed="false">👥 2 người</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🎴 Vào ván Cờ Úp</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — chủ phòng cầm Đỏ đi trước.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">2 người · 15 quân úp mỗi bên · đi theo ô đang đứng rồi mới lật · Sĩ/Tượng lật rồi đi khắp bàn · chiếu lặp mãi bị xử thua.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Hai kỳ thủ <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🎴 15 quân mỗi bên <b>úp kín</b> — nước đầu đi theo <b>ô đang đứng</b>, đi xong mới lật.</li>
+          <li>🔍 Ăn quân úp chỉ <b>người ăn biết</b> là quân gì; bấm <b>Còn úp</b> xem quân chưa lộ.</li>
+          <li>♟️ Sĩ/Tượng lật rồi đi <b>khắp bàn</b>; hai Tướng không được nhìn thẳng mặt nhau.</li>
+          <li>⚖️ Chiếu lặp mãi <b>xử thua</b>; lặp thế 3 lần hoặc 60 nước không ăn/lật thì hoà.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🎴 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="ctu-wrap">
+    <header class="topbar ctu-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🎴 Cờ Úp</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="ctu-players" id="players"></div>
+    <div class="ctu-status" id="status" aria-live="polite"></div>
+    <div class="ctu-board-box" id="board-box">
+      <div class="ctu-board" id="board" role="grid" aria-label="Bàn cờ úp"></div>
+    </div>
+    <div class="ctu-captured" id="captured"></div>
+    <div class="ctu-controls" id="controls">
+      <button class="btn" id="btn-remaining" type="button">🔍 Còn úp</button>
+      <button class="btn" id="btn-resign" type="button">🏳️ Xin thua</button>
+    </div>
+    <div class="ctu-log" id="log" aria-live="polite"></div>
+    <div class="ctu-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

@@ -34,6 +34,14 @@ export const STEPS_A = {
       { sel: '#round-tag', t: '👑 Nhà cái', d: 'Thẻ này cho biết ai làm cái ván này. Ba lá hình là <b>Ba Cào</b> — thắng tuyệt đối, không cần tính nút!' },
     ],
   },
+  baccarat: {
+    glow: ['#spots', '#btn-lock'],
+    steps: [
+      { sel: '#road', t: '📿 Bảng cầu', d: 'Vòng <b>xanh dương</b> = Con, chấm <b>đỏ</b> = Cái, chấm <b>lục</b> = Hoà — kết quả các lượt trước.' },
+      { sel: '#spots', t: '💰 Đặt xu vào cửa', d: 'Chọn <b>chip xu</b> rồi bấm cửa <b>Con</b> (1 ăn 1), <b>Cái</b> (1 ăn 0,95), <b>Hoà</b> (1 ăn 8) hay <b>Đôi</b> (1 ăn 11). Đặt nhiều cửa được!' },
+      { sel: '#btn-lock', t: '✅ Chốt cược', d: 'Bấm <b>Chốt</b> chờ cả bàn — máy chia bài Con/Cái, tay nào gần <b>9</b> hơn thắng. Xu ảo cho vui thôi nhé!' },
+    ],
+  },
   backgammon: {
     glow: ['Gieo xúc xắc'],
     steps: [
@@ -193,6 +201,14 @@ export const STEPS_A = {
       { sel: '#tray', t: '🏆 6 năm làm giàu', d: 'Khay này là đất và tiệm của bạn. Hết <b>6 năm</b>, ai giàu nhất thắng — đừng ôm đất lẻ không thành tiệm.' },
     ],
   },
+  chuongtraicay: {
+    glow: ['#btn-bell', '#btn-flip'],
+    steps: [
+      { sel: '#players', t: '🍓 Bài ngửa trên bàn', d: 'Mỗi người lật bài trái cây trước mặt. Nhìn các lá <b>ngửa trên cùng</b> và cộng từng loại quả.' },
+      { sel: '#btn-flip', t: '👆 Tới lượt thì lật bài', d: 'Bấm <b>Lật bài</b> (hoặc Enter) để lật lá trên cùng của chồng mình đè lên lá cũ.' },
+      { sel: '#btn-bell', t: '🔔 Đủ 5 là đập chuông', d: 'Một loại quả cộng lại <b>đúng 5</b> thì đập <b>chuông</b> thật nhanh (hoặc phím Cách) để ăn hết bài ngửa. Đập sai bị phạt đưa bài!' },
+    ],
+  },
   codam: {
     glow: ['.cd-cell'],
     steps: [
@@ -239,6 +255,14 @@ export const STEPS_A = {
       { sel: '#board', t: '♟️ Chọn quân để đi', d: 'Chạm quân của mình, các nước đi hợp lệ sẽ hiện ra. Chạm ô đích để đi hoặc ăn quân địch.' },
       { sel: '#turn', t: '⏱️ Lượt đi', d: 'Chỗ này báo tới lượt ai. Nhớ: <b>Pháo</b> ăn quân phải nhảy qua 1 quân làm ngòi, <b>Mã</b> bị cản chân thì không đi được hướng đó.' },
       { sel: '#acts', t: '🏆 Chiếu hết Tướng', d: 'Dồn Tướng địch vào thế không còn nước thoát là thắng. Bí quá có thể cầu hoà hoặc xin thua ở đây.' },
+    ],
+  },
+  cotuongup: {
+    glow: ['#board', '#btn-remaining'],
+    steps: [
+      { sel: '#board', t: '🎴 Quân đang úp', d: '15 quân mỗi bên <b>úp kín</b> — chạm quân của bạn, chấm <b>xanh</b> là ô đi được theo kiểu ô đang đứng.' },
+      { sel: '#board', t: '👆 Đi rồi mới lật', d: 'Chạm ô đích để đi: quân <b>lật ra</b> mặt thật, từ đó đi theo đúng quân đó. Ăn quân úp chỉ <b>bạn</b> biết là quân gì.' },
+      { sel: '#btn-remaining', t: '🔍 Còn úp', d: 'Bấm đây xem mỗi bên còn những quân nào <b>chưa lộ</b> để đoán nắp còn lại. Chiếu bí Tướng đối phương là thắng!' },
     ],
   },
   covay: {

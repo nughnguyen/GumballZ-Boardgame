@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chuông Trái Cây online – đập chuông đủ 5 quả 2–6 người | GumballZ Boardgame</title>
+<meta name="description" content="Chuông Trái Cây online: 56 lá chuối, dâu, chanh, mận — lật bài theo lượt, thấy một loại đủ đúng 5 quả thì đập chuông ăn hết bài ngửa, đập sai bị phạt đưa bài. Chơi với bạn qua mã phòng, đấu với máy hoặc 2–6 người cùng 1 máy.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/chuongtraicay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chuông Trái Cây online – đập chuông đủ 5 quả 2–6 người | GumballZ Boardgame">
+<meta property="og:description" content="Lật bài trái cây, đủ đúng 5 quả một loại là đập chuông ăn hết bài ngửa — nhanh tay thì ăn, đập sai thì phạt!">
+<meta property="og:url" content="https://gumballzgames.vercel.app/chuongtraicay/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/chuongtraicay.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/chuongtraicay.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'chuongtraicay', name: 'Chuông Trái Cây', gid: 'chuongtraicay', color: '#F5B301', icon: '🔔' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span class="hero-fruit">🍌</span><span class="hero-bell">🔔</span><span class="hero-fruit">🍓</span></div>
+    <h1 class="logo" translate="no">Chuông <span>Trái Cây</span></h1>
+    <p class="tag">Lật bài trái cây — một loại đủ đúng <b>5 quả</b> là đập chuông ăn hết bài ngửa trên bàn. Nhanh tay thì ăn, đập sai thì phạt! 🍋🫐</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="pvp" aria-pressed="false">👥 2–6 Người</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người chơi (đấu máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2 người</button>
+        <button type="button" data-count="3" aria-pressed="false">3 người</button>
+        <button type="button" data-count="4" aria-pressed="false">4 người</button>
+        <button type="button" data-count="5" aria-pressed="false">5 người</button>
+        <button type="button" data-count="6" aria-pressed="false">6 người</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🧠 Bắt đầu chơi với máy Khó</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — bạn nhập mã rồi bấm Vào.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">2–6 người · 5–10 phút · bộ bài 56 lá chuối 🍌 dâu 🍓 chanh 🍋 mận 🫐, mỗi lá 1–5 quả · lật bài theo lượt, chỉ lá ngửa trên cùng mới tính · một loại đủ đúng 5 quả thì đập chuông ăn hết bài ngửa và lật tiếp · đập sai đưa 1 lá cho mỗi người khác · tới lượt hết bài úp thì bị loại, người cuối cùng còn lại thắng · phím Space đập chuông, Enter lật bài.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🔔 <b>2–6 người</b>, bộ bài <b>56 lá</b>: chuối 🍌, dâu 🍓, chanh 🍋, mận 🫐 — mỗi lá 1–5 quả, chia đều thành chồng úp.</li>
+          <li>🃏 Tới lượt ai, người đó <b>lật lá trên cùng</b> đặt ngửa trước mặt. Chỉ <b>lá ngửa trên cùng</b> của mỗi người mới tính.</li>
+          <li>🍓 Một loại trái cây trên các lá ngửa cộng lại <b>đúng bằng 5</b> thì ai đập chuông nhanh nhất <b>ăn hết bài ngửa</b> và <b>lật bài tiếp theo</b>.</li>
+          <li>🙈 <b>Đập sai</b> bị phạt đưa <b>1 lá cho mỗi người khác</b> còn trong ván.</li>
+          <li>💀 Tới lượt lật bài mà <b>hết bài úp</b> thì bị loại. <b>Người cuối cùng còn lại thắng</b>; chơi giới hạn thời gian thì hết giờ ai nhiều bài nhất thắng.</li>
+          <li>⌨️ Phím <b>Space</b> đập chuông, <b>Enter</b> lật bài. Trên điện thoại chạm nút chuông to giữa bàn!</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🔔 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="ctc-wrap">
+    <header class="topbar ctc-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🔔 Chuông Trái Cây</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="round" id="round" aria-live="polite"></div>
+    <div class="ctc-totals" id="totals" aria-label="Tổng số quả đang ngửa"></div>
+    <div class="ctc-players" id="players"></div>
+    <div class="ctc-controls">
+      <button class="ctc-flip" id="btn-flip" type="button">🃏<span>Lật bài</span><small>Enter</small></button>
+      <button class="ctc-bell" id="btn-bell" type="button" aria-label="Đập chuông">🔔<span>ĐẬP CHUÔNG</span><small>Space</small></button>
+    </div>
+    <div class="ctc-local-rings" id="local-rings"></div>
+    <div class="ctc-actions-row">
+      <button class="btn" id="btn-resign">🏳️ Xin thua</button>
+    </div>
+    <div class="ctc-log" id="log" aria-live="polite"></div>
+    <div class="ctc-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

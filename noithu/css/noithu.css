@@ -1,0 +1,90 @@
+/* 🐾 Nối Thú — vườn thú pastel: nền kem ấm, ô thú bo góc viền đậm,
+   đường nối vàng sáng. Bàn co giãn theo màn hình, ô chạm đủ lớn
+   trên điện thoại (bàn Khó 12 cột vẫn chạm được). */
+.nt-wrap { max-width: 1080px; margin: 0 auto; padding: 10px 12px 90px; box-sizing: border-box; }
+.nt-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.nt-topbar .back-hub { position: static; flex: none; }
+.nt-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.nt-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: ntbounce 1.6s ease-in-out infinite; }
+@keyframes ntbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD: giờ, điểm, combo, tiến độ */
+.nt-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.nt-timer { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 4px 14px; min-width: 118px; text-align: center; }
+.nt-timer.low { background: #ffe3e9; color: #b3232a; animation: ntpulse 1s ease-in-out infinite; }
+@keyframes ntpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.nt-score { font-weight: 900; font-size: 17px; background: #ffeec2; border: 3px solid #2a2340; border-radius: 14px; padding: 7px 14px; }
+.nt-combo { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #e07b1f; min-width: 92px; text-align: center; }
+.nt-combo.pop { animation: ntpop .35s ease; }
+@keyframes ntpop { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-3deg); } 100% { transform: scale(1); } }
+.nt-progress { position: relative; flex: 1 1 200px; max-width: 380px; height: 30px; background: #f1ead9; border: 3px solid #2a2340; border-radius: 999px; overflow: hidden; }
+.nt-progress-bar { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #7ed491, #3e7c4f); transition: width .3s ease; }
+.nt-progress span { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; font-weight: 900; font-size: 14px; color: #2a2340; }
+
+/* thanh đua: tiến độ mọi người */
+.nt-racers { display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto 12px; }
+.nt-racer { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+.nt-racer .nm { width: 128px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.nt-racer .track { flex: 1; height: 18px; background: #f1ead9; border: 2.5px solid #2a2340; border-radius: 999px; overflow: hidden; position: relative; }
+.nt-racer .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ffb03c, #e8734a); transition: width .35s ease; }
+.nt-racer.me .fill { background: linear-gradient(90deg, #7ed491, #3e7c4f); }
+.nt-racer.team1 .fill { background: linear-gradient(90deg, #8ec5ff, #4a7de8); }
+.nt-racer .pct { width: 92px; font-size: 13px; color: #5b5170; }
+.nt-racer.out { opacity: .45; filter: grayscale(.7); }
+
+/* bàn thú */
+.nt-board-wrap { position: relative; max-width: 880px; margin: 0 auto 14px; padding: 10px; background: linear-gradient(180deg, #eaf6e3, #d8efc8); border: 3.5px solid #2a2340; border-radius: 22px; box-shadow: 4px 4px 0 rgba(42,35,64,.18); box-sizing: border-box; }
+.nt-board { display: grid; gap: 5px; }
+.nt-cell { aspect-ratio: 1 / 1; border: 2.5px solid rgba(42,35,64,.75); border-radius: 22%; background: #fffdf5; box-shadow: 0 3px 0 rgba(42,35,64,.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; transition: transform .1s ease, background .12s ease, opacity .18s ease; min-width: 0; }
+.nt-cell .emo { line-height: 1; pointer-events: none; }
+.nt-cell.empty { background: transparent; border-color: transparent; box-shadow: none; cursor: default; }
+.nt-cell.sel { background: #ffd273; outline: 3.5px solid #e07b1f; outline-offset: 1px; transform: scale(1.1); z-index: 2; }
+.nt-cell.hint { background: #c9f2d4; outline: 3.5px dashed #1c7c3c; outline-offset: 1px; animation: nthint .55s ease-in-out infinite alternate; }
+@keyframes nthint { from { transform: scale(1); } to { transform: scale(1.13); } }
+.nt-cell.bad { animation: ntshake .32s ease; background: #ffc9d4; }
+@keyframes ntshake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.nt-cell.gone { opacity: 0; transform: scale(.4); }
+.nt-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.nt-path polyline { fill: none; stroke: #ffb03c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(255,176,60,.9)); }
+
+/* điều khiển: gợi ý / xáo / xin thua, chạm lớn dính đáy mobile */
+.nt-controls { display: flex; gap: 12px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-bottom: 12px; }
+.nt-tool { min-width: 132px; min-height: 72px; border: 3.5px solid #2a2340; border-radius: 18px; background: #fffdf5; box-shadow: 4px 4px 0 rgba(42,35,64,.22); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 30px; color: #2a2340; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; padding: 8px 16px; }
+.nt-tool span { font-size: 18px; }
+.nt-tool b { background: #e8734a; color: #fff; border: 2.5px solid #2a2340; border-radius: 999px; min-width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; padding: 0 6px; }
+.nt-tool:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.22); }
+.nt-tool:disabled { opacity: .45; cursor: default; filter: grayscale(.5); }
+#btn-hint { background: #c9f2d4; }
+#btn-shuffle { background: #d6e9ff; }
+.nt-controls .btn { align-self: center; }
+.nt-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.nt-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.nt-log .win { color: #1c7c3c; font-weight: 900; }
+.nt-log .out { color: #b3232a; font-weight: 800; }
+.nt-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* điện thoại */
+@media (max-width: 900px) {
+  .nt-board { gap: 4px; }
+  .nt-racer .nm { width: 96px; }
+}
+@media (max-width: 640px) {
+  .nt-wrap { padding: 8px 6px 118px; }
+  .nt-board-wrap { padding: 6px; border-radius: 16px; }
+  .nt-board { gap: 3px; }
+  .nt-cell { border-width: 2px; border-radius: 20%; box-shadow: 0 2px 0 rgba(42,35,64,.25); }
+  .nt-timer { font-size: 19px; min-width: 104px; }
+  .nt-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,248,230,.96); border-top: 3px solid #2a2340; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); margin: 0; }
+  .nt-tool { flex: 1; min-width: 0; min-height: 64px; font-size: 26px; }
+  .nt-controls .btn { flex: none; }
+}
+@media (max-width: 480px) {
+  .nt-board { gap: 2px; }
+  .nt-racer .nm { width: 76px; font-size: 13px; }
+  .nt-racer .pct { width: 76px; font-size: 12px; }
+  .nt-combo { min-width: 70px; font-size: 17px; }
+}

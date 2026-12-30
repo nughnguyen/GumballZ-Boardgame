@@ -1,0 +1,91 @@
+/* 🔔 Chuông Trái Cây — bàn tiệc trái cây sáng màu, chuông to giữa bàn.
+   Ghế, nhật ký, nút bấm theo hệ pastel chung của web (kem/vàng/bơ).
+   Nút chuông/lật bài là mục tiêu chạm lớn cho điện thoại. */
+.ctc-wrap { max-width: 1080px; margin: 0 auto; padding: 10px 12px 90px; box-sizing: border-box; }
+.ctc-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.ctc-topbar .back-hub { position: static; flex: none; }
+.ctc-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.ctc-topbar .sp { flex: 1; }
+.round { text-align: center; font-weight: 800; font-size: 16px; margin: 4px 0 10px; min-height: 24px; }
+.hero { font-size: 54px; line-height: 1.15; text-align: center; }
+.hero-bell { display: inline-block; animation: ctcswing 2.2s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes ctcswing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* tổng số quả đang ngửa */
+.ctc-totals { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+.ctc-total { background: #fffdf5; border: 2.5px solid #2a2340; border-radius: 999px; padding: 4px 14px; font-size: 16px; font-weight: 800; box-shadow: 2px 2px 0 rgba(42,35,64,.14); }
+.ctc-total b { font-family: 'Baloo 2', sans-serif; font-size: 19px; }
+
+/* ghế người chơi quanh bàn */
+.ctc-players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.ctc-player { background: #fffdf5; border: 3px solid #2a2340; border-radius: 18px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 12px; box-sizing: border-box; text-align: center; position: relative; transition: outline-color .12s ease, transform .12s ease; }
+.ctc-player.me { outline: 3px solid #ffd273; outline-offset: 2px; }
+.ctc-player.turn { outline: 4px solid #ff9f1c; outline-offset: 2px; transform: translateY(-3px); }
+.ctc-player.out { opacity: .45; filter: grayscale(.7); }
+.ctc-phead { display: flex; align-items: center; gap: 8px; justify-content: center; font-weight: 800; min-height: 40px; }
+.ctc-phead .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctc-turn-tag { display: inline-block; background: #ff9f1c; color: #2a2340; border: 2px solid #2a2340; border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 900; margin-top: 2px; }
+.ctc-out-tag { display: inline-block; background: #2a2340; color: #fff; border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 900; margin-top: 2px; }
+.ctc-piles { display: flex; gap: 10px; justify-content: center; align-items: stretch; margin: 10px 0 6px; }
+/* chồng bài úp */
+.ctc-deck { width: 64px; min-height: 88px; border: 3px solid #2a2340; border-radius: 12px; background: repeating-linear-gradient(45deg, #ffd273 0 8px, #ffbe4d 8px 16px); box-shadow: 3px 3px 0 rgba(42,35,64,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; color: #2a2340; box-sizing: border-box; }
+.ctc-deck .n { font-family: 'Baloo 2', sans-serif; font-size: 24px; line-height: 1; background: #fffdf5; border: 2px solid #2a2340; border-radius: 999px; padding: 1px 10px; }
+.ctc-deck small { font-size: 11px; margin-top: 4px; background: rgba(255,253,245,.85); border-radius: 6px; padding: 0 5px; }
+.ctc-deck.empty { background: #f1ead9; color: #8a7f63; }
+/* lá ngửa trên cùng */
+.ctc-card { width: 84px; min-height: 88px; border: 3px solid #2a2340; border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 rgba(42,35,64,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 2px; box-sizing: border-box; }
+.ctc-card .fruits { font-size: 21px; line-height: 1.25; letter-spacing: 1px; max-width: 76px; }
+.ctc-card .cnt { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; margin-top: 2px; }
+.ctc-card.none { background: #f7f1de; color: #8a7f63; font-weight: 800; font-size: 13px; }
+.ctc-card.f-chuoi { background: #fff6d8; } .ctc-card.f-dau { background: #ffe3e9; }
+.ctc-card.f-chanh { background: #eef8d8; } .ctc-card.f-man { background: #ece4f7; }
+.ctc-pmeta { font-size: 13px; font-weight: 700; color: #5b5170; }
+
+/* nút lật bài + chuông: mục tiêu chạm lớn, dính đáy màn hình nhỏ */
+.ctc-controls { display: flex; gap: 14px; justify-content: center; align-items: stretch; margin: 6px 0 10px; }
+.ctc-flip, .ctc-bell { border: 3.5px solid #2a2340; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #2a2340; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.ctc-flip { min-width: 132px; min-height: 104px; border-radius: 20px; background: #b8e6c9; box-shadow: 4px 4px 0 rgba(42,35,64,.25); font-size: 30px; padding: 8px 14px; }
+.ctc-flip span { font-size: 19px; line-height: 1.1; }
+.ctc-flip small, .ctc-bell small { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 800; opacity: .65; }
+.ctc-bell { min-width: 168px; min-height: 104px; border-radius: 999px; background: radial-gradient(circle at 35% 30%, #ffe9a8, #ffc93c 55%, #f5a301); box-shadow: 0 6px 0 #b97a02, 4px 10px 0 rgba(42,35,64,.2); font-size: 44px; padding: 8px 22px; }
+.ctc-bell span { font-size: 20px; letter-spacing: .5px; line-height: 1.1; }
+.ctc-bell:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #b97a02, 2px 4px 0 rgba(42,35,64,.2); }
+.ctc-flip:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.25); }
+.ctc-flip:disabled, .ctc-bell:disabled { opacity: .45; cursor: default; filter: grayscale(.4); }
+.ctc-bell.ring-pop { animation: ctcpop .45s ease; }
+@keyframes ctcpop { 0% { transform: scale(1); } 35% { transform: scale(1.14) rotate(-3deg); } 70% { transform: scale(1.05) rotate(2deg); } 100% { transform: scale(1); } }
+.ctc-local-rings { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.ctc-local-rings:empty { display: none; }
+.ctc-local-ring { min-height: 56px; min-width: 120px; border: 3px solid #2a2340; border-radius: 999px; background: #ffe9a8; box-shadow: 3px 3px 0 rgba(42,35,64,.2); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; color: #2a2340; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; padding: 8px 16px; }
+.ctc-local-ring:active:not(:disabled) { transform: translateY(2px); box-shadow: 1px 1px 0 rgba(42,35,64,.2); }
+.ctc-local-ring:disabled { opacity: .45; cursor: default; }
+.ctc-actions-row { display: flex; justify-content: center; margin-bottom: 10px; }
+.ctc-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.ctc-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.ctc-log .ring { color: #1c7c3c; font-weight: 800; }
+.ctc-log .bad { color: #b3232a; font-weight: 800; }
+.ctc-log .win { color: #b97a02; font-weight: 900; }
+.ctc-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* điện thoại: 2 ghế/hàng, chuông + lật bài dính đáy, chạm thoải mái */
+@media (max-width: 760px) {
+  .ctc-players { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ctc-topbar h1 { font-size: 21px; }
+  .hero { font-size: 44px; }
+}
+@media (max-width: 480px) {
+  .ctc-wrap { padding: 8px 8px 150px; }
+  .ctc-player { padding: 9px 6px; border-radius: 14px; }
+  .ctc-deck { width: 52px; min-height: 76px; }
+  .ctc-card { width: 70px; min-height: 76px; }
+  .ctc-card .fruits { font-size: 18px; max-width: 64px; }
+  .ctc-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,248,238,.94); border-top: 3px solid #2a2340; }
+  .ctc-flip { flex: 1; min-width: 0; min-height: 88px; font-size: 26px; }
+  .ctc-bell { flex: 1.35; min-width: 0; min-height: 88px; font-size: 38px; }
+  .ctc-bell span { font-size: 17px; }
+  .ctc-flip small, .ctc-bell small { display: none; }
+  .ctc-local-ring { min-height: 60px; flex: 1 1 40%; }
+  .round { font-size: 15px; }
+}

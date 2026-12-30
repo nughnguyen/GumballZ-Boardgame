@@ -1,0 +1,123 @@
+/* 🎴 Baccarat — bàn xanh casino + viền vàng trong shared UI.
+   Điện thoại: chip + nút Chốt dính đáy, ô đặt cược chạm lớn. */
+.bc-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.bc-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.bc-topbar .back-hub { position: static; flex: none; }
+.bc-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.bc-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: bcbounce 1.6s ease-in-out infinite; }
+@keyframes bcbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD */
+.bc-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.bc-round, .bc-xu { font-weight: 900; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 14px; }
+.bc-xu { background: #ffeec2; }
+.bc-timer { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 4px 14px; min-width: 118px; text-align: center; }
+.bc-timer.low { background: #ffe3e9; color: #b3232a; animation: bcpulse 1s ease-in-out infinite; }
+@keyframes bcpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+/* bảng cầu */
+.bc-road { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; align-content: flex-start; min-height: 34px; max-width: 720px; margin: 0 auto 6px; background: #123d2a; border: 3px solid #d9a441; border-radius: 16px; padding: 8px 10px; box-sizing: border-box; }
+.bc-road:empty::after { content: 'Bảng cầu — kết quả các lượt sẽ hiện ở đây'; color: #bfe3d2; font-weight: 700; font-size: 13px; }
+.bc-road i { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 11px; color: #fff; border: 2px solid rgba(255,255,255,.75); }
+.bc-road i.con { background: transparent; border-color: #4da3ff; color: #9fd0ff; }
+.bc-road i.cai { background: #e23b3b; }
+.bc-road i.hoa { background: #27ae60; }
+.bc-stats { text-align: center; font-weight: 800; font-size: 14px; color: #14532d; min-height: 20px; margin-bottom: 8px; }
+
+/* bàn bài */
+.bc-table { display: flex; align-items: stretch; justify-content: center; gap: 12px; max-width: 760px; margin: 0 auto 8px; background: radial-gradient(ellipse at center, #177a4c 0%, #0e5c38 70%, #0a452a 100%); border: 4px solid #d9a441; border-radius: 28px; box-shadow: 5px 5px 0 rgba(42,35,64,.25), inset 0 0 0 3px rgba(255,255,255,.18); padding: 16px 14px; box-sizing: border-box; }
+.bc-hand { flex: 1; text-align: center; border-radius: 20px; padding: 8px 4px 12px; transition: background .25s ease, box-shadow .25s ease; }
+.bc-hand.win { background: rgba(255, 215, 90, .28); box-shadow: inset 0 0 0 3px #ffd75a; }
+.bc-hand-head { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); margin-bottom: 8px; }
+.bc-total { background: #fffdf5; color: #2a2340; border: 2.5px solid #2a2340; border-radius: 999px; padding: 0 12px; font-size: 17px; }
+.bc-total:empty { display: none; }
+.bc-cards { display: flex; gap: 8px; justify-content: center; min-height: 104px; align-items: center; }
+.bc-card { width: 70px; height: 100px; background: #fffdf8; border: 3px solid #2a2340; border-radius: 12px; box-shadow: 3px 3px 0 rgba(0,0,0,.3); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; animation: bcdeal .35s ease both; }
+.bc-card .rk { font-size: 30px; line-height: 1; }
+.bc-card .su { font-size: 26px; line-height: 1.1; }
+.bc-card.red { color: #d92b2b; }
+.bc-card.black { color: #23202e; }
+.bc-card.back { background: repeating-linear-gradient(45deg, #7a1f2b 0 8px, #93293a 8px 16px); color: #ffd75a; font-size: 30px; }
+@keyframes bcdeal { from { transform: translateY(-18px) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.bc-vs { align-self: center; font-size: 28px; }
+.bc-result { text-align: center; font-weight: 900; font-size: 19px; min-height: 28px; margin-bottom: 10px; color: #14532d; }
+
+/* ô đặt cược */
+.bc-spots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 760px; margin: 0 auto 12px; }
+.bc-spot { border: 3.5px solid #2a2340; border-radius: 20px; box-shadow: 4px 4px 0 rgba(42,35,64,.22); cursor: pointer; padding: 12px 8px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: 'Baloo 2', sans-serif; color: #fff; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.bc-spot:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.22); }
+.bc-spot:disabled { opacity: .55; cursor: default; filter: grayscale(.35); }
+.bc-spot .nm { font-weight: 800; font-size: 23px; line-height: 1; }
+.bc-spot .pay { font-weight: 700; font-size: 14px; opacity: .95; }
+.bc-spot .amt { background: #fffdf5; color: #2a2340; text-shadow: none; border: 2.5px solid #2a2340; border-radius: 999px; min-width: 64px; padding: 1px 10px; font-size: 16px; font-weight: 900; }
+.bc-spot.con { background: linear-gradient(160deg, #2f7fe0, #1b56a8); }
+.bc-spot.cai { background: linear-gradient(160deg, #e04a4a, #a81b1b); }
+.bc-spot.hoa { background: linear-gradient(160deg, #2fbf71, #157347); }
+.bc-spot.doi { background: linear-gradient(160deg, #8e5bd6, #5b2a86); min-height: 78px; }
+.bc-spot.doiCon { grid-column: 1; }
+.bc-spot.doiCai { grid-column: 3; }
+.bc-spot.hit { outline: 4px solid #ffd75a; outline-offset: 2px; }
+
+/* chip xu */
+.bc-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.bc-chip { width: 64px; height: 64px; border-radius: 50%; border: 4px dashed #fffdf5; outline: 3px solid #2a2340; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; color: #fff; cursor: pointer; text-shadow: 0 1px 0 rgba(0,0,0,.4); touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; transition: transform .12s ease; }
+.bc-chip.on { transform: translateY(-7px) scale(1.12); box-shadow: 0 8px 0 rgba(42,35,64,.3); }
+.bc-chip:disabled { opacity: .45; cursor: default; }
+.bc-chip.c10 { background: #2f7fe0; } .bc-chip.c25 { background: #27ae60; }
+.bc-chip.c50 { background: #e04a4a; } .bc-chip.c100 { background: #2a2340; }
+.bc-chip.c250 { background: #d9a441; color: #2a2340; text-shadow: none; }
+
+/* điều khiển */
+.bc-controls { display: flex; gap: 12px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-bottom: 14px; }
+.bc-tool { min-width: 132px; min-height: 64px; border: 3.5px solid #2a2340; border-radius: 18px; background: #d6e9ff; box-shadow: 4px 4px 0 rgba(42,35,64,.22); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; color: #2a2340; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; padding: 8px 16px; }
+.bc-tool span { font-size: 17px; }
+.bc-tool:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.22); }
+.bc-tool:disabled { opacity: .45; cursor: default; filter: grayscale(.5); }
+#btn-lock { min-height: 64px; font-size: 20px; padding: 8px 30px; }
+.bc-controls .btn { align-self: center; }
+
+/* người chơi + nhật ký */
+.bc-players { display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto 12px; }
+.bc-player { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 6px 12px; }
+.bc-player.me { border-color: #2a2340; background: #e3f4e8; }
+.bc-player .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-player.out { opacity: .45; filter: grayscale(.7); }
+.bc-player .delta.up { color: #1c7c3c; }
+.bc-player .delta.down { color: #b3232a; }
+.bc-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.bc-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.bc-log .win { color: #1c7c3c; font-weight: 900; }
+.bc-log .out { color: #b3232a; font-weight: 800; }
+.bc-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.bc-reveal-rows { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; font-weight: 800; }
+.bc-reveal-rows .row { display: flex; gap: 8px; align-items: center; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.4); border-radius: 12px; padding: 6px 12px; }
+.bc-reveal-rows .row .nm { flex: 1; text-align: left; }
+
+/* điện thoại */
+@media (max-width: 900px) {
+  .bc-card { width: 60px; height: 88px; }
+  .bc-cards { min-height: 92px; }
+}
+@media (max-width: 640px) {
+  .bc-wrap { padding-bottom: 190px; }
+  .bc-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,253,245,.96); border-top: 3px solid #2a2340; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); margin: 0; }
+  .bc-chips { position: fixed; left: 0; right: 0; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 40; background: rgba(255,253,245,.92); padding: 8px 6px 2px; margin: 0; }
+  .bc-chip { width: 56px; height: 56px; font-size: 14px; }
+  #btn-lock { flex: 1; }
+  .bc-tool { min-width: 104px; }
+  .bc-spot { min-height: 88px; }
+  .bc-spot .nm { font-size: 19px; }
+}
+@media (max-width: 480px) {
+  .bc-card { width: 50px; height: 74px; }
+  .bc-card .rk { font-size: 24px; } .bc-card .su { font-size: 20px; }
+  .bc-cards { min-height: 78px; gap: 5px; }
+  .bc-vs { font-size: 20px; }
+  .bc-hand-head { font-size: 16px; }
+  .bc-spots { gap: 7px; }
+  .bc-spot .amt { min-width: 52px; font-size: 14px; }
+}
