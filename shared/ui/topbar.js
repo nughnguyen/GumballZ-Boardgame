@@ -74,6 +74,17 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTab);
   else addTab();
 
+  /* patch -203: 12 game CSS riêng (cangua/typhu/uno/masoi…) để .screen{position:fixed;inset:0}
+     nên màn home/phòng chờ nằm dưới topbar sticky + tabbar fixed → nút Thoát/Bắt đầu bị che,
+     không bấm được trên điện thoại. Đánh dấu html.gb-fixed-screens để topbar.css chừa inset
+     đúng cho nhóm này, không đội thêm padding cho 107 game gamekit in-flow đang đúng. */
+  function markFixedScreens() {
+    var s = document.getElementById('screen-lobby') || document.getElementById('screen-home');
+    if (s && getComputedStyle(s).position === 'fixed') document.documentElement.classList.add('gb-fixed-screens');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markFixedScreens);
+  else markFixedScreens();
+
   /* ---------- nối JS của topbar (chuyển nguyên từ script inline của trang chủ) ---------- */
   // tài khoản (nút Đăng nhập / tên + menu trong #acct)
   /* patch -130: chế độ tối — theme.js tự áp theme + nối nút #btn-theme + theo hệ thống.

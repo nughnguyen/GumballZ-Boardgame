@@ -77,8 +77,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink,var(--ink2));box-
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){.lobby-grid{grid-template-columns:1fr}}
 @media (max-width:700px){
-  .lobby-head{flex-direction:column;align-items:stretch}
-  .lobby-head .code-box{order:-1;width:100%;justify-content:space-between}
+  .lobby-head{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .lobby-head .code-box{order:0;flex:1;justify-content:space-between}
   .lobby-head .code-box b{font-size:24px}
+  /* patch -203: làm gọn home/phòng chờ trên điện thoại — vừa 1 màn, Bắt đầu luôn thấy.
+     Nav in-flow đã chiếm 56px nên home không cộng padding-top 64px nữa. */
+  #screen-home{padding:14px 12px 20px}
+  .home-card{padding:14px 14px 12px}
+  .home-card .hero{height:84px}
+  .logo{font-size:32px}
+  .tag{margin:6px 0 10px;font-size:14.5px}
+  .fld{margin-bottom:10px}
+  input[type=text],input:not([type]),select,textarea{min-height:46px;padding:9px 12px}
+  .btn-col{gap:8px}
+  .btn.big{min-height:50px;font-size:17px}
+  .join-row input,.join-row .btn{min-height:50px}
+  .home-tools{margin:10px 0 4px;gap:8px}
+  .chip{min-height:44px;padding:6px 12px}
+  .note{margin:8px 0 0}
+  .lobby{padding:12px 12px 104px}
+  .lobby-head{margin-bottom:10px;gap:8px}
+  .lobby-grid{gap:12px}
+  .panel{padding:12px 14px}
+  .plist li{min-height:48px;padding:7px 10px}
+  .opt{margin:9px 0}
+  .seg button{min-height:44px;padding:8px 12px}
+  .start-bar{padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+  .start-bar .btn{min-height:52px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

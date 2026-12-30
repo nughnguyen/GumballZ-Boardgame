@@ -75,6 +75,13 @@ header.nav.game .links{justify-content:center}
   main.shop-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   /* patch -112: trang game không có <main> nên chừa chỗ cho tab dưới bằng padding của body (chỉ trang có màn hình game) */
   body:has(.screen){padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* patch -203: nhóm game .screen fixed (html.gb-fixed-screens do topbar.js đánh dấu):
+     chừa đúng chiều cao topbar (56px) + tabbar (~73px) cho home/phòng chờ, nút Bắt đầu
+     sticky nâng lên trên tabbar như .start-bar của gamekit (patch -173). Poker in-flow
+     nhưng #btn-start sticky bottom:10px cũng được nâng. Không đụng #screen-game. */
+  html.gb-fixed-screens #screen-lobby{padding-top:70px!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;scroll-padding-top:70px;scroll-padding-bottom:96px}
+  html.gb-fixed-screens #screen-home{padding-top:66px!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;scroll-padding-top:66px;scroll-padding-bottom:88px}
+  #screen-lobby:not(:has(.start-bar)) #btn-start{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 }
 /* patch -166: mở từ màn hình chính (standalone) + viewport-fit=cover thì nội dung tràn lên
    vùng status bar — chừa đúng chiều cao notch cho thanh trên. Chỉ áp khi standalone nên
@@ -95,3 +102,12 @@ header.nav.game .links{justify-content:center}
   .setbtn{display:none}
   .acct .ac-btn .v{display:none}
 }
+/* patch -203: desktop nhóm .screen fixed cũng chừa topbar game (~72px) cho Thoát/home */
+@media (min-width:1151px){
+  html.gb-fixed-screens #screen-lobby{padding-top:86px!important}
+  html.gb-fixed-screens #screen-home{padding-top:80px!important;overflow-y:auto!important}
+}
+/* patch -203: bỏ nút hướng dẫn ở màn đầu khi vừa chọn game (📖 Hướng dẫn / 🎓 Học chơi
+   nhanh) — hướng dẫn chuyển vào trong ván (chỉ từng chỗ bấm). Trang huong-dan giữ cho
+   SEO nhưng không còn nút dẫn vào từ home. Nút hướng dẫn trong ván (#btn-guide) giữ nguyên. */
+#screen-home #btn-guide-home,#screen-home .gumballz-tut-btn,#screen-home #btn-tut{display:none!important}

@@ -231,7 +231,9 @@ body .foot-note{margin:18px auto 0;padding:0 20px;max-width:1180px}
 body .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;background:var(--neo-y1);border-top:2px solid var(--neo-ink);margin-top:16px;padding:12px 20px;font:800 13px Nunito,sans-serif;color:var(--on-accent)}
 
 /* ---------- màn hình chờ / lobby (gamekit + typhu) ---------- */
-#screen-home{padding-top:56px}
+/* patch -203: bỏ padding-top:56px — nav in-flow đã chiếm chỗ, cộng nữa làm home dài thêm
+   56px trên điện thoại; nhóm .screen fixed được topbar.css chừa inset riêng. */
+#screen-home{padding-top:14px}
 .home-card{width:min(480px,100%)}
 .home-card .logo small{display:block;font-size:16px;color:var(--text2);margin-top:6px}
 .home-card .home-tools .chip{min-height:44px}

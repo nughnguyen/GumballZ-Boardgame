@@ -110,8 +110,12 @@
     update();
   }
 
-  if (document.body) build();
-  else document.addEventListener('DOMContentLoaded', build);
+  /* patch -203: script footer đặt trước các <section class="screen"> ở 26 game mà chưa có
+     placeholder <footer class="gmf"> thì appendChild lúc parse làm footer 959px nằm TRƯỚC
+     home/phòng chờ, phải cuộn qua mới thấy game. Đang parse thì hoãn tới DOMContentLoaded
+     để footer luôn ở cuối body. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
 
   // patch -150: link Xếp hạng trong footer giờ là link thường tới trang riêng /xephang/ —
   // không còn mở modal nên bỏ delegation mở leaderboard.js.

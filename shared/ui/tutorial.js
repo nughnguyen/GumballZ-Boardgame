@@ -67,6 +67,10 @@ export async function openTutorial() {
   draw(); document.body.append(el); requestAnimationFrame(() => el.classList.add('on'));
 }
 function init() {
+  /* patch -203: bỏ nút 🎓 Học chơi nhanh + tự hiện lần đầu ở màn đầu — hướng dẫn chuyển
+     vào trong ván (chỉ từng chỗ bấm + nổi bật nút hành động). openTutorial/askRules giữ
+     lại cho nơi khác gọi. */
+  return;
   const guide = $('#btn-guide-home');
   // nút mở lại cạnh nút Hướng dẫn ở màn hình đầu
   if (guide && !$('#btn-tut')) {
