@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nối Thú online – nối hai con giống nhau kiểu Pikachu, đua 1–8 người | GumballZ Boardgame</title>
+<meta name="description" content="Nối Thú online miễn phí: nối hai con thú giống nhau bằng đường rẽ không quá 2 lần, kiểu Pikachu/Onet cổ điển. Chơi một mình qua màn, đua với máy hoặc cả phòng 8 người cùng dọn một bàn, có chia đội, 3 gợi ý và 2 lần xáo bàn.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/noithu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nối Thú online – nối hai con giống nhau kiểu Pikachu, đua 1–8 người | GumballZ Boardgame">
+<meta property="og:description" content="Nối hai bé thú giống nhau, đường rẽ không quá 2 lần — dọn sạch bàn trước khi hết giờ, đua cả phòng 8 người!">
+<meta property="og:url" content="https://gumballzgames.vercel.app/noithu/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/noithu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/noithu.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'noithu', name: 'Nối Thú', gid: 'noithu', color: '#E8734A', icon: '🐾' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>🐶</span><span class="hero-mid">🐾</span><span>🐱</span></div>
+    <h1 class="logo" translate="no">Nối <span>Thú</span></h1>
+    <p class="tag">Nối hai bé thú <b>giống nhau</b> bằng đường rẽ <b>không quá 2 lần</b> — dọn sạch bàn trước khi hết giờ! 🐾</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="solo" aria-pressed="false">🧩 Một mình</button>
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người đua (bạn + máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2</button>
+        <button type="button" data-count="3" aria-pressed="false">3</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="6" aria-pressed="false">6</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🧩 Bắt đầu dọn bàn</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — cả phòng tối đa 8 người cùng đua một bàn, có chế độ chia đội.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">1–8 người · nối hai con giống nhau, đường tối đa 3 đoạn qua ô trống, vòng được ngoài mép bàn · hết đường nối bàn tự xáo miễn phí · 3 gợi ý 💡, 2 lần xáo 🔀 · 36 loài thú · cả phòng đua cùng một bố cục, sạch trước thắng.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🐾 Chọn <b>2 con giống nhau</b> nối được bằng đường <b>rẽ không quá 2 lần</b>, chỉ qua ô trống, vòng được ngoài mép bàn.</li>
+          <li>🏁 Cả phòng cùng dọn <b>một bố cục bàn</b> (mỗi người một bản sao), <b>sạch trước thắng</b>. Hết giờ: dọn nhiều cặp nhất thắng.</li>
+          <li>🔀 Hết đường nối: bàn <b>tự xáo miễn phí</b>. Mỗi người có <b>3 gợi ý</b> 💡 và <b>2 lần xáo</b> chủ động.</li>
+          <li>🔥 Nối liên tiếp trong 5 giây ăn <b>combo</b> cộng điểm; sạch bàn còn thừa giờ cộng 1 điểm/giây.</li>
+          <li>👥 Bật <b>chia đội</b>: ghế chẵn một đội, ghế lẻ một đội — đội có người sạch trước thắng.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🐾 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="nt-wrap">
+    <header class="topbar nt-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🐾 Nối Thú</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="nt-hud" id="hud">
+      <div class="nt-timer" id="timer" aria-live="polite">⏱️ --:--</div>
+      <div class="nt-score" id="score">⭐ 0 điểm</div>
+      <div class="nt-combo" id="combo"></div>
+      <div class="nt-progress"><div class="nt-progress-bar" id="progress-bar"></div><span id="progress-text">0/0 cặp</span></div>
+    </div>
+    <div class="nt-racers" id="racers"></div>
+    <div class="nt-board-wrap" id="board-wrap">
+      <div class="nt-board" id="board" role="grid" aria-label="Bàn thú"></div>
+      <svg class="nt-path" id="path-svg" aria-hidden="true"></svg>
+    </div>
+    <div class="nt-controls" id="controls">
+      <button class="nt-tool" id="btn-hint" type="button">💡<span>Gợi ý</span><b id="hint-count">3</b></button>
+      <button class="nt-tool" id="btn-shuffle" type="button">🔀<span>Xáo bàn</span><b id="shuffle-count">2</b></button>
+      <button class="btn" id="btn-resign">🏳️ Xin thua</button>
+    </div>
+    <div class="nt-log" id="log" aria-live="polite"></div>
+    <div class="nt-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

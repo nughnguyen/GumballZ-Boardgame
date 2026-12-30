@@ -1,0 +1,117 @@
+/* 🐺 Sói Đồng Cỏ — đồng cỏ đêm trăng: nền kem ấm, thẻ bài vàng cỏ,
+   sói/trăng làm điểm nhấn. Ghế, nhật ký, nút bấm theo hệ pastel
+   chung của web. Nút SÓI và ô hô số là mục tiêu chạm lớn cho mobile. */
+.sdc-wrap { max-width: 1080px; margin: 0 auto; padding: 10px 12px 90px; box-sizing: border-box; }
+.sdc-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.sdc-topbar .back-hub { position: static; flex: none; }
+.sdc-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.sdc-topbar .sp { flex: 1; }
+.round { text-align: center; font-weight: 800; font-size: 16px; margin: 4px 0 8px; min-height: 24px; }
+.hero { font-size: 54px; line-height: 1.15; text-align: center; }
+.hero-wolf { display: inline-block; animation: sdchowl 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes sdchowl { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-7deg) translateY(-3px); } 60% { transform: rotate(4deg); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* băng số đang hô */
+.sdc-bidbanner { text-align: center; margin: 0 auto 12px; max-width: 640px; background: linear-gradient(180deg, #2e4a3a, #22382c); color: #fff8e6; border: 3px solid #2a2340; border-radius: 16px; box-shadow: 3px 3px 0 rgba(42,35,64,.2); padding: 8px 14px; font-weight: 800; font-size: 17px; min-height: 26px; }
+.sdc-bidbanner b { font-family: 'Baloo 2', sans-serif; font-size: 24px; color: #ffd273; }
+.sdc-bidbanner:empty { display: none; }
+
+/* ghế người chơi quanh đồng cỏ */
+.sdc-players { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.sdc-player { background: #fffdf5; border: 3px solid #2a2340; border-radius: 18px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 12px; box-sizing: border-box; text-align: center; position: relative; transition: outline-color .12s ease, transform .12s ease; }
+.sdc-player.me { outline: 3px solid #ffd273; outline-offset: 2px; }
+.sdc-player.turn { outline: 4px solid #3e7c4f; outline-offset: 2px; transform: translateY(-3px); }
+.sdc-player.out { opacity: .45; filter: grayscale(.7); }
+.sdc-player.loser { outline: 4px solid #b3232a; outline-offset: 2px; }
+.sdc-phead { display: flex; align-items: center; gap: 8px; justify-content: center; font-weight: 800; min-height: 40px; }
+.sdc-phead .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sdc-lives { font-size: 16px; letter-spacing: 2px; min-height: 22px; }
+.sdc-lives .lost { opacity: .25; filter: grayscale(1); }
+.sdc-turn-tag { display: inline-block; background: #3e7c4f; color: #fff; border: 2px solid #2a2340; border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 900; margin-top: 2px; }
+.sdc-out-tag { display: inline-block; background: #2a2340; color: #fff; border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 900; margin-top: 2px; }
+.sdc-bid-tag { display: inline-block; background: #ffd273; color: #2a2340; border: 2px solid #2a2340; border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 900; margin-top: 2px; }
+/* lá bài trên trán */
+.sdc-card { width: 84px; min-height: 104px; margin: 10px auto 6px; border: 3px solid #2a2340; border-radius: 14px; background: linear-gradient(180deg, #fff8e6, #ffeec2); box-shadow: 3px 3px 0 rgba(42,35,64,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box; }
+.sdc-card .big { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #2a2340; }
+.sdc-card .sub { font-size: 12px; font-weight: 800; color: #5b5170; }
+.sdc-card.neg { background: linear-gradient(180deg, #ffe3e9, #ffc9d4); }
+.sdc-card.neg .big { color: #b3232a; }
+.sdc-card.special { background: linear-gradient(180deg, #e4e0ff, #c9c2ff); }
+.sdc-card.hidden { background: repeating-linear-gradient(45deg, #3e7c4f 0 10px, #356b44 10px 20px); color: #fff8e6; }
+.sdc-card.hidden .big { color: #fff8e6; font-size: 34px; }
+.sdc-card.hidden .sub { color: rgba(255,248,230,.85); }
+.sdc-card.none { background: #f1ead9; color: #8a7f63; font-weight: 800; font-size: 13px; }
+.sdc-pmeta { font-size: 13px; font-weight: 700; color: #5b5170; }
+
+/* hộp lật bài: chi tiết cách tính tổng */
+.sdc-reveal { max-width: 720px; margin: 0 auto 14px; }
+.sdc-reveal:empty { display: none; }
+.sdc-reveal-box { background: #fffdf5; border: 3px solid #2a2340; border-radius: 18px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 14px 16px; font-weight: 700; line-height: 1.6; }
+.sdc-reveal-box h3 { margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-size: 20px; }
+.sdc-reveal-box .total { font-family: 'Baloo 2', sans-serif; font-size: 22px; }
+.sdc-reveal-box .bad { color: #b3232a; font-weight: 900; }
+.sdc-reveal-box .good { color: #1c7c3c; font-weight: 900; }
+
+/* điều khiển hô số + SÓI: chạm lớn, dính đáy màn hình nhỏ */
+.sdc-controls { display: flex; gap: 14px; justify-content: center; align-items: stretch; margin: 6px 0 10px; flex-wrap: wrap; }
+.sdc-bidbox { display: flex; flex-direction: column; gap: 8px; }
+.sdc-quick { display: flex; gap: 8px; }
+.sdc-q { flex: 1; min-height: 44px; min-width: 64px; border: 3px solid #2a2340; border-radius: 12px; background: #e8f5e9; box-shadow: 2px 2px 0 rgba(42,35,64,.2); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; color: #2a2340; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sdc-q:active:not(:disabled) { transform: translateY(2px); box-shadow: 1px 1px 0 rgba(42,35,64,.2); }
+.sdc-q:disabled { opacity: .45; cursor: default; }
+.sdc-bidrow { display: flex; gap: 8px; }
+#bid-input { width: 104px; min-height: 64px; border: 3px solid #2a2340; border-radius: 14px; background: #fff; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px; text-align: center; color: #2a2340; box-sizing: border-box; }
+.sdc-bid, .sdc-wolf, .sdc-next { border: 3.5px solid #2a2340; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #2a2340; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.sdc-bid { min-width: 118px; min-height: 64px; border-radius: 14px; background: #b8e6c9; box-shadow: 4px 4px 0 rgba(42,35,64,.25); font-size: 24px; padding: 6px 14px; }
+.sdc-bid span { font-size: 17px; line-height: 1.1; }
+.sdc-wolf { min-width: 168px; min-height: 116px; border-radius: 999px; background: radial-gradient(circle at 35% 30%, #ffe9a8, #ffb03c 55%, #e07b1f); box-shadow: 0 6px 0 #9a5510, 4px 10px 0 rgba(42,35,64,.2); font-size: 46px; padding: 8px 22px; }
+.sdc-wolf span { font-size: 22px; letter-spacing: 1px; line-height: 1.1; }
+.sdc-next { min-width: 200px; min-height: 88px; border-radius: 20px; background: #b8e6c9; box-shadow: 4px 4px 0 rgba(42,35,64,.25); font-size: 30px; padding: 8px 18px; }
+.sdc-next span { font-size: 18px; line-height: 1.1; }
+.sdc-wolf:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #9a5510, 2px 4px 0 rgba(42,35,64,.2); }
+.sdc-bid:active:not(:disabled), .sdc-next:active:not(:disabled) { transform: translateY(3px); box-shadow: 1px 1px 0 rgba(42,35,64,.25); }
+.sdc-bid:disabled, .sdc-wolf:disabled, .sdc-next:disabled { opacity: .45; cursor: default; filter: grayscale(.4); }
+.sdc-wolf.howl-pop { animation: sdcpop .5s ease; }
+@keyframes sdcpop { 0% { transform: scale(1); } 35% { transform: scale(1.13) rotate(-3deg); } 70% { transform: scale(1.05) rotate(2deg); } 100% { transform: scale(1); } }
+.sdc-actions-row { display: flex; justify-content: center; margin-bottom: 10px; }
+.sdc-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.sdc-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.sdc-log .wolf { color: #b3232a; font-weight: 800; }
+.sdc-log .win { color: #1c7c3c; font-weight: 900; }
+.sdc-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* màn che đưa máy (chơi chung máy) */
+.sdc-pass { position: fixed; inset: 0; z-index: 60; background: rgba(34,56,44,.96); display: flex; align-items: center; justify-content: center; padding: 18px; box-sizing: border-box; }
+.sdc-pass-box { background: #fffdf5; border: 3px solid #2a2340; border-radius: 22px; box-shadow: 5px 5px 0 rgba(0,0,0,.3); padding: 26px 22px; max-width: 420px; text-align: center; }
+.sdc-pass-icon { font-size: 58px; line-height: 1.1; }
+.sdc-pass-box h2 { font-family: 'Baloo 2', sans-serif; margin: 6px 0; }
+.sdc-pass-box p { font-weight: 600; color: #5b5170; line-height: 1.55; }
+.sdc-pass-box .btn { min-height: 60px; width: 100%; }
+
+/* điện thoại: 2–3 ghế/hàng, điều khiển dính đáy, chạm thoải mái */
+@media (max-width: 900px) {
+  .sdc-players { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .sdc-players { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sdc-topbar h1 { font-size: 21px; }
+  .hero { font-size: 44px; }
+}
+@media (max-width: 480px) {
+  .sdc-wrap { padding: 8px 8px 190px; }
+  .sdc-player { padding: 9px 6px; border-radius: 14px; }
+  .sdc-card { width: 72px; min-height: 92px; }
+  .sdc-card .big { font-size: 34px; }
+  .sdc-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,248,238,.95); border-top: 3px solid #2a2340; flex-wrap: nowrap; }
+  .sdc-bidbox { flex: 1.25; min-width: 0; }
+  .sdc-q { min-width: 0; min-height: 40px; }
+  #bid-input { width: 76px; min-height: 60px; font-size: 24px; }
+  .sdc-bid { flex: 1; min-width: 0; min-height: 60px; font-size: 20px; }
+  .sdc-wolf { flex: 1; min-width: 0; min-height: 108px; font-size: 38px; }
+  .sdc-wolf span { font-size: 19px; }
+  .sdc-next { flex: 1; min-width: 0; min-height: 88px; }
+  .round { font-size: 15px; }
+  .sdc-bidbanner { font-size: 15px; }
+}

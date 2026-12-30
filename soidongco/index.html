@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sói Đồng Cỏ online – thấy bài người khác, không thấy bài mình 2–10 người | GumballZ Boardgame</title>
+<meta name="description" content="Sói Đồng Cỏ online: lá bài dán trên trán, thấy bài mọi người trừ bài mình — hô số cao dần hoặc hô SÓI bắt người hô lố. Mỗi người 3 mạng, lá đặc biệt Bốc thêm, Trăng, Nhân đôi. Chơi với bạn qua mã phòng, đấu với máy hoặc cùng 1 máy.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/soidongco/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sói Đồng Cỏ online – thấy bài người khác, không thấy bài mình 2–10 người | GumballZ Boardgame">
+<meta property="og:description" content="Lá bài dán trên trán: hô số cao dần, hoặc hô SÓI bắt người hô lố — ai còn mạng cuối cùng thắng!">
+<meta property="og:url" content="https://gumballzgames.vercel.app/soidongco/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/soidongco.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/soidongco.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'soidongco', name: 'Sói Đồng Cỏ', gid: 'soidongco', color: '#3E7C4F', icon: '🐺' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span class="hero-moon">🌙</span><span class="hero-wolf">🐺</span><span class="hero-grass">🌾</span></div>
+    <h1 class="logo" translate="no">Sói <span>Đồng Cỏ</span></h1>
+    <p class="tag">Lá bài dán trên trán — thấy bài mọi người, <b>không thấy bài mình</b>. Hô số cao dần, hoặc hô <b>SÓI!</b> bắt người hô lố! 🌾</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="pvp" aria-pressed="false">👥 2–10 Người</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người chơi (đấu máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2</button>
+        <button type="button" data-count="3" aria-pressed="false">3</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="5" aria-pressed="false">5</button>
+        <button type="button" data-count="6" aria-pressed="false">6</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+        <button type="button" data-count="10" aria-pressed="false">10</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🧠 Bắt đầu chơi với máy Khó</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — bạn nhập mã rồi bấm Vào.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">2–10 người · khoảng 10 phút · mỗi người 3 mạng ❤️ · lá bài trên trán: thấy bài người khác, không thấy bài mình · hô tổng số điểm cao dần hoặc hô SÓI bắt người hô lố · lá đặc biệt ❓ Bốc thêm, 🌙 Trăng (lá lớn nhất = 0), ✖2 Nhân đôi · người cuối cùng còn lại thắng.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🐺 <b>2–10 người</b>, mỗi người <b>3 mạng</b> ❤️ và 1 lá bài dán trên trán: thấy bài mọi người, <b>không thấy bài mình</b>.</li>
+          <li>🗣️ Lần lượt hô một số: đoán <b>tổng tất cả các lá</b> ít nhất là bấy nhiêu. Người sau phải hô <b>cao hơn</b>…</li>
+          <li>🌙 …hoặc hô <b>SÓI!</b> nếu nghĩ người trước hô lố. Lật bài cộng lại: tổng <b>nhỏ hơn</b> số hô thì người hô mất mạng, tổng <b>bằng hoặc lớn hơn</b> thì người bắt mất mạng.</li>
+          <li>🃏 Lá đặc biệt: <b>❓ Bốc thêm</b> (bốc lá số thay thế), <b>🌙 Trăng</b> (lá số lớn nhất tính là 0), <b>✖2 Nhân đôi</b> tổng.</li>
+          <li>🏆 Hết mạng bị loại, người vừa mất mạng <b>hô trước</b> vòng sau. <b>Người cuối cùng còn lại thắng.</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🐺 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="sdc-wrap">
+    <header class="topbar sdc-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🐺 Sói Đồng Cỏ</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="round" id="round" aria-live="polite"></div>
+    <div class="sdc-bidbanner" id="bidbanner" aria-live="polite"></div>
+    <div class="sdc-players" id="players"></div>
+    <div class="sdc-reveal" id="reveal"></div>
+    <div class="sdc-controls" id="controls">
+      <div class="sdc-bidbox">
+        <div class="sdc-quick">
+          <button type="button" class="sdc-q" data-add="1">+1</button>
+          <button type="button" class="sdc-q" data-add="2">+2</button>
+          <button type="button" class="sdc-q" data-add="5">+5</button>
+        </div>
+        <div class="sdc-bidrow">
+          <input id="bid-input" type="number" inputmode="numeric" step="1" aria-label="Số bạn hô">
+          <button class="sdc-bid" id="btn-bid" type="button">🗣️<span>Hô số</span></button>
+        </div>
+      </div>
+      <button class="sdc-wolf" id="btn-wolf" type="button" aria-label="Hô Sói">🐺<span>SÓI!</span></button>
+      <button class="sdc-next" id="btn-next" type="button" style="display:none">▶️<span>Vòng tiếp theo</span></button>
+    </div>
+    <div class="sdc-actions-row">
+      <button class="btn" id="btn-resign">🏳️ Xin thua</button>
+    </div>
+    <div class="sdc-log" id="log" aria-live="polite"></div>
+    <div class="sdc-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+  <div class="sdc-pass" id="pass" style="display:none">
+    <div class="sdc-pass-box">
+      <div class="sdc-pass-icon">🐺</div>
+      <h2 id="pass-title">Đưa máy cho người tới lượt</h2>
+      <p>Bài của mọi người đang được che. Chỉ người tới lượt mới bấm nút dưới đây để xem bàn từ góc của mình.</p>
+      <button class="btn big pri" id="btn-pass">👀 Tôi là người tới lượt — xem bàn</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>
