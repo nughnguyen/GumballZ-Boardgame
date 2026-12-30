@@ -254,3 +254,76 @@ html[data-theme="dark"] .psel select{background-image:url("data:image/svg+xml,%3
 @media (pointer:coarse){
   .livetag{backdrop-filter:none;background:#0f2a1ce6}
 }
+
+/* ===== 🧱 UI MỚI: BENTO GRID × NEO-BRUTALISM (2026-12-31) =====
+   Hero/kệ/tile thành ô bento viền đen dày, bóng cứng lệch, màu phẳng đậm,
+   badge sticker nghiêng, nút chunky lún khi bấm. Chỉ override, giữ nguyên
+   markup/logic cũ; dark mode dùng biến --ink/--card/--bg sẵn có. */
+main{max-width:1240px}
+.hero{gap:16px;align-items:stretch}
+.playzone{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:22px 22px 18px}
+.hero-kicker{display:inline-block;background:var(--y1);color:#241A38;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg)}
+.hero-title{text-transform:uppercase;letter-spacing:.5px}
+.daily{border:3px solid var(--ink)!important;border-radius:24px!important;box-shadow:8px 8px 0 var(--ink)!important}
+.play-cards{gap:12px}
+.play-card{border:3px solid var(--ink)!important;border-radius:18px!important;box-shadow:5px 5px 0 var(--ink)!important;transition:transform .12s,box-shadow .12s}
+.play-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)!important}
+.play-card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)!important}
+.play-card:nth-child(2){background:var(--p2)!important;color:#241A38!important}
+.play-card:nth-child(3){background:var(--p3)!important;color:#241A38!important}
+.code-row input{border:3px solid var(--ink)!important;border-radius:14px!important}
+.code-row button{border:3px solid var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink);font-weight:900}
+.code-row button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bento-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.bstat{border:3px solid var(--ink);border-radius:16px;padding:8px 6px;text-align:center;color:#241A38;box-shadow:4px 4px 0 var(--ink);font:inherit}
+.bstat b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}
+.bstat small{font:800 11.5px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.bs-y{background:var(--y1)}.bs-p{background:#FFB9CF}.bs-t{background:var(--p2)}
+.bs-r{background:var(--p1);color:#FFFDF9;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.bs-r:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.bs-r:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.rooms-sec,.hot{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);padding:16px 18px;margin:18px 0}
+.rooms-top h2,.hot h2,.sec-head h2{text-transform:uppercase}
+.rooms-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rooms-filter{display:flex;gap:6px;flex-wrap:wrap}
+.rooms-filter button,#rooms-refresh{min-height:40px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:800 13.5px Nunito,sans-serif;padding:5px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.rooms-filter button[aria-pressed="true"]{background:var(--y1);color:#241A38}
+#rooms-refresh{width:44px;padding:0;font-size:18px}
+.rooms-filter button:active,#rooms-refresh:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.room-card{border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.room-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.room-tag{font:800 11px Nunito,sans-serif;border:2px solid var(--ink);border-radius:999px;padding:1px 7px;vertical-align:2px;color:#241A38}
+.room-tag.new{background:var(--p2)}.room-tag.near{background:var(--y1)}.room-tag.full{background:#FFB9CF}
+.hot-card{border:3px solid var(--ink)!important;border-radius:20px!important;box-shadow:5px 5px 0 var(--ink)!important}
+.hot-card:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:7px 7px 0 var(--ink)!important}
+.sec-head{gap:10px;flex-wrap:wrap}
+.filter button,.dur-filter button{border:2.5px solid var(--ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;min-height:44px}
+.filter button[aria-pressed="true"]{background:var(--ink)!important;color:var(--on-ink)!important}
+.dur-filter button[aria-pressed="true"]{background:var(--p2)!important;color:#241A38!important}
+.random-btn{min-height:48px;border:3px solid var(--ink);border-radius:999px;background:var(--p1);color:#FFFDF9;font:800 15px "Baloo 2",Nunito,sans-serif;padding:8px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.random-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.psel select{border:2.5px solid var(--ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ink);min-height:44px}
+.shelf{border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);padding:14px 16px 18px;margin:18px 0}
+.shelf-h h3 span{text-transform:uppercase}
+.shelf-all{border:2.5px solid var(--ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ink);min-height:44px;font-weight:800}
+.tile{border:3px solid var(--ink)!important;border-radius:20px!important;box-shadow:5px 5px 0 var(--ink)!important;transition:transform .12s,box-shadow .12s;position:relative}
+.tile:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)!important}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)!important}
+.tile .tags i{border:2px solid var(--ink);border-radius:999px;font-weight:800}
+.tile .badge{border:2.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink);transform:rotate(3deg);font-weight:900}
+.tile .badge.new{background:var(--p2)!important;color:#241A38!important}
+.fav-btn{position:absolute;top:8px;right:8px;z-index:5;width:44px;height:44px;border:2.5px solid var(--ink);border-radius:50%;background:var(--card);font-size:19px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;padding:0}
+.fav-btn.on{background:#FFD9E4}
+.fav-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tile:has(.badge) .fav-btn{top:52px}
+.tile.rolling{outline:5px solid var(--y1);outline-offset:2px;transform:scale(1.04) rotate(-1deg);z-index:3}
+.tile.soon{font:inherit;color:var(--ink);cursor:pointer;background:repeating-linear-gradient(45deg,var(--y2) 0 14px,var(--card) 14px 28px)}
+.random-ov{position:fixed;inset:0;z-index:9998;background:var(--overlay);display:grid;place-items:center;padding:16px}
+.random-box{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:22px;max-width:420px;width:100%;text-align:center}
+.random-box b{font:800 26px "Baloo 2",Nunito,sans-serif;display:block}
+.random-box div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.random-box a,.random-box button{min-height:48px;border:3px solid var(--ink);border-radius:999px;padding:10px 18px;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink);background:var(--card);display:inline-flex;align-items:center}
+.random-box .random-go{background:var(--p1);color:#FFFDF9}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.bento-stats{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){main{padding:10px 10px 28px}.playzone{padding:16px 14px;box-shadow:6px 6px 0 var(--ink)}.rooms-sec,.hot,.shelf{padding:12px 12px 14px;box-shadow:5px 5px 0 var(--ink);border-radius:20px}.bento-stats{grid-template-columns:repeat(2,1fr)}.bstat b{font-size:20px}.filter,.dur-filter{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;scrollbar-width:none}.filter button,.dur-filter button{flex:none}.rooms-tools{width:100%}.rooms-filter{overflow-x:auto;flex-wrap:nowrap}.tile{box-shadow:4px 4px 0 var(--ink)!important}}
+@media (prefers-reduced-motion:reduce){.tile,.play-card,.hot-card,.bs-r{transition:none}.tile.rolling{transform:none}}
