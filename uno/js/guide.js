@@ -26,7 +26,7 @@ export const CARD_HELP = {
 };
 // lá không có trong bộ cổ điển → lần đầu gặp sẽ hiện gợi ý
 export const NEW_TYPES = ['skipall', 'discall', 'd4', 'wrd4', 'wd6', 'wd10', 'roulette', 'wtd4', 'wup', 'tornado', 'nou', 'shield', 'dq', 'gift', 'steal', 'wswap'];
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 const C = (color, type, num = null) => ({ id: 'g' + color + type + num, color, type, num });
 const row = (cardHTML, items) => `<div class="cards-row">${items.map(([c, t]) => `<div>${cardHTML(c)}<span>${t}</span></div>`).join('')}</div>`;

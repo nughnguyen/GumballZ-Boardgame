@@ -1,5 +1,5 @@
 // Hướng dẫn luật Poker Texas Hold'em (tiếng Việt, có ví dụ)
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 const ROWS = [
   ['Thùng phá sảnh', 'Straight flush', '5 lá liên tiếp cùng chất. Cao nhất là 10-J-Q-K-A (Hoàng gia).', 'Ts Js Qs Ks As'],

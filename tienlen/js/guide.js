@@ -1,7 +1,7 @@
 // Hướng dẫn luật Tiến Lên miền Nam (tiếng Việt, có ví dụ lá bài)
 import { cardHTML } from './cards.js?v=9';
 import { PAY, TOI_TRANG, DEFAULT_OPTS, VE_HEO } from './engine.js?v=5';
-import { gp } from '../../shared/ui/guidepics.js?v=5';
+import { gp } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 
 const R = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2'], SU = '♠♣♦♥';

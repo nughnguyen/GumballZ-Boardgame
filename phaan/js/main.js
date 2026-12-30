@@ -200,7 +200,7 @@ function renderPlay(v, ctx) {
   // ctx: { act, open, lockHintText, hintText, feed, solo, onEnd }
   const C = caseById(v.cid);
   const head = ctx.solo ? $('#solo-stats') : $('#myscore');
-  if (head) head.textContent = `⭐ ${v.score}đ · ${v.timer ? '⏱️ ' + E.clock(Math.max(0, v.left == null ? 0 : v.left)) : '🕐 ' + E.clock(v.elapsed)} · Chặng ${Math.min(v.stage + 1, v.total)}/${v.total}`;
+  if (head) head.textContent = `⭐ ${v.score}đ · ${v.timer ? '⏱️ ' + E.clock(Math.max(0, v.left == null ? 0 : v.left)) : '🕐 ' + E.clock(v.elapsed)} · Chặng ${Math.min(v.stage ? v.stage.n : v.total, v.total)}/${v.total}`;
   const roundEl = ctx.solo ? $('#solo-title') : $('#round');
   if (roundEl) roundEl.textContent = `${v.title} · ${DIFF[v.difficulty] || ''}`;
   const docsEl = ctx.solo ? $('#solo-docs') : $('#board');
@@ -356,7 +356,7 @@ let onlineHint = '', onlineLockHints = {};
 function renderOnline(v, prev) {
   const C = caseById(v.cid);
   $('#round').textContent = `${v.title} · ${DIFF[v.difficulty] || ''}`;
-  $('#myscore').textContent = `⭐ ${v.score}đ · ${v.timer ? '⏱️ ' + E.clock(Math.max(0, v.left == null ? 0 : v.left)) : '🕐 ' + E.clock(v.elapsed)} · Chặng ${Math.min(v.stage + 1, v.total)}/${v.total}`;
+  $('#myscore').textContent = `⭐ ${v.score}đ · ${v.timer ? '⏱️ ' + E.clock(Math.max(0, v.left == null ? 0 : v.left)) : '🕐 ' + E.clock(v.elapsed)} · Chặng ${Math.min(v.stage ? v.stage.n : v.total, v.total)}/${v.total}`;
   const t = v.left;
   $('#tbar').innerHTML = v.timer ? `<i style="width:${Math.max(0, Math.min(100, (t || 0) / E.TIMER * 100))}%"></i>` : '<i style="width:100%"></i>';
   if (v.ev && (!prev || !prev.ev || prev.ev.seq !== v.ev.seq)) {

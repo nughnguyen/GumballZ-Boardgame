@@ -1,5 +1,5 @@
 import { GMODES, GMODE_KEYS } from './engine.js?v=13';
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 const big = e => `<span style="font-size:34px;line-height:1">${e}</span>`;
 // Hướng dẫn luật Scribble it!

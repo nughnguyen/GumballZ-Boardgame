@@ -25,12 +25,14 @@ export function guideCss() {
   injected = true; const s = document.createElement('style'); s.id = 'gumballz-guidepics'; s.textContent = CSS; document.head.appendChild(s);
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-// GI = { key: [w, h] } (ảnh ở img/guide/key.webp), GV = số phiên bản cache
+// GI = { key: [w, h] } – patch -206: bỏ ảnh cũ img/guide, dùng ảnh chụp mới shared/img/guide-new/<game>-{home,lobby,game}.webp
 const extras = new Set();
 export function gp(GI, GV = 1, extraCss = '') {
   guideCss();
   if (extraCss && typeof document !== 'undefined' && !extras.has(extraCss)) { extras.add(extraCss); const s = document.createElement('style'); s.textContent = extraCss; document.head.appendChild(s); }
-  const img = (k, alt) => { const d = GI[k]; if (!d) return ''; return `<img class="gp-img" src="img/guide/${k}.webp?v=${GV}" width="${d[0]}" height="${d[1]}" loading="lazy" decoding="async" alt="${esc(alt)}">`; };
+  const GAME = location.pathname.replace(/\/+$/, '').split('/').pop();
+  const shot = k => /home/.test(k) ? 'home' : /lobby/.test(k) ? 'lobby' : 'game';
+  const img = (k, alt) => { const d = GI[k]; if (!d) return ''; return `<img class="gp-img" src="../shared/img/guide-new/${GAME}-${shot(k)}.webp?v=1" width="320" height="692" loading="lazy" decoding="async" alt="${esc(alt)}">`; };
   const fig = (k, alt, cap = '') => `<figure class="gp-fig">${img(k, alt)}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
   return {
     img, fig,

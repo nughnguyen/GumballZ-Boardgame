@@ -1,5 +1,5 @@
 // Hướng dẫn luật Đua Lạc Đà (tiếng Việt)
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 const CC = { do: ['#ff4d4d', 'Đỏ'], vang: ['#ffc928', 'Vàng'], lam: ['#3d8bff', 'Lam'], luc: ['#2fbf71', 'Lục'], tim: ['#a86bff', 'Tím'], den: ['#33313d', 'Đen'], trang: ['#f4f2ee', 'Trắng'] };
 // Sơ đồ đoạn đường đua: cells = [[số ô, [lạc đà dưới→trên], 'oasis'|'mirage'|null], ...]

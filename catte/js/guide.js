@@ -1,7 +1,7 @@
 // Hướng dẫn luật Cát tê (tiếng Việt, có ví dụ)
 import { cardHTML } from './cards.js?v=7';
 import { parseCard } from './engine.js?v=2';
-import { gp } from '../../shared/ui/guidepics.js?v=5';
+import { gp } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 const row = ids => `<div class="g-row">${ids.split(' ').map(x => x === '_' ? cardHTML(null, 'sm') : cardHTML(parseCard(x), 'sm')).join('')}</div>`;
 

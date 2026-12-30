@@ -1,5 +1,5 @@
 // Hướng dẫn luật Cờ cá ngựa (tiếng Việt)
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 // mặt xúc xắc SVG
 const PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] };

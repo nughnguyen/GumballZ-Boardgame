@@ -2,7 +2,7 @@
 import { CARD_INFO, GENERALS, SKILLS, KINGDOMS, ROLES, buildDeck, rolesFor, DECK_SIZE_BASE, DECK_SIZE_EXP, DECK_SIZE_EXP2, HORSE_NAMES, artKey } from './cards.js?v=15';
 import { cardHTML, portrait } from './art.js?v=19';
 import { IMG } from './images.js?v=14';
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 
 const deck = buildDeck(true, true);

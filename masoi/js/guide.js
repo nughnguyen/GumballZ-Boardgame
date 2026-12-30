@@ -1,7 +1,7 @@
 // Hướng dẫn luật Ma Sói (tiếng Việt)
 import { ROLES, ROLE_ORDER } from './engine.js?v=11';
 import { roleCardSVG } from './art.js?v=10';
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 
 const LONG = {

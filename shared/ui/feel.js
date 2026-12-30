@@ -16,7 +16,7 @@ if (location.hostname === 'gumballzgames.vercel.app' && !navigator.webdriver && 
   b.setAttribute('data-cf-beacon', '{"token": "853e19cc344441d28703e0fe5bb866f0"}'); document.head.append(b);
 }
 /* màn 🎓 Học chơi nhanh – chỉ nạp ở trang game (có nút Hướng dẫn) */
-if (document.querySelector('#btn-guide-home, #btn-guide')) import('./tutorial.js?v=37').catch(() => {});
+if (document.querySelector('#btn-guide-home, #btn-guide')) import('./tutorial.js?v=38').catch(() => {});
 /* 🧭 hướng dẫn trong ván: chỉ từng chỗ bấm lần đầu + nút hành động sáng khi tới lượt (patch -204) */
 if (document.querySelector('#screen-game')) import('./ingame-guide.js?v=2').catch(() => {});
 // Giao diện chung (hộp thoại, thông báo nổi, hồ sơ, tin mới…) viết bằng Nunito + Baloo 2. Game nào không tự nạp 2 phông này thì nạp giúp,

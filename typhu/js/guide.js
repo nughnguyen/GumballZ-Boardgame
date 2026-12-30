@@ -1,6 +1,6 @@
 // Hướng dẫn luật Cờ Tỷ Phú Sài Gòn (tiếng Việt)
 import { TILES, GROUP_LIST, STATION_RENT, SALARY, JAIL_FINE, money } from './engine.js?v=66';
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 // ô bàn cờ thu nhỏ (tự vẽ bằng CSS) để minh hoạ các loại ô
 const tile = (band, icon, name, sub = '') => `<span style="display:inline-flex;flex-direction:column;width:76px;height:96px;border-radius:8px;overflow:hidden;background:#fffaf0;border:2px solid #2f6b3a;box-shadow:0 2px 5px rgba(0,0,0,.15);color:#333;font-size:11px;font-weight:800;text-align:center;line-height:1.2">

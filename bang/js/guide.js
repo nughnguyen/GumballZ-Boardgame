@@ -1,7 +1,7 @@
 // Hướng dẫn chơi – soạn theo sách luật chính thức BANG! (Emiliano Sciarra, dV Giochi)
 import { CARD_INFO, CHARACTERS, ROLES, suitify } from './cards.js';
 import { imgTag, avatarTag } from './images.js';
-import { gp, ill } from '../../shared/ui/guidepics.js?v=5';
+import { gp, ill } from '../../shared/ui/guidepics.js?v=6';
 import { GI, GV } from './guide-img.js?v=1';
 
 const KIND = { brown: 'Dùng ngay', blue: 'Trang bị', gun: 'Súng' };
