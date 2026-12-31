@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GumballZ Boardgame">
+<rect x="4" y="4" width="120" height="120" rx="30" fill="#ECE9FE" stroke="#15112A" stroke-width="6"/>
+<circle cx="64" cy="52" r="34" fill="#fff" stroke="#15112A" stroke-width="6"/>
+<circle cx="48" cy="42" r="11" fill="#FE9AE0" stroke="#15112A" stroke-width="4"/>
+<circle cx="72" cy="36" r="10" fill="#FED23E" stroke="#15112A" stroke-width="4"/>
+<circle cx="82" cy="58" r="11" fill="#7BDFAD" stroke="#15112A" stroke-width="4"/>
+<circle cx="54" cy="64" r="10" fill="#8B6BFD" stroke="#15112A" stroke-width="4"/>
+<path d="M42 82h44l8 28H34z" fill="#FED23E" stroke="#15112A" stroke-width="6" stroke-linejoin="round"/>
+<rect x="52" y="90" width="24" height="13" rx="6.5" fill="#fff" stroke="#15112A" stroke-width="4"/>
+<path d="M58 93h12l-8 7h8" fill="none" stroke="#8B6BFD" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34" cy="30" r="4" fill="#15112A"/><circle cx="98" cy="24" r="3.4" fill="#15112A"/>
+</svg>
