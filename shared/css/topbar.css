@@ -183,3 +183,12 @@ header.nav{background:#ECE9FE!important;border-bottom:0!important}
   .links a,.links button{padding:8px 13px;font-size:13.5px}
   .acct{flex:none}
 }
+
+/* topbar mot hang desktop (2026-12-31) */
+@media(min-width:901px){
+  .nav-in{flex-wrap:nowrap!important;max-width:1400px;gap:8px}
+  .links{flex:1 1 auto;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .acct{flex:none}
+}
+html,body{overflow-x:clip}

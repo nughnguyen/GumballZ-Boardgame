@@ -489,3 +489,24 @@ html body main .tile .art .ic,html body main .hot-art img{object-fit:cover!impor
   html body main .rooms-top{flex-wrap:wrap}
   html body main .shelf-h{flex-wrap:wrap;max-width:100%}
 }
+
+/* topbar desktop mot hang gon, khong xuong dong (2026-12-31) */
+@media(min-width:901px){
+  html body .nav-in{flex-wrap:nowrap!important;gap:8px;padding:10px 18px 6px;max-width:1400px}
+  html body .brand{flex:none}
+  html body .brand-logo{width:38px;height:38px}
+  html body .brand .wm{font-size:21px}
+  html body .links{flex:1 1 auto;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-left:6px}
+  html body .links::-webkit-scrollbar{display:none}
+  html body .links a,html body .links button{min-height:38px;padding:0 12px;font-size:13.5px;flex:none}
+  html body .acct{flex:none;gap:6px;margin-left:0!important}
+  html body .acct .xupill{min-height:38px;padding:0 12px;font-size:13.5px}
+  html body .acct .loginbtn,html body .acct .setbtn,html body .acct .themebtn{width:38px;height:38px;min-height:38px;padding:0}
+  html body .acct .ac-btn{min-height:38px;padding:0 12px}
+}
+@media(min-width:901px) and (max-width:1400px){
+  html body .brand .wm small{display:none}
+  html body .links a,html body .links button{padding:0 10px;font-size:13px}
+  html body .acct .xupill{padding:0 10px}
+}
+@media(min-width:901px){html body .links [data-donate]{display:inline-flex!important}}
