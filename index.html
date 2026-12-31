@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="shared/css/home.css?v=29">
 <link rel="stylesheet" href="shared/css/skeleton.css?v=2">
 <link rel="stylesheet" href="./shared/ui/shell.css?v=25">
-<link rel="stylesheet" href="shared/css/daily.css?v=4">
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=11">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
@@ -816,7 +815,6 @@
   <p class="empty-filter" id="empty-filter">Chưa có game nào hợp với lựa chọn này – thử đổi bộ lọc nha.</p>
   <div class="season-banner" id="season-banner" hidden></div>
 <div class="lgcard" id="lgcard" hidden><span class="lg-i" aria-hidden="true">🔑</span><div class="lg-t"><b>Đăng nhập để chơi trọn vẹn hơn</b><small>Kết bạn, nhắn tin, chat ở Sảnh, giữ cấp độ + thành tích trên mọi máy. Có nút Google, chỉ vài giây.</small></div><div class="lg-b"><button type="button" class="go" id="lg-go">Đăng nhập / Đăng ký</button><button type="button" id="lg-no">Để sau</button></div></div>
-  <div class="daily" id="daily" hidden></div>
   <section class="hot newshelf" id="newshelf" hidden><h2>🆕 Mới lên kệ</h2><div class="hot-row" id="new-row"></div></section>
   <section class="hot favshelf" id="favshelf" hidden><h2>❤️ Yêu thích của bạn</h2><div class="hot-row" id="fav-row"></div></section>
   <section class="hot recshelf" id="recshelf" hidden><h2>💡 Gợi ý cho bạn<small class="rec-why" id="rec-why"></small></h2><div class="hot-row" id="rec-row"></div></section>
@@ -836,8 +834,6 @@ const json = k => { try { return JSON.parse(ls.get(k)); } catch (e) { return nul
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const tiles = $$('#games-grid .tile[data-game]');
 tiles.forEach((t, i) => t.style.setProperty('--i', i));
-// 📅 Thử thách hôm nay (4 việc thắng game theo ngày, không giải thế cờ)
-import { mountDaily } from './shared/js/daily.js?v=5'; mountDaily(document.getElementById('daily'));
 // 🔑 thẻ mời đăng nhập (khách quay lại): bấm → hộp đăng nhập; đăng nhập xong / Để sau → ẩn
 { const c = document.getElementById('lgcard');
   if (c && !c.hidden) {
@@ -1131,32 +1127,6 @@ function drawRecs() {
   shelf.hidden = false;
 }
 drawRecs();
-// 🔥 Chuỗi ngày thử thách: xong đủ 4/4 thì ghi chuỗi (gumballz-daily-streak), hiện pill + confetti 1 lần/ngày
-{ const dailyEl = document.getElementById('daily');
-  const dayVN = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
-  const prevDay = day => { const t = new Date(day + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); };
-  function checkDaily() {
-    if (!dailyEl || dailyEl.hidden) return;
-    const hd = dailyEl.querySelector('.dq-hd'); if (!hd) return;
-    let st = json('gumballz-daily-streak') || { last: '', streak: 0, best: 0 };
-    if (dailyEl.classList.contains('alldone')) {
-      const today = dayVN();
-      if (st.last !== today) {
-        st = { last: today, streak: st.last === prevDay(today) ? (st.streak || 0) + 1 : 1, best: Math.max(st.best || 0, (st.last === prevDay(today) ? (st.streak || 0) + 1 : 1)) };
-        ls.set('gumballz-daily-streak', JSON.stringify(st));
-        const r = dailyEl.getBoundingClientRect(); confettiBurst(r.left + r.width / 2, Math.max(80, r.top + 60), 90);
-      }
-    }
-    if (st.streak > 0 && !hd.querySelector('.daily-streak')) {
-      const pill = document.createElement('span'); pill.className = 'daily-streak';
-      pill.textContent = `🔥 Chuỗi ${st.streak} ngày${st.best > st.streak ? ` · kỷ lục ${st.best}` : ''}`;
-      hd.append(pill);
-    }
-  }
-  if (dailyEl) { new MutationObserver(() => checkDaily()).observe(dailyEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); checkDaily(); }
-}
-
-
 // ⏱ Chip thời lượng trong dòng meta của ô icon vuông
 tiles.forEach(t=>{ const mins=t.dataset.mins; if(!mins||t.querySelector('.dur-chip'))return;
   const [a,b2]=mins.split('-'); const c=document.createElement('span'); c.className='dur-chip';
