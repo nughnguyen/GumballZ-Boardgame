@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=11">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
-<link rel="stylesheet" href="shared/css/template.css?v=2">
+<link rel="stylesheet" href="shared/css/template.css?v=3">
 </head>
 <body>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
@@ -135,12 +135,7 @@
         <div class="tags"><i>1–2 người</i><i>Cờ</i><i>Đấu trí</i></div></div>
     </a>
 <a class="tile uno" href="uno/" data-game="uno" data-cat="card" data-min="2" data-max="10" data-mins="5-15">
-      <div class="art">
-        <div class="uc" style="background:#ff4d5e;transform:rotate(-21deg)"><b style="color:#ff4d5e">7</b></div>
-        <div class="uc" style="background:#ffc23d;transform:rotate(-7deg)"><b style="color:#e09a12">⊘</b></div>
-        <div class="uc" style="background:#2fc76f;transform:rotate(7deg)"><b style="color:#1a9e52">⇄</b></div>
-        <div class="uc" style="background:#3d8bff;transform:rotate(21deg)"><b style="color:#2364d6">+2</b></div>
-      </div>
+      <div class="art"><img class="ic" src="shared/img/icons/uno.svg?v=2" alt="" draggable="false"></div>
       <span class="play"><span class="play-top">Chơi ▶</span></span>
       <div class="info"><h2>UNÔ (UNO)</h2><p>Đánh bài màu cực cuốn: Cổ điển, Luật rừng cộng dồn, và No Mercy +10 siêu gắt 💀</p>
         <div class="tags"><i>2–10 người</i><i>3 chế độ</i><i>Có bot</i></div></div>
@@ -182,7 +177,7 @@
         <div class="tags"><i>1 người</i><i>Bài Tây</i><i>Thư giãn</i></div></div>
     </a>
 <a class="tile bang" href="bang/" data-game="bang" data-cat="party" data-min="4" data-max="7" data-mins="20-40">
-      <div class="art"><img src="bang/img/sheriff.jpg" alt=""><img src="bang/img/bang.jpg" alt=""><img src="bang/img/calamityjanet.jpg" alt=""></div>
+      <div class="art"><img class="ic" src="shared/img/icons/bang.svg?v=2" alt="" draggable="false"></div>
       <span class="play"><span class="play-top">Chơi ▶</span></span>
       <div class="info"><h2>CÀ ĐÙNG! (Bang!)</h2><p>Đấu súng Viễn Tây: Cảnh sát trưởng, Phó cảnh sát, Tội phạm và Kẻ hai mặt – ai sẽ trụ lại?</p>
         <div class="tags"><i>4–7 người</i><i>Vai trò ẩn</i><i>Có bot</i></div></div>
@@ -841,8 +836,8 @@ const json = k => { try { return JSON.parse(ls.get(k)); } catch (e) { return nul
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const tiles = $$('#games-grid .tile[data-game]');
 tiles.forEach((t, i) => t.style.setProperty('--i', i));
-// 📅 Thử thách hôm nay (4 việc: Cờ thế + Giải đố Cờ vua + thắng 2 game theo ngày)
-import { mountDaily } from './shared/js/daily.js?v=4'; mountDaily(document.getElementById('daily'));
+// 📅 Thử thách hôm nay (4 việc thắng game theo ngày, không giải thế cờ)
+import { mountDaily } from './shared/js/daily.js?v=5'; mountDaily(document.getElementById('daily'));
 // 🔑 thẻ mời đăng nhập (khách quay lại): bấm → hộp đăng nhập; đăng nhập xong / Để sau → ẩn
 { const c = document.getElementById('lgcard');
   if (c && !c.hidden) {
@@ -1170,7 +1165,6 @@ tiles.forEach(t=>{ const mins=t.dataset.mins; if(!mins||t.querySelector('.dur-ch
 applyFilter();
 if (_q) document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
 </script>
-<script type="module" src="shared/js/rive-tiles.js?v=23"></script>
 <script type="module" async src="./shared/ui/feel.js?v=58"></script>
 <script>/* số game ở trang chủ tự đếm từ danh sách ô game (không hard-code) */try{var b=document.getElementById("nGames"),k=new Set([].map.call(document.querySelectorAll("[data-game]"),function(t){return t.dataset.game}));if(b&&k.size)b.textContent=k.size}catch(e){}</script>
 <script src="shared/ui/page-trans.js?v=1"></script>

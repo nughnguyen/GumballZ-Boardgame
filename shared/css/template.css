@@ -321,3 +321,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #8B6BFD;outline-offset:2p
 .tile .art,.hot-art{min-height:44px}
 .play-card,.code-row button,.filter button,.random-btn{min-height:48px}
 .season-banner{margin:16px 0 0}
+
+/* dot mau + yeu cau moi: khong sticky loc, select khong cat, icon tinh tung game */
+html body main .sec-head{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important}
+html body main .sec-head .filter{flex-wrap:wrap!important;overflow:visible!important;max-width:100%}
+html body main .sec-head .psel{flex:0 1 auto!important;min-width:0!important;margin-left:0!important}
+html body main .sec-head .psel select{max-width:100%!important}
+html body main .tile,html body main .tile:hover,html body main .hot-card,html body main a{text-decoration:none!important}
+html body main .tile .art{aspect-ratio:1/1!important;height:auto!important;overflow:hidden}
+html body main .tile .art .ic{width:100%!important;height:100%!important;inset:0!important;object-fit:cover}
+@media(max-width:640px){html body main .sec-head .filter{flex-wrap:nowrap!important;overflow-x:auto!important}html body main .sec-head .psel select{max-width:150px!important}}

@@ -1,16 +1,4 @@
-// 📅 Thử thách hôm nay (18/11/2026).
-// Mỗi ngày (giờ VN) có đúng 4 việc (n/4):
-//   1. Cờ thế Cờ tướng (cotuong/js/today.js – giữ chuỗi ngày 🔥, đã có sẵn trong repo),
-//   2. Giải đố Cờ vua (localStorage 'covua-daily' – do covua/js/main.js ghi khi giải xong),
-//   3. + 4. Thắng N ván ở 2 game chọn theo ngày từ POOL (đánh với máy cũng tính).
-// (Các hàng giải thế theo cấp độ Dễ/Trung bình/Khó từng hiện ở thẻ này đã bỏ;
-// lối vào cấp độ qua ?pz=de|tb|kho trong cotuong/covua vẫn hoạt động, chỉ không hiện ở trang chủ.)
-// Tiến độ thắng ván lưu ở localStorage 'gumballz-quest' = { day: 'YYYY-MM-DD', w: { <game>: số ván đã thắng } }.
-// KHÔNG có thưởng xu / vật phẩm – hoàn thành là xong; chuỗi ngày
-// Cờ thế / Giải đố Cờ vua là phần thưởng hiển thị duy nhất (🔥 n ngày).
-// Module này tự chứa toàn bộ logic + render (renderDaily / mountDaily); KHÔNG tự nối dây
-// vào trang chủ – xem cuối file để biết cách nối (cần sửa index.html + shared/ui/stats.js,
-// do điều phối viên giữ).
+// Thử thách hôm nay: 4 việc thắng game theo ngày (không giải thế cờ).
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const KEY = 'gumballz-quest'; /* khóa đã đổi sang tiền tố gumballz- */
 const COVUA_KEY = 'covua-daily'; /* khóa chung với covua/js/main.js (nối dây Giải đố hằng ngày); giữ nguyên */
@@ -30,7 +18,7 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 /* Chọn 2 game khác nhau của ngày `day` (chuỗi 'YYYY-MM-DD', giờ VN): a = hash('q'+day) % n,
    b = hash('w'+day) % (n-1), nếu b >= a thì b++ → b luôn khác a. Cùng ngày → cùng cặp;
    đổi ngày → cặp khác (xác suất 2 ngày liên tiếp trùng cặp ≈ 1/(n·(n-1)) = 1/210). */
-export function picks(day) { const a = hash('q' + day) % POOL.length; let b = hash('w' + day) % (POOL.length - 1); if (b >= a) b++; return [POOL[a], POOL[b]]; }
+export function picks(day) { const out = [], seen = new Set(); for (let i = 0; out.length < 4 && i < 40; i++) { const p = POOL[hash('q' + i + day) % POOL.length]; if (!seen.has(p[0])) { seen.add(p[0]); out.push(p); } } return out; }
 function prog() { let d = null; try { d = JSON.parse(ls.get(KEY)); } catch (e) {} return d && d.day === dayVN() ? d : { day: dayVN(), w: {} }; }
 export function questProgress() { return prog(); }
 /* Ghi 1 ván thắng của `game` – chỉ đếm khi game đó nằm trong 2 việc của hôm nay.
@@ -77,39 +65,11 @@ export function renderDaily(el, cotuongToday, ctDone, streak = 0) {
    Chỉ dùng ở trang chủ (href/icon tương đối từ gốc site). Trả về hàm hủy listener. */
 export async function mountDaily(el) {
   if (!el) return () => {};
-  let cur = null;
-  const draw = async () => {
-    try {
-      const C = await import('../../cotuong/js/today.js?v=1');
-      const t = C.today(), d = C.state(); cur = { t, d };
-      renderDaily(el, t, !!d.done[t.day], d.streak || 0);
-    } catch (e) { /* cotuong chưa sẵn sàng: để thẻ ẩn, không vỡ trang */ }
-  };
+  const draw = () => renderDaily(el, null, false, 0);
   const onStorage = e => { if (e.key === KEY) draw(); };
   const onQuest = () => draw();
   try { window.addEventListener('storage', onStorage); window.addEventListener('gumballz-quest', onQuest); } catch (e) {}
-  await draw();
+  draw();
   return () => { try { window.removeEventListener('storage', onStorage); window.removeEventListener('gumballz-quest', onQuest); } catch (e) {} };
 }
 
-/* ============ HƯỚNG DẪN NỐI DÂY (do điều phối viên làm, KHÔNG tự sửa các file này) ============
-   1. index.html (trang chủ) – thay thẻ <a class="daily" id="daily" href="cotuong/?daily=1">…
-      (dòng ~353) bằng: <div class="daily" id="daily" hidden><div class="dq-hd">… (xem mẫu ở trên) HOẶC giữ thẻ rỗng <div class="daily" id="daily" hidden></div> rồi gọi mountDaily
-      trong 1 thẻ <script type="module">: import { mountDaily } from './shared/js/daily.js?v=3';
-      mountDaily(document.getElementById('daily'));
-      Đồng thời: thêm <link rel="stylesheet" href="shared/css/daily.css?v=4"> vào <head>
-      (nếu không muốn dựa vào ensureDailyCss tự chèn), và XÓA đoạn script cũ ở dòng ~592
-      import('./cotuong/js/today.js?v=1').then(…) vẽ 1 việc Cờ thế (kẻo vẽ đè), và xóa/bỏ
-      CSS .daily cũ ở dòng ~197-199 (đã chuyển sang shared/css/daily.css).
-   2. shared/ui/stats.js – đầu file thêm: import { questWin } from '../js/daily.js?v=3';
-      trong record(), nhánh if (won === true) { … } (dòng ~136) thêm dòng đầu:
-      try { questWin(game); } catch (e) {}  → mọi ván thắng (online / vs máy / chung máy)
-      đều được tính vào 2 việc thắng-ván của ngày.
-   3. covua/js/main.js + covua/index.html – Giải đố Cờ vua hằng ngày CHƯA có
-      (chỉ có 30 cờ thế tĩnh, không có nút "Giải đố hôm nay"): cần thêm phần daily – thêm nút <button id="btn-daily">🗓️ Giải đố hôm nay</button>
-      vào covua/index.html (sau #btn-puzzle, dòng ~39), thêm dayVN/dailyPz/daily/streakNow/
-      drawDaily + startPuzzle(pz, isDaily) + dòng auto-start ?daily=1 vào covua/js/main.js
-      (thêm đúng 1 dòng ?daily=1), và ghi
-      'covua-daily' khi giải xong (module này đọc đúng khóa đó để tích ✅). Chưa nối dây
-      thì việc "Giải đố Cờ vua" vẫn hiện nhưng không bao giờ tích xong.
-   ============================================================================================= */
