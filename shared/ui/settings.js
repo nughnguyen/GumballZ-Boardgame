@@ -6,29 +6,34 @@ const ROOT = new URL('../../', import.meta.url).href;
 const GAMES = ['bang', 'uno', 'typhu', 'tamquoc', 'meono', 'masoi', 'scribble', 'tienlen', 'poker', 'xidach', 'catte', 'bacao', 'cangua', 'camel', 'solitaire', 'cotuong', 'thathaythach', 'baitan', 'loto', 'covua', 'tala', 'cholon', 'tusac', 'bantau', 'oanquan', 'caro', 'tictactoe', 'memory', 'covay', 'cothu', 'ranvathang', 'giandiep', 'codam', 'lieng', 'maubinh', 'xito', 'colat', 'domino'];
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-const CSS = `.st-ov{position:fixed;inset:0;z-index:9999;background:var(--overlay);display:grid;place-items:center;padding:14px}
-.st-box{width:min(520px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink2);border:3px solid var(--ink2);border-radius:22px;padding:20px;box-shadow:3px 3px 0 var(--sh-soft);font:600 15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;position:relative}
-.st-box h2{margin:0 36px 10px 0;font:400 22px var(--font-display,"Bungee","Baloo 2",Nunito,sans-serif)}
-.st-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;border:3px solid var(--on-accent);background:#FFE3A3;font-size:18px;cursor:pointer;color:var(--on-accent);box-shadow:3px 3px 0 var(--sh-soft-sm)}
-.st-sec{background:color-mix(in srgb,var(--card) 88%,#8B6BFD 12%);border-radius:18px;padding:10px 14px;margin:10px 0;border:3px solid var(--ink2);box-shadow:3px 3px 0 var(--sh-soft-sm)}
-.st-sec h3{margin:2px 0 6px;font:800 15px Nunito,sans-serif;color:var(--ink2)}
-.st-row{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.st-row span{flex:1}.st-row small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
-.st-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:54px;height:30px;flex:none;margin:0;border:3px solid var(--ink2);border-radius:999px;background:var(--card);position:relative;cursor:pointer;transition:background .15s}
-.st-row input[type=checkbox]::after{content:"";position:absolute;top:1px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink2);transition:transform .15s}
-.st-row input[type=checkbox]:checked{background:#FFB98A}
-.st-row input[type=checkbox]:checked::after{transform:translateX(24px);background:var(--on-accent)}
-.st-vol{display:flex;align-items:center;gap:10px;min-height:44px}
-.st-vol span{flex:none;width:112px;font-weight:800;white-space:nowrap}
-.st-vol input[type=range]{flex:1;min-width:0;accent-color:#FFB98A}
-.st-vol b{flex:none;width:44px;text-align:right;font-size:13.5px}
-.st-box input[type=text]{width:100%;box-sizing:border-box;border:2.5px solid var(--ink2);border-radius:12px;padding:10px 12px;font:600 16px Nunito,sans-serif}
-.st-box input[type=text]:focus{outline:none;box-shadow:0 0 0 3px #FFB9CF}
-.st-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:12px;border:3px solid var(--ink2);background:var(--card);color:var(--ink2);font:800 14px Nunito,sans-serif;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--sh-soft-sm)}
-.st-btn:hover{transform:translate(-1px,-1px)}
-.st-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh-soft-sm)}
-.st-btn.red{background:#FFB9CF;color:var(--on-accent);border-color:var(--on-accent)}
-.st-acts{display:flex;gap:8px;flex-wrap:wrap}`;
+const CSS = `.st-ov{position:fixed;inset:0;z-index:9999;background:rgba(21,17,42,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
+.st-box{width:min(540px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--bg,#ECE9FE);color:var(--ink,#15112A);border:2.5px solid var(--ink,#15112A);border-radius:24px;padding:0 18px 18px;box-shadow:0 6px 0 var(--ink,#15112A);font:600 15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;position:relative;scrollbar-width:thin}
+.st-box h2{position:sticky;top:0;z-index:2;margin:0 -18px 14px;padding:18px 64px 14px 20px;background:linear-gradient(135deg,#8B6BFD,#7B5CFC);color:#fff;border-bottom:2.5px solid var(--ink,#15112A);border-radius:21px 21px 0 0;font:800 22px 'Be Vietnam Pro',sans-serif}
+.st-x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink,#15112A);background:#FED23E;font-size:17px;font-weight:900;cursor:pointer;color:#15112A;box-shadow:0 3px 0 var(--ink,#15112A)}
+.st-x:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink,#15112A)}
+.st-sec{background:var(--card,#fff);border-radius:18px;padding:16px;margin:0 0 14px;border:2.5px solid var(--ink,#15112A);box-shadow:0 4px 0 var(--ink,#15112A)}
+.st-sec h3{margin:0 0 12px;font:800 16px 'Be Vietnam Pro',sans-serif;color:var(--ink,#15112A)}
+.st-row{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 0;cursor:pointer}
+.st-row+.st-row{border-top:2px dashed color-mix(in srgb,var(--ink,#15112A) 18%,transparent)}
+.st-row span{flex:1;order:1;font-weight:800}
+.st-row small{display:block;color:var(--muted,#5B5470);font-weight:600;font-size:12.5px;margin-top:2px}
+.st-row input[type=checkbox]{order:2;appearance:none;-webkit-appearance:none;width:56px;height:32px;flex:none;margin:0;border:2.5px solid var(--ink,#15112A);border-radius:999px;background:color-mix(in srgb,var(--card,#fff) 70%,#B7ABD0);position:relative;cursor:pointer;transition:background .15s}
+.st-row input[type=checkbox]::after{content:"";position:absolute;top:2px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink,#15112A);box-sizing:border-box;transition:transform .15s}
+.st-row input[type=checkbox]:checked{background:#7BDFAD}
+.st-row input[type=checkbox]:checked::after{transform:translateX(24px)}
+.st-row input[type=checkbox]:focus-visible{outline:3px solid #8B6BFD;outline-offset:2px}
+.st-vol{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0}
+.st-vol span{flex:none;width:112px;white-space:nowrap;font-weight:800}
+.st-vol input[type=range]{flex:1;min-width:0;accent-color:#8B6BFD;height:32px}
+.st-vol b{flex:none;width:46px;text-align:right;font-size:13.5px}
+.st-box input[type=text]{width:100%;box-sizing:border-box;border:2.5px solid var(--ink,#15112A);border-radius:14px;padding:12px 14px;font:700 16px 'Be Vietnam Pro',sans-serif;background:var(--card,#fff);color:var(--ink,#15112A)}
+.st-box input[type=text]:focus{outline:3px solid #C8B7FE;outline-offset:1px}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:999px;border:2.5px solid var(--ink,#15112A);background:var(--card,#fff);color:var(--ink,#15112A);font:800 14px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 var(--ink,#15112A)}
+.st-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink,#15112A)}
+.st-btn.red{background:#FE9AE0;color:#15112A}
+.st-acts{display:flex;gap:10px;flex-wrap:wrap}
+.st-acts .st-btn{flex:1 1 auto}
+@media(max-width:520px){.st-ov{padding:10px}.st-box{padding:0 12px 12px;border-radius:20px}.st-box h2{margin:0 -12px 12px;padding:16px 60px 12px 16px}.st-sec{padding:14px}}`;
 
 export function openSettings() {
   if (!document.getElementById('st-css')) { const s = document.createElement('style'); s.id = 'st-css'; s.textContent = CSS; document.head.append(s); }
@@ -57,14 +62,14 @@ export function openSettings() {
       <label class="st-row"><input type="checkbox" id="st-pub" ${ls.get('gumballz-pub-default') === '1' ? 'checked' : ''}><span>Tạo phòng là tự công khai<small>Phòng mới tự hiện ở Sảnh chung (vẫn tắt được trong phòng)</small></span></label>
       <label class="st-row"><input type="checkbox" id="st-online" ${ls.get('gumballz-hide-online') === '1' ? '' : 'checked'}><span>Hiện số người đang online</span></label></div>
     <div class="st-sec"><h3>🧰 Khác</h3><div class="st-acts">
-      <button class="st-btn" id="st-prof" type="button">🏅 Hồ sơ &amp; thành tích</button><a class="st-btn" href="${ROOT}luat/">⚙️ Luật mặc định</a><a class="st-btn" href="${ROOT}credits/">📜 Credits</a><a class="st-btn" href="${ROOT}privacy/">🔒 Riêng tư</a>
+      <button class="st-btn" id="st-prof" type="button">🏅 Hồ sơ &amp; thành tích</button><a class="st-btn" href="${ROOT}luat/">⚙️ Luật mặc định</a><a class="st-btn" href="${ROOT}privacy/">🔒 Riêng tư</a>
       ${u && u.admin ? `<a class="st-btn" href="${ROOT}quantri/">🛠️ Quản trị</a>` : ''}
       <button class="st-btn red" id="st-clear" type="button">🗑️ Xoá dữ liệu trên máy này</button></div></div>
   </div>`;
   document.body.append(ov);
   const $ = s => ov.querySelector(s);
   const curLang = ls.get('gumballz-lang') === 'en' ? 'en' : 'vi';
-  const langBtn = $('#st-lang-' + curLang); if (langBtn) { langBtn.style.background = '#FFB98A'; langBtn.style.color = 'var(--on-accent)'; } /* patch -130: chữ trên nền đào phải là chữ tối ở cả 2 theme */
+  const langBtn = $('#st-lang-' + curLang); if (langBtn) { langBtn.style.background = '#FED23E'; langBtn.style.color = 'var(--on-accent)'; } /* patch -130: chữ trên nền đào phải là chữ tối ở cả 2 theme */
   const setLang = l => { if (l === curLang) return; ls.set('gumballz-lang', l); location.reload(); };
   $('#st-lang-vi').onclick = () => setLang('vi');
   $('#st-lang-en').onclick = () => setLang('en');

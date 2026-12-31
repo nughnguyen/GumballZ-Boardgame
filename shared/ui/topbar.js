@@ -99,7 +99,7 @@
     }
   })();
   import('./theme.js?v=1').catch(function () {});
-  import('./account.js?v=53').then(function (m) { m.mountAccount(document.getElementById('acct')); }).catch(function () {});
+  import('./account.js?v=54').then(function (m) { m.mountAccount(document.getElementById('acct')); }).catch(function () {});
   // patch -150: Xếp hạng / Hồ sơ giờ là trang riêng (/xephang/, /hoso/) — nút nav + tab dưới là link thường,
   // không còn mở modal nên topbar không nối profile.js/leaderboard.js nữa.
   // pill xu: hiện số dư, cập nhật khi ví đổi
@@ -113,10 +113,10 @@
   import('./daily-login.js?v=3').then(function (m) { m.mountDailyLogin(document.getElementById('btn-login')); }).catch(function () {});
   // cài đặt
   var setBtn = document.getElementById('btn-set');
-  if (setBtn) setBtn.onclick = function () { import('./settings.js?v=50').then(function (m) { m.openSettings(); }).catch(function () {}); };
+  if (setBtn) setBtn.onclick = function () { import('./settings.js?v=51').then(function (m) { m.openSettings(); }).catch(function () {}); };
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('#btn-set-tab')) {
-      import('./settings.js?v=50').then(function (m) { m.openSettings(); }).catch(function () {});
+      import('./settings.js?v=51').then(function (m) { m.openSettings(); }).catch(function () {});
     }
   });
   // Trang chủ: nút tab dưới cuộn lên đầu trang (điều hướng thật do page-trans.js lo).

@@ -255,3 +255,27 @@ html[data-theme="dark"] .nav-search input::placeholder{color:#B7ABD0}
 html[data-theme="dark"] .tabbar{background:#1D1738;border-top-color:#463C68}
 html[data-theme="dark"] .tabbar button,html[data-theme="dark"] .tabbar a{color:#F4F1FF}
 html[data-theme="dark"] .tabbar [aria-current="page"]{background:#FED23E;color:#15112A}
+
+/* nut topbar khong de nhau (2026-12-31): pill khong co, container full width */
+@media(min-width:1151px){
+  header.nav .nav-in{max-width:none;width:100%;box-sizing:border-box;gap:8px;padding-left:18px;padding-right:18px;flex-wrap:nowrap}
+  header.nav .brand{flex:none}
+  header.nav .nav-search{flex:0 1 190px;min-width:120px;max-width:190px}
+  header.nav .links{flex:0 1 auto;min-width:0;overflow:visible;justify-content:flex-start;gap:8px;padding:3px 2px 8px}
+  header.nav .links a,header.nav .links button{flex:none;white-space:nowrap}
+  header.nav .acct{flex:none;margin-left:auto;gap:8px}
+  header.nav .acct>*{flex:none}
+  header.nav .acct .ac-btn{max-width:none}
+  header.nav .acct .ac-btn span:not(.ac-lv){overflow:visible;text-overflow:clip}
+}
+@media(min-width:1151px) and (max-width:1560px){
+  header.nav .nav-search{flex-basis:150px;max-width:150px}
+  header.nav .links a,header.nav .links button{padding:8px 11px;font-size:13.5px}
+}
+@media(min-width:1151px) and (max-width:1400px){
+  header.nav .nav-search{display:none}
+  header.nav .links a,header.nav .links button{padding:8px 10px;font-size:13px}
+  header.nav .setbtn,header.nav .themebtn{width:38px;height:38px}
+  header.nav .acct .ac-btn{max-width:190px}
+  header.nav .acct .ac-btn span:not(.ac-lv){overflow:hidden;text-overflow:ellipsis}
+}

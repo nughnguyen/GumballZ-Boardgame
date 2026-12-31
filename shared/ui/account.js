@@ -1,5 +1,5 @@
 // 👤 Tài khoản GumballZ (tuỳ chọn): nút đăng nhập + hộp đăng nhập / tạo tài khoản / Google.
-// Dùng: import { mountAccount, openLogin } from '…/shared/ui/account.js?v=53'; mountAccount(element)
+// Dùng: import { mountAccount, openLogin } from '…/shared/ui/account.js?v=54'; mountAccount(element)
 import { auth } from '../net/api.js?v=29';
 import { promptBox, formBox } from './dialog.js?v=10';
 /* profile.js (76 KB + dragon-frame/aura) chỉ nạp khi cần (patch -195): mở Hồ sơ /
@@ -139,7 +139,7 @@ function menu(anchor) {
     if (a === 'admin') location.href = new URL('../../quantri/', import.meta.url).href;
     if (a === 'friends') import('./friends.js?v=37').then(m => m.openFriends());
     if (a === 'prof') loadProfile().then(m => m.openProfile());
-    if (a === 'set') import('./settings.js?v=49').then(m => m.openSettings());
+    if (a === 'set') import('./settings.js?v=51').then(m => m.openSettings());
     if (a === 'name') { const n = await promptBox('Tên này hiện khi bạn vào phòng và chat (2–20 ký tự).', { title: '✏️ Đổi tên hiển thị', value: u.name, maxlength: 20, ok: 'Đổi tên', required: true }); if (n) { const r = await auth.rename(n); toast(r.ok ? 'Đổi tên rồi nè ✨' : r.msg); } }
     if (a === 'pw') {
       const v = await formBox('🔑 Đổi mật khẩu', [{ id: 'o', label: 'Mật khẩu hiện tại', type: 'password', autocomplete: 'current-password' }, { id: 'n', label: 'Mật khẩu mới (ít nhất 6 ký tự)', type: 'password', autocomplete: 'new-password', maxlength: 100 }], { ok: 'Đổi mật khẩu', validate: v => !v.o ? 'Nhập mật khẩu hiện tại nha' : v.n.length < 6 ? 'Mật khẩu mới cần ít nhất 6 ký tự' : '' });

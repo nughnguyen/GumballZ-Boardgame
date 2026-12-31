@@ -47,3 +47,14 @@
   .rk-subs-grid{grid-template-columns:1fr}
   .rk-subs-h{font-size:20px}
 }
+
+/* Cac top khac gian cach thoang (2026-12-31) */
+.rk-subs{margin-top:36px;padding:22px;background:var(--card);border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink)}
+.rk-subs-h{margin:0 0 6px}
+.rk-subs-sub{margin:0 0 20px}
+.rk-subs-grid{gap:20px}
+.rk-sub-hd{flex-wrap:wrap;padding:14px 16px;row-gap:2px}
+.rk-sub-hd b{flex:1 1 auto}
+.rk-sub-hd small{flex:1 1 100%;margin-left:28px;white-space:normal}
+.rk-sub-row{padding:11px 16px}
+@media(max-width:640px){.rk-subs{padding:16px 12px}.rk-subs-grid{gap:16px}}

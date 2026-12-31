@@ -82,3 +82,12 @@ input,select{border:2.5px solid #15112A!important;border-radius:12px!important;b
   .acct .ac-btn{min-height:40px;padding:0 14px}
   .acct .ac-btn span:not(.ac-lv){display:none}
 }
+
+/* the xep hang bo goc + gian cach (2026-12-31) */
+#rk-root .rk-box{border:2.5px solid #15112A;border-radius:20px;box-shadow:0 4px 0 #15112A;background:#fff}
+#rk-root .rk-stick{border-radius:17px 17px 0 0;background:#fff;padding-top:4px}
+#rk-root .rk-ft{border-radius:0 0 17px 17px}
+#rk-root .rk-card{border:2.5px solid #15112A;border-radius:20px;box-shadow:0 4px 0 #15112A}
+#rk-root .rk-layout{gap:20px}
+#rk-root .rk-side{gap:20px}
+.rk-sub{border-radius:20px}
