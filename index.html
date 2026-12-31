@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/shared/img/brand/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/shared/img/brand/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="./shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=7"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
-<link rel="stylesheet" href="shared/css/home.css?v=22">
+<link rel="stylesheet" href="shared/css/home.css?v=25">
 <link rel="stylesheet" href="shared/css/skeleton.css?v=2">
 <link rel="stylesheet" href="./shared/ui/shell.css?v=25">
 <link rel="stylesheet" href="shared/css/daily.css?v=4">
@@ -54,6 +54,7 @@
 <script>try{var _a=JSON.parse(localStorage.getItem('gumballz-auth')||'null');if(!(_a&&_a.token)&&localStorage.getItem('gumballz-visited')&&Date.now()-(+localStorage.getItem('gumballz-lgcard')||0)>7*864e5)document.getElementById('lgcard').hidden=false;if(!localStorage.getItem('gumballz-visited'))localStorage.setItem('gumballz-visited',String(Date.now()))}catch(e){}</script>
 <div class="hero">
   <section class="playzone" aria-label="Vào phòng nhanh">
+    <div class="season-banner" id="season-banner" hidden></div>
     <p class="hero-kicker" id="greet">Board game tiếng Việt</p>
     <h1 class="hero-title">Mở link là chơi.</h1>
     <p class="hero-sub">Chơi cùng hội bạn, không cần cài đặt, có bot.</p>
@@ -79,6 +80,7 @@
   <section class="hot newshelf" id="newshelf" hidden><h2>🆕 Mới lên kệ</h2><div class="hot-row" id="new-row"></div></section>
   <section class="hot favshelf" id="favshelf" hidden><h2>❤️ Yêu thích của bạn</h2><div class="hot-row" id="fav-row"></div></section>
   <section class="hot" id="hot"><h2>🔥 Đang hot</h2><div class="hot-carousel"><button type="button" class="hot-nav prev" id="hot-prev" aria-label="Xem game hot trước đó">‹</button><div class="hot-row" id="hot-row"><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div></div><button type="button" class="hot-nav next" id="hot-next" aria-label="Xem game hot tiếp theo">›</button></div></section>
+  <section class="hot recshelf" id="recshelf" hidden><h2>💡 Gợi ý cho bạn<small class="rec-why" id="rec-why"></small></h2><div class="hot-row" id="rec-row"></div></section>
   <div class="sec-head" id="games">
     <h2>Danh sách game <small>· <b id="nGames">–</b> game</small></h2>
     <div class="filter" role="group" aria-label="Lọc theo loại game">
@@ -1028,7 +1030,7 @@ function drawFavs() {
 tiles.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fav-btn'; b.setAttribute('aria-label', 'Yêu thích ' + t.querySelector('h2').textContent);
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); const g = t.dataset.game;
     favs = favs.includes(g) ? favs.filter(x => x !== g) : [g, ...favs].slice(0, 60);
-    ls.set('gumballz-favs', JSON.stringify(favs)); drawFavs(); if (cat === 'fav') applyFilter(); };
+    const added = favs.includes(g); ls.set('gumballz-favs', JSON.stringify(favs)); drawFavs(); drawRecs(); if (added) { const r = b.getBoundingClientRect(); confettiBurst(r.left + r.width / 2, r.top + r.height / 2, 26); } if (cat === 'fav') applyFilter(); };
   t.append(b); });
 drawFavs();
 // 🎲 Game ngẫu nhiên: quay trong tile đang hiện theo bộ lọc, không tự chuyển trang
@@ -1043,7 +1045,7 @@ function randomGame() {
     let ov = document.getElementById('random-ov'); if (ov) ov.remove();
     ov = document.createElement('div'); ov.id = 'random-ov'; ov.className = 'random-ov';
     ov.innerHTML = `<div class="random-box" role="dialog" aria-modal="true"><b>🎲 ${pick.querySelector('h2').textContent}</b><p>${pick.querySelector('.info p') ? pick.querySelector('.info p').textContent : ''}</p><div><a class="random-go" href="${pick.getAttribute('href')}">Chơi ngay ▶</a><button type="button" id="random-again">Quay lại 🎲</button><button type="button" id="random-close">Đóng</button></div></div>`;
-    document.body.append(ov);
+    document.body.append(ov); confettiBurst(innerWidth / 2, innerHeight / 3, 60);
     ov.onclick = e => { if (e.target === ov || e.target.id === 'random-close') ov.remove(); };
     ov.querySelector('#random-again').onclick = () => { ov.remove(); randomGame(); }; };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
@@ -1057,6 +1059,81 @@ function randomGame() {
   const part = h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
   if (name) $('#greet').textContent = `${part}, ${name} 👋 — hôm nay chơi gì?`;
   const sg = document.getElementById('stat-games'); if (sg) sg.textContent = tiles.length; }
+
+
+// 🎆 Confetti tự vẽ (canvas gốc): ăn mừng nhẹ, tôn trọng reduced-motion
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confettiBurst(x, y, n = 70) {
+  if (reducedMotion()) return;
+  const cv = document.createElement('canvas'); cv.className = 'confetti-cv'; cv.setAttribute('aria-hidden', 'true');
+  cv.width = innerWidth; cv.height = innerHeight; document.body.append(cv);
+  const ctx = cv.getContext('2d'), colors = ['#FF5A60', '#FACD33', '#2EC5B6', '#B9A6FF', '#FF8FAB', '#3D8BFF'];
+  const parts = Array.from({ length: n }, () => ({ x, y, vx: (Math.random() - .5) * 13, vy: -Math.random() * 11 - 4, s: 5 + Math.random() * 7, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .35, c: colors[Math.floor(Math.random() * colors.length)], life: 70 + Math.random() * 40 }));
+  let frame = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const q of parts) { q.x += q.vx; q.y += q.vy; q.vy += .32; q.vx *= .985; q.r += q.vr; q.life--;
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.globalAlpha = Math.max(0, Math.min(1, q.life / 35)); ctx.fillStyle = q.c; ctx.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .62); ctx.restore(); }
+    if (++frame < 130 && parts.some(q => q.life > 0)) requestAnimationFrame(tick); else cv.remove();
+  })();
+}
+// 🧧 Trang trí theo mùa: 25/12–20/2 hiện banner + sticker Tết/năm mới trong hero, ngoài mùa tự ẩn
+{ const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+  const inSeason = (m === 12 && d >= 25) || m === 1 || (m === 2 && d <= 20);
+  if (inSeason) {
+    const banner = document.getElementById('season-banner');
+    const newYear = (m === 12 && d >= 25) || (m === 1 && d <= 7);
+    if (banner) { banner.hidden = false; banner.innerHTML = newYear
+      ? '<span>🎆 Chúc mừng năm mới!</span><small>Chơi một ván mở màn năm mới cùng hội bạn nha 🧧</small>'
+      : '<span>🧧 Mùa Tết tới rồi!</span><small>Bầu cua, lô tô, tiến lên… mở phòng chơi Tết cùng cả nhà 🌸</small>'; }
+    const zone = document.querySelector('.playzone');
+    if (zone) { zone.classList.add('season-on');
+      ['🧧', '🌸', '🎆', '🏮'].forEach((emo, i) => { const st = document.createElement('span'); st.className = 'season-sticker ss' + i; st.textContent = emo; st.setAttribute('aria-hidden', 'true'); zone.append(st); }); }
+  } }
+// 💡 Gợi ý cho bạn: chấm điểm thể loại từ yêu thích + ván đã chơi (gumballz-stats), gợi ý game cùng gu chưa yêu thích; chưa có dữ liệu thì game nổi bật/mới
+function drawRecs() {
+  const stats = json('gumballz-stats') || {}, played = stats.g || {};
+  const catScore = {}, seen = new Set(favs);
+  const bump = (g, w) => { const t = tiles.find(t => t.dataset.game === g); if (t) catScore[t.dataset.cat] = (catScore[t.dataset.cat] || 0) + w; };
+  favs.forEach(g => bump(g, 3));
+  Object.entries(played).forEach(([g, v]) => { if (v && v.p) { bump(g, Math.min(4, v.p)); if (v.p >= 3) seen.add(g); } });
+  const hasTaste = Object.keys(catScore).length > 0;
+  let picks = tiles.filter(t => !seen.has(t.dataset.game))
+    .map(t => ({ g: t.dataset.game, score: (catScore[t.dataset.cat] || 0) + (t.dataset.new ? 1.5 : 0) + (FEATURED.includes(t.dataset.game) ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score).slice(0, 8);
+  if (!hasTaste) picks = [...newTiles.map(t => t.dataset.game), ...FEATURED].filter((g, i, a) => a.indexOf(g) === i && !favs.includes(g)).slice(0, 8).map(g => ({ g, score: 0 }));
+  const shelf = document.getElementById('recshelf'); if (!shelf || !picks.length) return;
+  const topCat = Object.entries(catScore).sort((a, b) => b[1] - a[1])[0];
+  const catName = { board: 'cờ bàn', card: 'game bài', party: 'tụ tập', other: 'kiểu khác' };
+  document.getElementById('rec-why').textContent = hasTaste && topCat ? ` · vì bạn hay chơi ${catName[topCat[0]] || ''}` : ' · game nổi bật & mới lên kệ';
+  document.getElementById('rec-row').innerHTML = picks.map((p, i) => hotCard(p.g, i, hasTaste ? '💡 Hợp gu của bạn' : '⭐ Đáng thử')).join('');
+  shelf.hidden = false;
+}
+drawRecs();
+// 🔥 Chuỗi ngày thử thách: xong đủ 4/4 thì ghi chuỗi (gumballz-daily-streak), hiện pill + confetti 1 lần/ngày
+{ const dailyEl = document.getElementById('daily');
+  const dayVN = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  const prevDay = day => { const t = new Date(day + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); };
+  function checkDaily() {
+    if (!dailyEl || dailyEl.hidden) return;
+    const hd = dailyEl.querySelector('.dq-hd'); if (!hd) return;
+    let st = json('gumballz-daily-streak') || { last: '', streak: 0, best: 0 };
+    if (dailyEl.classList.contains('alldone')) {
+      const today = dayVN();
+      if (st.last !== today) {
+        st = { last: today, streak: st.last === prevDay(today) ? (st.streak || 0) + 1 : 1, best: Math.max(st.best || 0, (st.last === prevDay(today) ? (st.streak || 0) + 1 : 1)) };
+        ls.set('gumballz-daily-streak', JSON.stringify(st));
+        const r = dailyEl.getBoundingClientRect(); confettiBurst(r.left + r.width / 2, Math.max(80, r.top + 60), 90);
+      }
+    }
+    if (st.streak > 0 && !hd.querySelector('.daily-streak')) {
+      const pill = document.createElement('span'); pill.className = 'daily-streak';
+      pill.textContent = `🔥 Chuỗi ${st.streak} ngày${st.best > st.streak ? ` · kỷ lục ${st.best}` : ''}`;
+      hd.append(pill);
+    }
+  }
+  if (dailyEl) { new MutationObserver(() => checkDaily()).observe(dailyEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); checkDaily(); }
+}
 
 applyFilter();
 if (_q) document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
