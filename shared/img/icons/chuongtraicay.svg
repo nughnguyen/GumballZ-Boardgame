@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="chuongtraicay"><rect width="400" height="400" fill="#FDE8C8"/>
-<circle cx="70" cy="60" r="34" fill="#FE8FA2" opacity=".55"/><circle cx="345" cy="55" r="26" fill="#7BDFAD" opacity=".7"/>
-<rect x="0" y="292" width="400" height="108" fill="#C97B4A"/><rect x="0" y="292" width="400" height="14" fill="#A85F33"/>
-<g transform="rotate(-14 105 215)"><rect x="45" y="130" width="120" height="170" rx="16" fill="#fff" stroke="#15112A" stroke-width="5"/>
-<circle cx="85" cy="185" r="24" fill="#E63950"/><circle cx="128" cy="185" r="24" fill="#E63950"/><circle cx="106" cy="232" r="24" fill="#E63950"/>
-<path d="M85 163 q6-14 18-16 M128 163 q6-14 18-16 M106 210 q6-14 18-16" stroke="#2E9E5B" stroke-width="7" fill="none" stroke-linecap="round"/></g>
-<g transform="rotate(14 300 215)"><rect x="240" y="130" width="120" height="170" rx="16" fill="#fff" stroke="#15112A" stroke-width="5"/>
-<path d="M275 175 q45 55 10 95 q50-25 28-95 q-14 30-38 0Z" fill="#FED23E" stroke="#15112A" stroke-width="4"/>
-<path d="M330 175 q35 45 8 80 q40-20 22-80 q-12 24-30 0Z" fill="#F5B81E" stroke="#15112A" stroke-width="4"/></g>
-<ellipse cx="200" cy="318" rx="72" ry="16" fill="#8A4E26"/>
-<path d="M200 150 a62 62 0 0 1 62 62 l10 58 a10 10 0 0 1-10 12 H138 a10 10 0 0 1-10-12 l10-58 a62 62 0 0 1 62-62Z" fill="#FFC93C" stroke="#15112A" stroke-width="6"/>
-<rect x="188" y="118" width="24" height="36" rx="10" fill="#E63950" stroke="#15112A" stroke-width="5"/>
-<path d="M165 205 a40 40 0 0 1 22-34" stroke="#FFF3C4" stroke-width="12" fill="none" stroke-linecap="round"/>
-<rect x="126" y="282" width="148" height="20" rx="10" fill="#E8A020" stroke="#15112A" stroke-width="5"/>
-<path d="M105 105 l-18-20 M295 105 l18-20 M200 82 V52" stroke="#FD9E44" stroke-width="9" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="chuongtraicay"><rect width="400" height="400" fill="#FFE7DA"/><circle cx="352" cy="48" r="86" fill="#FF8A5C" opacity=".45"/><circle cx="36" cy="356" r="70" fill="#FF8A5C" opacity=".35"/><g transform="rotate(-10 128 190)"><rect x="72.0" y="112.0" width="112" height="156" rx="14" fill="#fff" stroke="#15112A" stroke-width="6"/><text x="128" y="206" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="52" font-weight="800" fill="#15112A" text-anchor="middle">🍓</text></g><g transform="rotate(9 252 190)"><rect x="196.0" y="112.0" width="112" height="156" rx="14" fill="#fff" stroke="#15112A" stroke-width="6"/><text x="252" y="206" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="52" font-weight="800" fill="#15112A" text-anchor="middle">🍌</text></g><path d="M200 268 a52 52 0 0 1 52 52 h-104 a52 52 0 0 1 52-52Z" fill="#FED23E" stroke="#15112A" stroke-width="7"/><rect x="140" y="318" width="120" height="18" rx="9" fill="#E8A020" stroke="#15112A" stroke-width="6"/><circle cx="200" cy="258" r="15" fill="#E8A020" stroke="#15112A" stroke-width="5"/></svg>

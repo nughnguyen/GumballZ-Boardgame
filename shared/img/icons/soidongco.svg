@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="soidongco"><rect width="400" height="400" fill="#1E2A5A"/>
-<circle cx="318" cy="78" r="46" fill="#FDEFB8"/><circle cx="300" cy="66" r="40" fill="#1E2A5A" opacity=".18"/>
-<g fill="#fff"><circle cx="60" cy="60" r="4"/><circle cx="130" cy="40" r="3"/><circle cx="210" cy="70" r="4"/><circle cx="90" cy="120" r="3"/><circle cx="360" cy="150" r="3"/></g>
-<path d="M0 300 Q110 255 210 292 T400 285 V400 H0Z" fill="#2E7D5B"/>
-<path d="M0 340 Q140 305 260 335 T400 330 V400 H0Z" fill="#256B4C"/>
-<g stroke="#3FA46F" stroke-width="6" stroke-linecap="round"><path d="M40 360 q4-26-6-40 M70 368 q0-28 10-42 M330 362 q4-26-6-40 M362 370 q0-28 10-42"/></g>
-<path d="M200 118 L158 74 L150 140 Q118 168 128 214 L162 268 Q200 292 238 268 L272 214 Q282 168 250 140 L242 74Z" fill="#5B6B8C" stroke="#15112A" stroke-width="6" stroke-linejoin="round"/>
-<path d="M164 96 L176 128 L152 126Z M236 96 L224 128 L248 126Z" fill="#F2B8C6"/>
-<path d="M200 196 L168 240 Q200 272 232 240Z" fill="#EDF1F8"/>
-<ellipse cx="200" cy="222" rx="17" ry="12" fill="#15112A"/>
-<path d="M200 234 v14 M186 256 l8 12 8-10 8 10 8-12" stroke="#15112A" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<circle cx="168" cy="178" r="9" fill="#FED23E"/><circle cx="232" cy="178" r="9" fill="#FED23E"/>
-<circle cx="168" cy="178" r="4" fill="#15112A"/><circle cx="232" cy="178" r="4" fill="#15112A"/>
-<path d="M146 158 l34 10 M254 158 l-34 10" stroke="#15112A" stroke-width="7" stroke-linecap="round"/>
-<g transform="rotate(-10 92 250)"><rect x="58" y="205" width="68" height="92" rx="10" fill="#FED23E" stroke="#15112A" stroke-width="5"/><text x="92" y="268" font-size="52" font-weight="900" text-anchor="middle" fill="#15112A" font-family="sans-serif">?</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="soidongco"><rect width="400" height="400" fill="#DDF3FF"/><circle cx="352" cy="48" r="86" fill="#5CC8FF" opacity=".45"/><circle cx="36" cy="356" r="70" fill="#5CC8FF" opacity=".35"/><path d="M0 318 Q200 282 400 318 V400 H0Z" fill="#7BDFAD"/><path d="M114.0 44 A40 40 0 1 0 114.0 124 A31.200000000000003 31.200000000000003 0 1 1 114.0 44Z" fill="#FED23E" stroke="#15112A" stroke-width="6" stroke-linejoin="round"/><text x="212" y="258" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="150" font-weight="800" fill="#15112A" text-anchor="middle">🐺</text><g transform="rotate(10 316 120)"><rect x="278.0" y="68.0" width="76" height="104" rx="14" fill="#FED23E" stroke="#15112A" stroke-width="6"/><text x="316" y="136" font-family="Be Vietnam Pro,Arial,sans-serif" font-size="52" font-weight="800" fill="#15112A" text-anchor="middle">?</text></g></svg>
