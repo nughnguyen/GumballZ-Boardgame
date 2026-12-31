@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=11">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
-<link rel="stylesheet" href="shared/css/template.css?v=6">
+<link rel="stylesheet" href="shared/css/template.css?v=7">
 </head>
 <body>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
@@ -47,9 +47,7 @@
   var menuBtn=document.createElement('button'); menuBtn.type='button'; menuBtn.className='nav-menu-btn';
   menuBtn.textContent='☰ Menu'; menuBtn.setAttribute('aria-haspopup','true'); menuBtn.setAttribute('aria-expanded','false');
   var panel=document.createElement('div'); panel.className='nav-menu-panel'; panel.hidden=true;
-  if(links){[...links.querySelectorAll('a,button')].forEach(function(el){
-    if(el.textContent.trim()==='Sảnh chung') el.classList.add('nav-sanh');
-    else panel.appendChild(el);});}
+  /* tab dieu huong de ngoai topbar, Menu chi giu xu/qua/cai dat/theme */
   if(acct){['#btn-xu','#btn-login','#btn-set','#btn-theme'].forEach(function(q){
     var el=acct.querySelector(q); if(el) panel.appendChild(el);});}
   var wrap=document.createElement('span'); wrap.className='nav-menu-wrap';
@@ -94,7 +92,7 @@
 </div>
   <section class="rooms-sec" id="rooms" aria-label="Phòng đang mở">
     <div class="rooms-top"><h2>Phòng đang mở<small id="rooms-n"></small></h2><span class="rooms-tools"><span class="rooms-filter" role="group" aria-label="Lọc phòng theo loại"><button type="button" data-rc="all" aria-pressed="true">Tất cả</button><button type="button" data-rc="board" aria-pressed="false">Cờ bàn</button><button type="button" data-rc="card" aria-pressed="false">Bài</button><button type="button" data-rc="party" aria-pressed="false">Tụ tập</button><button type="button" data-rc="other" aria-pressed="false">Khác</button></span><button type="button" id="rooms-refresh" aria-label="Làm mới danh sách phòng">↻</button><a class="rooms-all" href="sanh/">Sảnh chung →</a></span></div>
-    <div class="rooms-list" id="rooms-list"><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div></div>
+    <div class="rooms-list" id="rooms-list"><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:32px;height:32px"></i><span class="sk-lines"><i class="sk sk-line" style="width:56%;height:11px"></i></span><i class="sk sk-pill" style="width:52px;height:24px"></i></div></div>
     <p class="rooms-empty" id="rooms-empty">Đang xem có phòng nào mở không…</p>
   </section>
   <section class="hot" id="hot"><h2>🔥 Đang hot</h2><div class="hot-carousel"><button type="button" class="hot-nav prev" id="hot-prev" aria-label="Xem game hot trước đó">‹</button><div class="hot-row" id="hot-row"><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div></div><button type="button" class="hot-nav next" id="hot-next" aria-label="Xem game hot tiếp theo">›</button></div></section>

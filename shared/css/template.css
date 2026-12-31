@@ -380,3 +380,79 @@ html body main section{scroll-margin-top:96px}
   header.nav{position:static!important}
   html body main section{scroll-margin-top:16px}
 }
+
+/* hero + Phong dang mo nho gon, anh game full vuong (2026-12-31) */
+html body main .hero{margin:2px 0 10px}
+html body main .playzone{gap:10px;grid-template-columns:1.7fr .85fr .85fr}
+html body main .hero-purple{padding:13px 18px;border-radius:16px}
+html body main .hero-title{font-size:clamp(24px,2.6vw,32px);line-height:1.05;margin:0}
+html body main .hero-sub{font-size:14px;margin:2px 0 9px}
+html body main .code-row{display:flex;gap:8px}
+html body main .code-row input{flex:1;min-width:0;min-height:42px;height:42px;padding:0 14px;font-size:14.5px}
+html body main .code-row button{min-height:42px;height:42px;padding:0 18px;font-size:14.5px;white-space:nowrap}
+html body main .code-msg{margin:6px 0 0;font-size:13px}
+html body main .code-msg:empty{display:none}
+html body main .hero-yellow,html body main .hero-mint{padding:10px;min-height:0;border-radius:16px}
+html body main .hero-yellow b,html body main .hero-mint b{font-size:18px}
+html body main .rooms-sec{margin:10px 0;padding:11px 16px 12px;border-radius:16px}
+html body main .rooms-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body main .rooms-top h2{font-size:19px;margin:0}
+html body main .rooms-top h2 small{font-size:12.5px;margin-left:8px}
+html body main .rooms-tools{display:flex;align-items:center;gap:7px}
+html body main #rooms-refresh{width:36px;height:36px;min-height:36px;padding:0;font-size:16px}
+html body main .rooms-all{min-height:36px;padding:6px 14px;font-size:13.5px;display:inline-flex;align-items:center}
+html body main .rooms-list{display:grid;gap:7px;margin-top:9px}
+html body main .rooms-list:empty{display:none;margin:0}
+html body main .room-card{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px}
+html body main .room-card img{width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none}
+html body main .room-card b{font-size:14.5px}
+html body main .room-card small{font-size:12.5px}
+html body main .room-card em{margin-left:auto;font-style:normal;font-weight:800;font-size:13.5px}
+html body main .sk-room{display:flex;align-items:center;gap:10px;padding:4px 2px}
+html body main .rooms-empty{margin:7px 0 0;font-size:13.5px;line-height:1.4}
+html body main .hot{margin:12px 0 4px}
+html body main .hot h2{font-size:22px;margin:0 0 9px}
+/* anh minh hoa phu kin o vuong, khong dai mau tren/duoi */
+html body main .tile .art,html body main .hot-art{position:relative!important;inset:auto!important;
+  width:100%!important;aspect-ratio:1/1!important;height:auto!important;padding:0!important;overflow:hidden!important}
+html body main .tile .art .ic,html body main .hot-art img{position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;object-fit:cover!important;display:block!important}
+@media(max-width:640px){
+  html body main .playzone{grid-template-columns:1fr 1fr;gap:8px}
+  html body main .hero-purple{grid-column:1/-1;padding:12px 14px}
+  html body main .hero-title{font-size:24px}
+  html body main .hero-sub{font-size:13.5px;margin-bottom:8px}
+  html body main .hero-yellow,html body main .hero-mint{min-height:52px;padding:8px}
+  html body main .hero-yellow b,html body main .hero-mint b{font-size:16px}
+  html body main .rooms-sec{padding:10px 12px;margin:8px 0}
+  html body main .rooms-top h2{font-size:17px}
+  html body main .rooms-all{padding:5px 11px;font-size:12.5px}
+  html body main .rooms-empty{font-size:12.5px}
+  html body main .hot h2{font-size:20px}
+}
+
+/* tab menu dua ra topbar (2026-12-31) */
+html body .nav-in{flex-wrap:wrap!important;align-items:center;gap:8px 10px;padding:12px 22px 8px}
+html body .links{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex-wrap:nowrap}
+html body .links a,html body .links button{border:2.5px solid #15112A;border-radius:999px;background:#fff;color:#15112A;
+  font:800 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:0 15px;display:inline-flex;align-items:center;
+  text-decoration:none!important;box-shadow:0 3px 0 #15112A;cursor:pointer;white-space:nowrap}
+html body .links a.active,html body .links a[aria-current="page"]{background:#15112A;color:#fff}
+html body .links .nav-ind{display:none!important}
+html body .acct{display:flex;align-items:center;gap:8px;margin-left:0!important}
+@media(max-width:900px){
+  html body .links{order:3;flex-basis:100%;margin-left:0;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+  html body .links::-webkit-scrollbar{display:none}
+  html body .links a,html body .links button{min-height:38px;padding:0 13px;font-size:13.5px}
+  html body .acct{margin-left:auto!important}
+}
+@media(max-width:640px){
+  html body .nav-in{padding:10px 14px 4px;gap:6px 8px}
+  html body .links a,html body .links button{min-height:36px;padding:0 12px;font-size:13px}
+}
+html body main .rooms-top{flex-wrap:nowrap}
+html body main .rooms-tools{margin-left:auto;flex:none}
+html body main .sk-lines{flex:1}
+html body main .rooms-top h2{flex:none;white-space:nowrap}
+html body main .rooms-tools{flex-wrap:nowrap}
