@@ -358,3 +358,25 @@ html body main .tile.uno .art{display:block!important}
 html body main .tile{box-shadow:none!important;border:0!important;background:transparent!important;animation:none!important;transition:none!important;overflow:visible!important}
 html body main .tile.uno .art{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:100%!important;height:auto!important;display:block!important}
 html body main .tile .uc{display:none!important}
+
+/* anh minh hoa that full tile + bo han gach duoi icon + header khong de tieu de muc (2026-12-31) */
+html body main .tile .art .ic,html body main .hot-art img{
+  width:100%!important;height:100%!important;inset:0!important;margin:0!important;
+  object-fit:cover!important;animation:none!important;transition:none!important;filter:none!important}
+html body main .tile .art,html body main .hot-art,html body main .tile,html body main .hot-card{
+  box-shadow:none!important;filter:none!important}
+html body main .tile::before,html body main .tile::after,
+html body main .tile .art::before,html body main .tile .art::after,
+html body main .hot-card::before,html body main .hot-card::after,
+html body main .hot-art::before,html body main .hot-art::after{
+  content:none!important;display:none!important}
+html body main .tile .info,html body main .hot-tx{border:0!important;box-shadow:none!important;background:transparent!important}
+html body a,html body a:hover,html body a:focus,html body a:active,
+html body .shelf-all,html body .shelf-all:hover,html body .links a,html body .tabbar a{
+  text-decoration:none!important;border-bottom:0!important}
+html body main .room-card{border-bottom:0!important;box-shadow:none!important}
+html body main section{scroll-margin-top:96px}
+@media(max-width:640px){
+  header.nav{position:static!important}
+  html body main section{scroll-margin-top:16px}
+}
