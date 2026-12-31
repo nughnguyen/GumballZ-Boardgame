@@ -47,8 +47,6 @@ export function questWin(game) {
 export function quests(cotuongToday, ctDone) {
   const day = dayVN(), d = prog(); let cv = {}; try { cv = JSON.parse(ls.get(COVUA_KEY)) || {}; } catch (e) {}
   const L = [];
-  if (cotuongToday) L.push({ k: 'cotuong', icon: 'cotuong', title: `Cờ thế #${cotuongToday.no}`, sub: `Cờ tướng · chiếu bí trong ${cotuongToday.n} nước`, href: 'cotuong/?pz=daily', done: !!ctDone });
-  L.push({ k: 'covua', icon: 'covua', title: 'Giải đố Cờ vua', sub: 'Mỗi ngày một thế cờ mới', href: 'covua/?pz=daily', done: cv.last === day });
   for (const [g, n, name, emo] of picks(day)) { const have = Math.min(n, d.w[g] || 0); L.push({ k: g, icon: emo ? '' : g, emo, title: `Thắng ${n} ván ${name}`, sub: n > 1 ? `${have}/${n} ván · đánh với máy cũng tính` : 'Đánh với máy cũng tính', href: g + '/', done: have >= n }); }
   return L;
 }

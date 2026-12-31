@@ -32,13 +32,39 @@
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=11">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
-<link rel="stylesheet" href="shared/css/template.css?v=1">
+<link rel="stylesheet" href="shared/css/template.css?v=2">
 </head>
 <body>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
 <div id="topbar"></div>
 <script src="shared/ui/topbar.js?v=10"></script>
 <script src="shared/ui/install.js?v=2"></script>
+<script>
+/* Header gon nhu mau: logo trai; phai chi Sanh chung + Menu + Dang nhap hong.
+   Tim kiem chuyen xuong dau Danh sach game; xu/qua/cai dat/theme/link phu vao Menu. */
+(function(){try{
+  var nav=document.getElementById('nav'); if(!nav) return;
+  var links=nav.querySelector('.links'), acct=nav.querySelector('.acct');
+  var menuBtn=document.createElement('button'); menuBtn.type='button'; menuBtn.className='nav-menu-btn';
+  menuBtn.textContent='☰ Menu'; menuBtn.setAttribute('aria-haspopup','true'); menuBtn.setAttribute('aria-expanded','false');
+  var panel=document.createElement('div'); panel.className='nav-menu-panel'; panel.hidden=true;
+  if(links){[...links.querySelectorAll('a,button')].forEach(function(el){
+    if(el.textContent.trim()==='Sảnh chung') el.classList.add('nav-sanh');
+    else panel.appendChild(el);});}
+  if(acct){['#btn-xu','#btn-login','#btn-set','#btn-theme'].forEach(function(q){
+    var el=acct.querySelector(q); if(el) panel.appendChild(el);});}
+  var wrap=document.createElement('span'); wrap.className='nav-menu-wrap';
+  wrap.appendChild(menuBtn); wrap.appendChild(panel);
+  if(acct) acct.insertBefore(wrap, acct.firstChild);
+  menuBtn.onclick=function(e){e.stopPropagation();panel.hidden=!panel.hidden;
+    menuBtn.setAttribute('aria-expanded',String(!panel.hidden));};
+  document.addEventListener('click',function(e){if(!wrap.contains(e.target)){panel.hidden=true;
+    menuBtn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('DOMContentLoaded',function(){
+    var search=document.getElementById('nav-search'), head=document.querySelector('.sec-head');
+    if(search&&head){search.classList.add('games-search');head.insertBefore(search,head.querySelector('.filter'));}});
+}catch(e){}})();
+</script>
 <main>
 <style id="lgcss">
 .lgcard{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh)}
@@ -51,37 +77,28 @@
 @media (max-width:640px){.lgcard{flex-wrap:wrap}.lg-b{width:100%}.lg-b .go{flex:1}}
 </style>
 <!-- 🔑 Thẻ mời đăng nhập cho khách quay lại: không chặn cửa, "Để sau" = im 7 ngày. Hiện ngay lúc tải (không giật trang). -->
-<div class="lgcard" id="lgcard" hidden><span class="lg-i" aria-hidden="true">🔑</span><div class="lg-t"><b>Đăng nhập để chơi trọn vẹn hơn</b><small>Kết bạn, nhắn tin, chat ở Sảnh, giữ cấp độ + thành tích trên mọi máy. Có nút Google, chỉ vài giây.</small></div><div class="lg-b"><button type="button" class="go" id="lg-go">Đăng nhập / Đăng ký</button><button type="button" id="lg-no">Để sau</button></div></div>
 <script>try{var _a=JSON.parse(localStorage.getItem('gumballz-auth')||'null');if(!(_a&&_a.token)&&localStorage.getItem('gumballz-visited')&&Date.now()-(+localStorage.getItem('gumballz-lgcard')||0)>7*864e5)document.getElementById('lgcard').hidden=false;if(!localStorage.getItem('gumballz-visited'))localStorage.setItem('gumballz-visited',String(Date.now()))}catch(e){}</script>
 <div class="hero">
   <section class="playzone" aria-label="Vào phòng nhanh">
-    <div class="season-banner" id="season-banner" hidden></div>
-    <p class="hero-kicker" id="greet">Board game tiếng Việt</p>
-    <h1 class="hero-title">Mở link là chơi.</h1>
-    <p class="hero-sub">Chơi cùng hội bạn, không cần cài đặt, có bot.</p>
-    <div class="play-cards">
+    <div class="hero-purple">
+      <h1 class="hero-title">Mở link là chơi.</h1>
+      <p class="hero-sub">Vào phòng bằng mã bạn bè gửi</p>
       <form class="play-card code-card" id="codebox">
-        <label for="code-in"><b>Vào phòng bằng mã</b><small>nhập mã 5 ký tự bạn bè gửi</small></label>
-        <span class="code-row"><input id="code-in" maxlength="5" inputmode="latin" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Mã 5 ký tự" aria-label="Mã phòng 5 ký tự"><button type="submit">Vào phòng</button></span>
+        <span class="code-row"><input id="code-in" maxlength="5" inputmode="latin" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Nhập mã 5 ký tự" aria-label="Mã phòng 5 ký tự"><button type="submit">Vào phòng</button></span>
       </form>
-      <a class="play-card" href="sanh/"><b>Tạo phòng</b><small>mở sảnh, tạo phòng mới</small></a>
-      <button type="button" class="play-card" data-match><b>Tìm trận nhanh</b><small>ghép bàn · vào chơi liền</small></button>
+      <p class="code-msg" id="code-msg" role="alert"></p>
     </div>
-    <p class="code-msg" id="code-msg" role="alert"></p>
-    <p class="online" id="online" style="visibility:hidden">&nbsp;</p>
-    <div class="bento-stats" aria-label="Thông tin nhanh"><span class="bstat bs-y"><b id="stat-games">130</b><small>game</small></span><span class="bstat bs-p"><b>2–16</b><small>người chơi</small></span><span class="bstat bs-t"><b>0đ</b><small>miễn phí · có bot</small></span><button type="button" class="bstat bs-r" id="random-hero"><b>🎲</b><small>game ngẫu nhiên</small></button></div>
+    <a class="play-card hero-yellow" href="sanh/"><b>Tạo phòng</b></a>
+    <button type="button" class="play-card hero-mint" data-match><b>Tìm trận nhanh</b></button>
   </section>
-  <div class="daily" id="daily" hidden></div>
+  <p class="online" id="online" style="visibility:hidden">&nbsp;</p>
 </div>
   <section class="rooms-sec" id="rooms" aria-label="Phòng đang mở">
-    <div class="rooms-top"><h2>🚪 Phòng đang mở<small id="rooms-n"></small></h2><span class="rooms-tools"><span class="rooms-filter" role="group" aria-label="Lọc phòng theo loại"><button type="button" data-rc="all" aria-pressed="true">Tất cả</button><button type="button" data-rc="board" aria-pressed="false">Cờ bàn</button><button type="button" data-rc="card" aria-pressed="false">Bài</button><button type="button" data-rc="party" aria-pressed="false">Tụ tập</button><button type="button" data-rc="other" aria-pressed="false">Khác</button></span><button type="button" id="rooms-refresh" aria-label="Làm mới danh sách phòng">↻</button><a class="rooms-all" href="sanh/">Sảnh chung →</a></span></div>
+    <div class="rooms-top"><h2>Phòng đang mở<small id="rooms-n"></small></h2><span class="rooms-tools"><span class="rooms-filter" role="group" aria-label="Lọc phòng theo loại"><button type="button" data-rc="all" aria-pressed="true">Tất cả</button><button type="button" data-rc="board" aria-pressed="false">Cờ bàn</button><button type="button" data-rc="card" aria-pressed="false">Bài</button><button type="button" data-rc="party" aria-pressed="false">Tụ tập</button><button type="button" data-rc="other" aria-pressed="false">Khác</button></span><button type="button" id="rooms-refresh" aria-label="Làm mới danh sách phòng">↻</button><a class="rooms-all" href="sanh/">Sảnh chung →</a></span></div>
     <div class="rooms-list" id="rooms-list"><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div><div class="sk-room" aria-hidden="true"><i class="sk sk-circle" style="width:40px;height:40px"></i><span class="sk-lines"><i class="sk sk-line" style="width:72%;height:12px"></i><i class="sk sk-line" style="width:48%;height:12px"></i></span><i class="sk sk-pill" style="width:64px;height:30px"></i></div></div>
     <p class="rooms-empty" id="rooms-empty">Đang xem có phòng nào mở không…</p>
   </section>
-  <section class="hot newshelf" id="newshelf" hidden><h2>🆕 Mới lên kệ</h2><div class="hot-row" id="new-row"></div></section>
-  <section class="hot favshelf" id="favshelf" hidden><h2>❤️ Yêu thích của bạn</h2><div class="hot-row" id="fav-row"></div></section>
   <section class="hot" id="hot"><h2>🔥 Đang hot</h2><div class="hot-carousel"><button type="button" class="hot-nav prev" id="hot-prev" aria-label="Xem game hot trước đó">‹</button><div class="hot-row" id="hot-row"><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div><div class="hot-card" aria-hidden="true"><i class="sk sk-block" style="width:34px;height:20px"></i><i class="sk sk-block" style="width:104px;height:104px;border-radius:14px;align-self:center"></i><span class="sk-lines"><i class="sk sk-line" style="width:82%;height:12px"></i><i class="sk sk-line" style="width:58%;height:12px"></i></span><i class="sk sk-pill" style="width:100%;height:34px;margin-top:auto"></i></div></div><button type="button" class="hot-nav next" id="hot-next" aria-label="Xem game hot tiếp theo">›</button></div></section>
-  <section class="hot recshelf" id="recshelf" hidden><h2>💡 Gợi ý cho bạn<small class="rec-why" id="rec-why"></small></h2><div class="hot-row" id="rec-row"></div></section>
   <div class="sec-head" id="games">
     <h2>Danh sách game <small>· <b id="nGames">–</b> game</small></h2>
     <div class="filter" role="group" aria-label="Lọc theo loại game">
@@ -802,6 +819,12 @@
     </div>
 
   <p class="empty-filter" id="empty-filter">Chưa có game nào hợp với lựa chọn này – thử đổi bộ lọc nha.</p>
+  <div class="season-banner" id="season-banner" hidden></div>
+<div class="lgcard" id="lgcard" hidden><span class="lg-i" aria-hidden="true">🔑</span><div class="lg-t"><b>Đăng nhập để chơi trọn vẹn hơn</b><small>Kết bạn, nhắn tin, chat ở Sảnh, giữ cấp độ + thành tích trên mọi máy. Có nút Google, chỉ vài giây.</small></div><div class="lg-b"><button type="button" class="go" id="lg-go">Đăng nhập / Đăng ký</button><button type="button" id="lg-no">Để sau</button></div></div>
+  <div class="daily" id="daily" hidden></div>
+  <section class="hot newshelf" id="newshelf" hidden><h2>🆕 Mới lên kệ</h2><div class="hot-row" id="new-row"></div></section>
+  <section class="hot favshelf" id="favshelf" hidden><h2>❤️ Yêu thích của bạn</h2><div class="hot-row" id="fav-row"></div></section>
+  <section class="hot recshelf" id="recshelf" hidden><h2>💡 Gợi ý cho bạn<small class="rec-why" id="rec-why"></small></h2><div class="hot-row" id="rec-row"></div></section>
 <footer class="gmf"></footer>
 <script src="./shared/ui/footer.js?v=35"></script>
 </main>
@@ -819,7 +842,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const tiles = $$('#games-grid .tile[data-game]');
 tiles.forEach((t, i) => t.style.setProperty('--i', i));
 // 📅 Thử thách hôm nay (4 việc: Cờ thế + Giải đố Cờ vua + thắng 2 game theo ngày)
-import { mountDaily } from './shared/js/daily.js?v=3'; mountDaily(document.getElementById('daily'));
+import { mountDaily } from './shared/js/daily.js?v=4'; mountDaily(document.getElementById('daily'));
 // 🔑 thẻ mời đăng nhập (khách quay lại): bấm → hộp đăng nhập; đăng nhập xong / Để sau → ẩn
 { const c = document.getElementById('lgcard');
   if (c && !c.hidden) {

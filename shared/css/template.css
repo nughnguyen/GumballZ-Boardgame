@@ -199,3 +199,125 @@ footer.gmf{font-family:"Be Vietnam Pro",sans-serif}
 .code-card{grid-column:auto}
 .daily{padding:14px 18px}
 @media (max-width:900px){.play-cards{grid-template-columns:1fr 1fr!important}.code-card{grid-column:1/-1}}
+
+/* ===== Giong mau hon (2026-12-31 vong 2): header gon, hero 3 khoi rieng,
+   thu tu hero -> Phong dang mo -> Dang hot -> Danh sach game ===== */
+.nav-in{flex-wrap:nowrap!important;padding:14px 22px 6px}
+.nav-search{display:none}
+.links{margin-left:auto}
+.links a.nav-sanh{background:#fff;color:#15112A}
+.nav-menu-wrap{position:relative;display:inline-flex}
+.nav-menu-btn{border:2.5px solid #15112A;border-radius:999px;background:#fff;color:#15112A;
+  font:800 14.5px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;
+  box-shadow:0 3px 0 #15112A;cursor:pointer;white-space:nowrap}
+.nav-menu-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:80;min-width:220px;
+  background:#fff;border:2.5px solid #15112A;border-radius:16px;box-shadow:0 4px 0 #15112A;
+  padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-panel a,.nav-menu-panel button{border:2.5px solid #15112A;border-radius:999px;
+  background:#fff;color:#15112A;font:800 14px "Be Vietnam Pro",sans-serif;
+  padding:8px 14px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #15112A;
+  min-height:42px;display:inline-flex;align-items:center}
+.nav-menu-panel a.active{background:#15112A;color:#fff}
+.nav-menu-panel .xupill{background:#FED23E}
+.nav-menu-panel .loginbtn{background:#FE9AE0!important}
+.acct .ac-btn{background:#FE9AE0!important}
+main{padding-top:10px}
+.hero{margin:6px 0 14px}
+.playzone{background:transparent;border:0;box-shadow:none;padding:0;color:#15112A;
+  display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px;align-items:stretch}
+.hero-purple{background:var(--tpl-purple);border:2.5px solid var(--tpl-ink);
+  border-radius:18px;box-shadow:var(--sh);padding:20px 22px;color:#fff}
+.hero-title{font-size:clamp(30px,3.4vw,42px);margin:0 0 2px}
+.hero-sub{font-size:17px;font-weight:600;color:#fff;margin:0 0 14px}
+.code-card label{display:none}
+.code-row{margin-top:0}
+.code-row input{min-height:46px;border-radius:10px!important}
+.code-row button{min-height:46px;border-radius:10px!important}
+.hero-yellow,.hero-mint{display:grid;place-items:center;text-align:center;
+  text-decoration:none;min-height:0;padding:16px}
+.hero-yellow{background:var(--tpl-yellow)!important;color:var(--tpl-ink)!important}
+.hero-mint{background:var(--tpl-mint)!important;color:var(--tpl-ink)!important}
+.hero-yellow b,.hero-mint b{font-size:20px}
+.online{display:none}
+.season-banner{margin:0 0 12px;padding:8px 14px;font-size:14px}
+.rooms-sec{margin:14px 0;padding:16px 20px}
+.rooms-top h2{font-size:22px}
+.rooms-filter{display:none!important}
+.rooms-tools{gap:8px}
+.hot{background:transparent!important;border:0;box-shadow:none;padding:4px 0;margin:18px 0 6px}
+.hot h2{font-size:26px;margin-bottom:12px}
+.hot-carousel{display:block}
+.hot-nav{display:none!important}
+.hot-row{display:grid;grid-template-columns:repeat(10,1fr);gap:18px 14px;padding:0;overflow:visible}
+.hot-card{flex:none;width:auto}
+.hot-art{border-radius:24%}
+.sec-head{margin:20px 0 10px}
+.sec-head h2{font-size:26px;flex-basis:100%}
+.games-search{display:block;order:2;flex:1 1 260px;max-width:420px;margin:0}
+.games-search input{width:100%;min-height:46px;border:2.5px solid #15112A;border-radius:999px;
+  background:#fff;color:#15112A;font:600 14.5px "Be Vietnam Pro",sans-serif;
+  padding:0 18px;box-shadow:0 3px 0 #15112A;outline:none}
+.filter{order:3}
+.shelf{background:transparent!important;border:0;box-shadow:none;padding:8px 0;margin:10px 0}
+.shelf-h h3{font-size:20px}
+.grid,.shelf-row{gap:20px 14px}
+.tile .art .ic{width:82%;height:82%;inset:9%}
+.tile .info{padding-top:7px}
+.tile .info h2,.grid .tile .info h2{font-size:13px}
+.daily,.newshelf,.favshelf,.recshelf{background:#fff!important;border:2.5px solid var(--tpl-ink);
+  border-radius:18px;box-shadow:var(--sh);padding:16px 20px;margin:16px 0}
+.newshelf .hot-row,.favshelf .hot-row,.recshelf .hot-row{grid-template-columns:repeat(10,1fr)}
+@media (max-width:900px){
+  .playzone{grid-template-columns:1fr 1fr}
+  .hero-purple{grid-column:1/-1}
+  .hot-row,.newshelf .hot-row,.favshelf .hot-row,.recshelf .hot-row{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:640px){
+  .nav-in{padding:12px 14px 4px}
+  .links{display:flex!important}
+  .links a.nav-sanh{padding:8px 12px;font-size:13px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-menu-btn{min-height:40px;padding:0 12px;font-size:13px}
+  .acct .ac-btn{min-height:40px;padding:0 12px}
+  main{padding:8px 14px 30px}
+  .playzone{gap:10px}
+  .hero-purple{padding:16px}
+  .hero-title{font-size:30px}
+  .hero-sub{font-size:15px;margin-bottom:12px}
+  .hero-yellow,.hero-mint{min-height:64px;padding:12px}
+  .hero-yellow b,.hero-mint b{font-size:17px}
+  .rooms-sec{padding:14px 16px;margin:12px 0}
+  .hot h2{font-size:22px}
+  .hot-row,.newshelf .hot-row,.favshelf .hot-row,.recshelf .hot-row{
+    grid-template-columns:repeat(4,1fr);gap:16px 10px}
+  .hot-card{flex-basis:auto}
+  .sec-head h2{font-size:22px}
+  .games-search{flex-basis:100%;max-width:none}
+  .grid,.shelf-row{gap:18px 10px}
+}
+/* vong 2b: sua sau chup doi chieu */
+.links{flex:none!important;margin-left:auto!important}
+.acct{margin-left:8px!important}
+.hero-purple .code-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+.sec-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.tile .info{background:transparent!important}
+.tile .info h2,.grid .tile .info h2,.hot-tx b{white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;display:block!important;-webkit-line-clamp:none!important;max-height:none!important}
+.hot-tx{width:100%}
+@media (max-width:640px){
+  .links{margin-left:auto!important}
+  .hero-sub{display:block!important}
+}
+html body main .tile .info h2,html body main .grid .tile .info h2,
+html body main .shelf-row .tile .info h2,html body main .hot-tx b{
+  height:auto!important;min-height:0!important;display:block!important;
+  -webkit-line-clamp:none!important;overflow:visible!important;text-overflow:clip!important}
+/* khong gach chan: tile, ten game, nav, link trong the */
+a,a:hover,a:focus,a:active,.tile,.tile:hover,.hot-card,.hot-card:hover,
+.links a,.links a:hover,.nav-menu-panel a,.rooms-all,.rooms-empty a,
+.tabbar a,.tabbar a:hover,.shelf-all,.brand{text-decoration:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid #8B6BFD;outline-offset:2px}
+/* tap trung choi game: vung bam lon, trang tri khong chan */
+.tile .art,.hot-art{min-height:44px}
+.play-card,.code-row button,.filter button,.random-btn{min-height:48px}
+.season-banner{margin:16px 0 0}
