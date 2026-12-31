@@ -527,3 +527,13 @@ html body .nav-in{padding-bottom:10px}
   html body .links{padding:3px 2px 8px}
   html body .nav-in{padding:10px 14px 8px}
 }
+
+/* anh game fit 100% khung vuong (2026-12-31): home.css cu cat 21% tren anh
+   (clip-path) + dich anh len -9% lam nen o lo thanh dai mau tren/duoi.
+   Huy han clip/transform, anh phu kin m mép toi mép, nen o trong suot. */
+html body main .tile .art,html body main .hot-art{background:transparent!important}
+html body main .tile .art .ic,html body main .hot-art img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+  object-fit:cover!important;transform:none!important;clip-path:none!important;
+  animation:none!important;transition:none!important;filter:none!important;display:block!important}

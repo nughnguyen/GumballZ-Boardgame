@@ -196,3 +196,16 @@ html,body{overflow-x:clip}
 /* vien duoi topbar khong bi cat (2026-12-31) */
 .links{padding:3px 2px 8px}
 .nav-in{padding-bottom:10px}
+
+/* vien duoi topbar trong game khong bi cat + dien thoai bo topbar (2026-12-31) */
+header.nav .links{padding:3px 2px 8px}
+header.nav .nav-in{padding-bottom:10px}
+@media(max-width:1150px){
+  header.nav{display:none!important}
+  .tabbar{display:flex!important}
+  .tabbar button,.tabbar a{font-size:18px;min-height:52px;padding:5px 1px}
+  .tabbar button span,.tabbar a span{font-size:10.5px;white-space:nowrap}
+  body{padding-top:0!important}
+  html.gb-fixed-screens #screen-home{padding-top:14px!important}
+  html.gb-fixed-screens #screen-lobby{padding-top:14px!important}
+}

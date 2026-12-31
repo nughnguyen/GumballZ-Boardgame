@@ -58,8 +58,10 @@
     '<nav class="tabbar" aria-label="Điều hướng chính">' +
     tabHome +
     '<a href="' + sanhHref + '"' + (page === 'sanh' ? ' aria-current="page"' : '') + '>🌐<span>Sảnh</span></a>' +
+    '<a href="' + shopHref + '"' + (page === 'shop' ? ' aria-current="page"' : '') + '>🛍️<span>Cửa hàng</span></a>' +
     '<a href="' + rankHref + '"' + (page === 'xephang' ? ' class="active" aria-current="page"' : '') + '>🏆<span>Xếp hạng</span></a>' +
     '<a href="' + profHref + '"' + (page === 'hoso' ? ' class="active" aria-current="page"' : '') + '>👤<span>Hồ sơ</span></a>' +
+    '<button type="button" id="btn-set-tab">⚙️<span>Cài đặt</span></button>' +
     '<i class="tab-ind" aria-hidden="true"></i></nav>';
 
   var ph = document.getElementById('topbar');
@@ -112,6 +114,11 @@
   // cài đặt
   var setBtn = document.getElementById('btn-set');
   if (setBtn) setBtn.onclick = function () { import('./settings.js?v=48').then(function (m) { m.openSettings(); }).catch(function () {}); };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#btn-set-tab')) {
+      import('./settings.js?v=48').then(function (m) { m.openSettings(); }).catch(function () {});
+    }
+  });
   // Trang chủ: nút tab dưới cuộn lên đầu trang (điều hướng thật do page-trans.js lo).
   function goHomeTop() { scrollTo({ top: 0, behavior: 'smooth' }); }
   function wireHomeBtn(b) { b.onclick = goHomeTop; }
