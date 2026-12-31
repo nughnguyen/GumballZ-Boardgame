@@ -239,7 +239,8 @@ main{padding-top:10px}
 .hero-yellow{background:var(--tpl-yellow)!important;color:var(--tpl-ink)!important}
 .hero-mint{background:var(--tpl-mint)!important;color:var(--tpl-ink)!important}
 .hero-yellow b,.hero-mint b{font-size:20px}
-.online{display:none}
+.online{display:block!important;width:max-content;max-width:100%;margin:10px auto 0;padding:6px 16px;background:#fff;border:2.5px solid #15112A;border-radius:999px;box-shadow:0 3px 0 #15112A;color:#15112A!important;font:800 14px "Be Vietnam Pro",sans-serif;text-align:center}
+html[data-theme="dark"] .online{background:#241D42;color:#F4F1FF!important;border-color:#F4F1FF;box-shadow:0 3px 0 #0B0817}
 .season-banner{margin:0 0 12px;padding:8px 14px;font-size:14px}
 .rooms-sec{margin:14px 0;padding:16px 20px}
 .rooms-top h2{font-size:22px}
