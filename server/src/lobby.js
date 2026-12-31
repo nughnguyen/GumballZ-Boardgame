@@ -108,6 +108,9 @@ export class Lobby extends DurableObject {
       roomsLive: live.rooms, playersLive: live.players, online: this.online(), peak, days, hours };
   }
   // ---------- phòng công khai ----------
+  hot() { /* game duoc choi nhieu nhat: dem phong da mo theo game trong rg (30 ngay gan nhat) */
+    return this.sql.exec('SELECT g, COUNT(*) AS n FROM rg WHERE g IS NOT NULL AND g != ? AND upd > ? GROUP BY g ORDER BY n DESC LIMIT 12', '', now() - 30 * 864e5).toArray();
+  }
   rooms() {
     this.sql.exec('DELETE FROM rooms WHERE upd < ?', now() - ROOM_TTL);
     return this.sql.exec('SELECT game, code, host, n, created, lv FROM rooms ORDER BY created DESC LIMIT 200').toArray();

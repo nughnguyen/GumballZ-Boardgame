@@ -232,6 +232,7 @@ export default {
       }
       if (!okOrigin(origin)) return json({ ok: false }, 403);
       if (p[1] === 'room' && req.method === 'POST') return json(await L.putRoom(await body(), ip), 200, cors(origin));
+      if (p[1] === 'hot') return json({ ok: true, list: await L.hot() }, 200, cors(origin));
       if (p[1] === 'rooms') { /* danh sách phòng công khai cho trang chủ – giữ 10 giây ở cache để đỡ gọi Durable Object */
         const cache = caches.default, key = new Request('https://api.gumballzgames.vercel.app/lobby-rooms-cache');
         let r = await cache.match(key);

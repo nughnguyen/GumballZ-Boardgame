@@ -465,3 +465,27 @@ html body .brand .wm .actual-text{color:#15112A;-webkit-text-stroke:0}
 html body .brand .wm b{color:#8B6BFD}
 html body .brand .wm small{display:block;font:800 10px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:3.5px;text-transform:uppercase;color:#6B6584;margin-top:2px}
 @media(max-width:640px){html body .brand-logo{width:36px;height:36px}html body .brand .wm{font-size:20px}}
+
+/* bo Menu, sua loi UI mobile tran ngang, anh game full vuong (2026-12-31) */
+html,body{overflow-x:clip!important;max-width:100%}
+.nav-menu-btn,.nav-menu-panel,.nav-menu-wrap{display:none!important}
+html body .acct{flex:none}
+html body .acct .xupill,html body .acct .loginbtn,html body .acct .setbtn,html body .acct .themebtn{
+  display:inline-flex!important;align-items:center;justify-content:center;min-height:40px}
+html body main .tile .art,html body main .hot-art{border-radius:24%!important}
+html body main .tile .art .ic,html body main .hot-art img{object-fit:cover!important}
+@media(max-width:640px){
+  html body .nav-in{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box}
+  html body .brand{min-width:0}
+  html body .acct{margin-left:auto!important;gap:5px}
+  html body .acct .xupill{min-height:36px;padding:0 10px;font-size:13px}
+  html body .acct .loginbtn,html body .acct .setbtn,html body .acct .themebtn{
+    width:36px;height:36px;min-height:36px;padding:0}
+  html body .acct .ac-btn{min-height:36px;padding:0 10px}
+  html body .links{order:3;flex-basis:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;
+    scrollbar-width:none;padding-bottom:5px}
+  html body .links::-webkit-scrollbar{display:none}
+  html body main{max-width:100vw;box-sizing:border-box;overflow-x:clip}
+  html body main .rooms-top{flex-wrap:wrap}
+  html body main .shelf-h{flex-wrap:wrap;max-width:100%}
+}
