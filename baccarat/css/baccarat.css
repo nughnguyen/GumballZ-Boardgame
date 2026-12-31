@@ -121,3 +121,10 @@
   .bc-spots { gap: 7px; }
   .bc-spot .amt { min-width: 52px; font-size: 14px; }
 }
+
+/* hộp kết quả: bàn bài không tràn ngang trong modal */
+.modal-box .bc-table{max-width:100%;box-sizing:border-box;overflow:hidden}
+.bc-hand{min-width:0}
+.bc-cards{flex-wrap:wrap}
+.bc-card{flex:none}
+.modal-box{overflow-x:hidden}

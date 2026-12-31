@@ -101,3 +101,6 @@
   .pm-stickers { grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .pm-sticker { font-size: 34px; }
 }
+
+.pm-jar .paint-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.pm-jar .paint-btn:disabled{opacity:.45;cursor:default;filter:grayscale(.5)}

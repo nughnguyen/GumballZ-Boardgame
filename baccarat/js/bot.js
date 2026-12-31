@@ -3,7 +3,7 @@
 // + bảng cầu công khai. Khó: chủ yếu cửa Cái/Con với mức vừa phải
 // theo số xu, thỉnh thoảng mới lót Hoà/Đôi nhỏ. Dễ: đặt lung tung,
 // hay ham cửa Hoà/Đôi và đặt to khi đang thua.
-import { totalBet } from './engine.js?v=1';
+import { totalBet } from './engine.js?v=2';
 
 export const BOT_NAMES = ['Cầu Thủ', 'Chốt Đơn', 'Xu Vàng', 'Bàn Xanh', 'Lật Bài', 'Đôi Thông', 'Cái Bang', 'Con Cưng'];
 const isHard = (s, pid, level) => {
@@ -60,5 +60,6 @@ export function botAction(s, pid, level) {
       return { type: 'bet', spot, amount: plan[spot] - (pr.bets[spot] || 0) };
     }
   }
+  if (!totalBet(pr.bets)) return null; /* không đủ xu đặt: chờ hết giờ tự chia */
   return { type: 'lock' };
 }

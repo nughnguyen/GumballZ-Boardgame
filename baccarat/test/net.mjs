@@ -54,7 +54,7 @@ for (let trial = 0; trial < 12; trial++) {
   const spec = viewFor(s, 'khach');
   ok(spec.spec && spec.you === null && spec.players.every(q => q.bets === null), 'người xem không thấy cửa ai');
   /* lật bài xong mới thấy hết */
-  for (const p of s.players) applyAction(s, p.id, { type: 'lock', now: 200 });
+  for (const p of s.players) { if (p.id !== 'p1') applyAction(s, p.id, { type: 'bet', spot: 'con', amount: 10, now: 200 }); applyAction(s, p.id, { type: 'lock', now: 200 }); }
   const v = viewFor(s, 'p0');
   ok(v.hand && v.players.every(q => q.bets && q.roundDetail !== null), 'reveal: hiện bài + cược + chi tiết');
 }

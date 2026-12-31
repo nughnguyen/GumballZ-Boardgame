@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/shared/img/brand/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/shared/img/brand/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="./shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=7"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
-<link rel="stylesheet" href="shared/css/home.css?v=21">
+<link rel="stylesheet" href="shared/css/home.css?v=22">
 <link rel="stylesheet" href="shared/css/skeleton.css?v=2">
 <link rel="stylesheet" href="./shared/ui/shell.css?v=25">
 <link rel="stylesheet" href="shared/css/daily.css?v=4">
@@ -800,7 +800,7 @@
 
   <p class="empty-filter" id="empty-filter">Chưa có game nào hợp với lựa chọn này – thử đổi bộ lọc nha.</p>
 <footer class="gmf"></footer>
-<script src="./shared/ui/footer.js?v=33"></script>
+<script src="./shared/ui/footer.js?v=34"></script>
 </main>
 <script>
 // tên game dài (vd. "Tiến Lên miền Nam") thì thu nhỏ cho vừa 1 dòng
@@ -1010,7 +1010,7 @@ $$('.dur-filter button').forEach(x => x.onclick = () => { df = x.dataset.d; appl
 $$('.shelf-all').forEach(x => x.onclick = () => { cat = x.dataset.c; applyFilter(); document.getElementById('shelf-' + cat).scrollIntoView({ behavior: 'smooth' }); });
 $('#pf').onchange = e => { pf = e.target.value; applyFilter(); };
 const gqTop = $('#gq-top');
-if (gqTop) { gqTop.oninput = () => { applyFilter(); }; $('#nav-search').onsubmit = e => { e.preventDefault(); applyFilter(); $('#games').scrollIntoView({ behavior: 'smooth' }); }; }
+if (gqTop) { gqTop.oninput = () => { if (gqTop.value.trim()) { cat = 'all'; pf = 'all'; df = 'all'; } applyFilter(); }; $('#nav-search').onsubmit = e => { e.preventDefault(); applyFilter(); $('#games').scrollIntoView({ behavior: 'smooth' }); }; }
 const clearFilterBtn = document.getElementById('clear-filter');
 if (clearFilterBtn) clearFilterBtn.onclick = () => { cat = 'all'; pf = 'all'; df = 'all'; if (gqTop) gqTop.value = ''; applyFilter(); try { localStorage.removeItem('gumballz-hub-cat'); localStorage.removeItem('gumballz-hub-filter'); localStorage.removeItem('gumballz-hub-dur'); } catch (e) {} };
 const _q = new URLSearchParams(location.search).get('q'); if (_q && gqTop) gqTop.value = _q;

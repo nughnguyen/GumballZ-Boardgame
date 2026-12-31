@@ -5,7 +5,8 @@
    có mặt trước mọi script khác trong trang (vd. script trang chủ đọc #foot-online).
    Tiền tố đường dẫn tính theo độ sâu của trang: gốc ./, 1 cấp ../, 2 cấp ../../. */
 (function () {
-  var GAME_COUNT = 124;
+  var GAME_COUNT = 130; /* cập nhật khi thêm game; trang chủ tự đếm ô game bên dưới nếu có */
+  try { var _tiles = document.querySelectorAll('[data-game]'); if (_tiles.length) { var _seen = {}; _tiles.forEach(function (t) { _seen[t.dataset.game] = 1; }); var _n = Object.keys(_seen).length; if (_n > 20) GAME_COUNT = _n; } } catch (e) {}
 
   var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
   if (parts.length && parts[parts.length - 1].indexOf('.') !== -1) parts.pop(); // bỏ tên file nếu có

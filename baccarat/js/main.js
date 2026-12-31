@@ -6,7 +6,7 @@
 import {
   SPOTS, SPOT_IDS, CHIPS, DEFAULT_OPTS, CHOICES, optOk,
   createGame, applyAction, viewFor, actors, RANK_LABEL, SUITS,
-} from './engine.js?v=1';
+} from './engine.js?v=2';
 import { botAction, botDelay, BOT_NAMES } from './bot.js?v=1';
 import { GUIDE_HTML } from './guide.js?v=1';
 import * as Snd from './sound.js?v=1';
@@ -131,7 +131,7 @@ function render(v, prev) {
   $('#hand-cai').classList.toggle('win', !!hand && hand.result === 'cai');
   $('#result').textContent = hand
     ? (hand.result === 'hoa' ? `🟢 Hoà ${hand.conTotal}–${hand.caiTotal}! Xu cửa Con/Cái được trả lại.`
-      : `${hand.result === 'con' ? '🔵 Con' : '🔴 Cái'} thắng ${Math.max(hand.conTotal, hand.caiTotal)}–${Math.min(hand.conTotal, hand.caiTotal)}${hand.natural ? ' · tự nhiên!' : ''}${hand.pairCon ? ' · Đôi Con!' : ''}${hand.pairCai ? ' · Đôi Cái!' : ''}`)
+      : `${hand.result === 'con' ? '🔵 Con' : '🔴 Cái'} thắng · Con ${hand.conTotal} – Cái ${hand.caiTotal}${hand.natural ? ' · tự nhiên!' : ''}${hand.pairCon ? ' · Đôi Con!' : ''}${hand.pairCai ? ' · Đôi Cái!' : ''}`)
     : (you && you.locked && !you.resigned ? '✅ Đã chốt — chờ cả bàn…' : '');
   /* ô đặt cược */
   const canBet = v.phase === 'betting' && you && !you.locked && !you.resigned;
@@ -148,7 +148,8 @@ function render(v, prev) {
   $('#chips').innerHTML = CHIPS.map(c =>
     `<button type="button" class="bc-chip c${c} ${c === chipSel ? 'on' : ''}" data-chip="${c}" ${canBet ? '' : 'disabled'} aria-label="Chip ${c} xu">${c}</button>`).join('');
   $('#btn-clear').disabled = !canBet || !you.betTotal;
-  $('#btn-lock').disabled = !canBet;
+  $('#btn-lock').disabled = !canBet || !you.betTotal;
+  $('#btn-lock').title = canBet && !you.betTotal ? 'Đặt xu vào một cửa trước đã' : '';
   $('#btn-lock').textContent = you && you.locked ? '✅ Đã chốt' : '✅ Chốt cược';
   $('#btn-resign').disabled = !(v.phase === 'betting' && you && !you.resigned);
   /* người chơi */
@@ -203,7 +204,7 @@ function showReveal(v) {
     return `<div class="row"><span class="nm">${esc(nameOf(v, p.id))}${p.id === v.me ? ' (bạn)' : ''}<br><small>${esc(detail || 'không đặt')}</small></span><span>${signed(p.roundDelta || 0)} · 🪙 ${fmt(p.xu)}</span></div>`;
   }).join('');
   const last = v.round >= v.roundsTotal;
-  ui.openModal(`<h2>${hand.result === 'hoa' ? '🟢 Hoà' : hand.result === 'con' ? '🔵 Con thắng' : '🔴 Cái thắng'} ${hand.conTotal}–${hand.caiTotal}${hand.natural ? ' · tự nhiên!' : ''}</h2>
+  ui.openModal(`<h2>${hand.result === 'hoa' ? '🟢 Hoà' : hand.result === 'con' ? '🔵 Con thắng' : '🔴 Cái thắng'} · Con ${hand.conTotal} – Cái ${hand.caiTotal}${hand.natural ? ' · tự nhiên!' : ''}</h2>
     <div class="bc-table" style="margin-bottom:10px">
       <div class="bc-hand con ${hand.result === 'con' ? 'win' : ''}"><div class="bc-hand-head">🔵 CON <span class="bc-total">${hand.conTotal} điểm</span></div><div class="bc-cards">${hand.con.map(cardHtml).join('')}</div></div>
       <div class="bc-hand cai ${hand.result === 'cai' ? 'win' : ''}"><div class="bc-hand-head">🔴 CÁI <span class="bc-total">${hand.caiTotal} điểm</span></div><div class="bc-cards">${hand.cai.map(cardHtml).join('')}</div></div>

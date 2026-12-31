@@ -80,8 +80,12 @@ export function botAction(s, pid, level) {
   const cur = s.bid.value;
   const pHold = probAtLeast(dist, cur); /* khả năng số đã hô không lố */
   /* bắt SÓI khi khả năng người trước hô lố đủ cao */
-  const threshold = hard ? 0.52 : 0.3 + rnd() * 0.45;
-  if (pHold < threshold) return { type: 'challenge' };
+  /* chỉ bắt khi khả năng hô lố (tổng < số hô) vượt hẳn khả năng
+     số hô đúng (tổng >= số hô, kể cả bằng đúng) — tránh bắt oan
+     những số hô nhiều khả năng là thật/bằng tổng thật */
+  const pBelow = 1 - pHold;
+  const margin = hard ? 0.16 : -0.1 + rnd() * 0.3;
+  if (pBelow > pHold + margin) return { type: 'challenge' };
   /* hô cao hơn: Khó nâng tới mức còn ~55% khả năng giữ được,
      Dễ hay nâng lố tay */
   const q = hard ? 0.55 : 0.3 + rnd() * 0.4;

@@ -5,7 +5,7 @@
 // màn hình che bài và hiện theo góc nhìn của người tới lượt sau khi
 // người đó bấm xác nhận đã cầm máy (đưa máy qua lại).
 import { createGame, applyAction, viewFor, actors, cardLabel, isSpecial, SPECIALS, DEFAULT_OPTS, optOk, CHOICES } from './engine.js?v=1';
-import { botAction, botDelay, BOT_NAMES } from './bot.js?v=1';
+import { botAction, botDelay, BOT_NAMES } from './bot.js?v=2';
 import { GUIDE_HTML } from './guide.js?v=1';
 import * as Snd from './sound.js?v=1';
 import { makeNet } from '../../shared/net/simplenet.js?v=53';
