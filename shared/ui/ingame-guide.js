@@ -11,10 +11,9 @@ const $ = s => document.querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 
 const CSS = `
-.gz-glow{position:relative;z-index:3;animation:gz-pulse 1.1s ease-in-out infinite!important;outline:3px solid #FFB020!important;outline-offset:2px}
-@keyframes gz-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,.75),0 0 18px 2px rgba(255,176,32,.55)}50%{box-shadow:0 0 0 9px rgba(255,176,32,0),0 0 26px 6px rgba(255,176,32,.85)}}
+.gz-glow{position:relative;z-index:3;outline:3px solid #FFB020!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(255,176,32,.35)!important}
 .gz-tour{position:fixed;inset:0;z-index:97;pointer-events:none;font-family:Nunito,system-ui,sans-serif;color:#4A3E5C}
-.gz-tour .spot{position:absolute;border:3px solid #FFB020;border-radius:16px;box-shadow:0 0 0 9999px rgba(74,62,92,.55),0 0 22px 4px rgba(255,176,32,.8);transition:all .25s;pointer-events:none}
+.gz-tour .spot{position:absolute;border:3px solid #FFB020;border-radius:16px;box-shadow:0 0 0 9999px rgba(74,62,92,.55);transition:all .25s;pointer-events:none}
 .gz-tour .bub{position:absolute;box-sizing:border-box;width:min(330px,calc(100vw - 24px));background:#FFF8EE;border:2.5px solid #4A3E5C;border-radius:18px;box-shadow:4px 4px 0 rgba(74,62,92,.35);padding:12px 14px;pointer-events:auto;transition:all .25s}
 .gz-tour .bub>b{font:400 17px/1.25 var(--font-display,"Bungee","Baloo 2",Nunito,sans-serif);display:flex;justify-content:space-between;gap:8px}
 .gz-tour .bub>b small{font:800 12px Nunito,sans-serif;color:#8B7E9E}
@@ -48,7 +47,9 @@ function actionButtons(data) {
   if (!els.length) els = $$('button', root).filter(b =>
     (b.classList.contains('pri') || b.classList.contains('main') || b.id === 'rollfab') &&
     !b.closest('.topbar,.tools,.modal,#modal,.log,aside') && !SKIP.test(b.textContent.trim()));
-  return [...new Set(els)].filter(visible).slice(0, 3);
+  const CELL = /(^|[-_ ])(cell|cells|square|tile|slot)([-_ ]|$)/;
+  const isCell = el => [...el.classList].some(c => CELL.test(c)) || el.closest('[class*="board"],[class*="grid"],[class*="cells"]');
+  return [...new Set(els)].filter(el => visible(el) && !isCell(el)).slice(0, 3);
 }
 let DATA = null, tour = null;
 function glow() {
