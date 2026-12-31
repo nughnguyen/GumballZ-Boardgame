@@ -1,0 +1,84 @@
+/* He mau user gui ap cho trang Quan tri + Bang xep hang: lavender, muc,
+   tim/vang/mint/hong, Be Vietnam Pro, khong gach chan, khong Rive. */
+:root{--ink:#15112A;--bg:#ECE9FE;--card:#FFFFFF;--muted:#5B5470;--line:#D9D2F5;
+  --p1:#8B6BFD;--y1:#FED23E;--p2:#7BDFAD;--sh:0 4px 0 #15112A;--sh-sm:0 3px 0 #15112A;
+  --font-display:"Be Vietnam Pro",system-ui,sans-serif}
+body{background:#ECE9FE!important;color:#15112A;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif}
+a,a:hover,a:focus,a:active{text-decoration:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid #8B6BFD;outline-offset:2px}
+h1,h2,h3{font-family:"Be Vietnam Pro",system-ui,sans-serif!important;letter-spacing:0!important}
+/* navbar gon nhu mau (trang xep hang dung topbar chung) */
+header.nav{background:#ECE9FE!important;border-bottom:0!important;box-shadow:none!important}
+.nav-in{max-width:1280px;padding:14px 22px 6px;flex-wrap:nowrap}
+.brand .wm{font:800 25px/1 "Be Vietnam Pro",sans-serif;letter-spacing:0;text-transform:none;
+  color:#15112A;-webkit-text-stroke:0}
+.brand .wm .actual-text{color:#15112A;-webkit-text-stroke:0}
+.brand .wm .hover-text,.brand .wm .auto-text{display:none}
+.links{gap:8px;flex:none;margin-left:auto}
+.links a,.links button{font:800 14px "Be Vietnam Pro",sans-serif;color:#15112A;background:#fff;
+  border:2.5px solid #15112A;border-radius:999px;padding:8px 14px;box-shadow:0 3px 0 #15112A}
+.links a.active,.links a[aria-current="page"]{background:#15112A;color:#fff!important}
+.nav-ind{display:none}
+.nav-search input{min-height:44px;border:2.5px solid #15112A;border-radius:999px;background:#fff;
+  color:#15112A;font:600 14px "Be Vietnam Pro",sans-serif;box-shadow:0 3px 0 #15112A}
+.acct{gap:8px}
+.setbtn,.themebtn{border:2.5px solid #15112A;background:#fff;color:#15112A;box-shadow:0 3px 0 #15112A}
+.xupill{border:2.5px solid #15112A;background:#FED23E;color:#15112A;box-shadow:0 3px 0 #15112A;
+  font:800 14px "Be Vietnam Pro",sans-serif}
+.loginbtn,.acct .ac-btn{border:2.5px solid #15112A!important;background:#FE9AE0!important;
+  color:#15112A!important;border-radius:999px!important;box-shadow:0 3px 0 #15112A!important;
+  font:800 14px "Be Vietnam Pro",sans-serif!important}
+.tabbar{background:#fff;border-top:2.5px solid #15112A}
+.tabbar [aria-current="page"]{background:#15112A;color:#fff}
+.tab-ind{display:none}
+/* bang xep hang */
+.rk-page-wrap{max-width:1180px}
+.rk-page-hd h1{font:800 clamp(30px,5vw,42px)/1.1 "Be Vietnam Pro",sans-serif;color:#15112A}
+.rk-eyebrow{color:#8B6BFD!important}
+.rk-page-sub{color:#5B5470;font-weight:600}
+.rk-sub{border:2.5px solid #15112A;border-radius:18px;box-shadow:0 4px 0 #15112A}
+.rk-sub-hd{background:#ECE9FE;border-bottom:2.5px solid #15112A}
+.rk-sub-more{background:#FED23E;color:#15112A;font:800 14px "Be Vietnam Pro",sans-serif}
+.rk-page-foot a{color:#15112A;font-weight:800}
+#rk-root .rk-card,#rk-root .rk-wrap,#rk-root section{background:#fff;border:2.5px solid #15112A;
+  border-radius:18px;box-shadow:0 4px 0 #15112A}
+/* quan tri */
+.qd-side{background:#fff;border-right:2.5px solid #15112A}
+.qd-brand b{font:800 20px/1.15 "Be Vietnam Pro",sans-serif;color:#15112A}
+.qd-nav button{border:2.5px solid transparent;border-radius:999px;
+  font:800 14.5px "Be Vietnam Pro",sans-serif;color:#15112A}
+.qd-nav button:hover{background:#ECE9FE}
+.qd-nav button.on{background:#15112A;color:#fff;border-color:#15112A;box-shadow:0 3px 0 #15112A}
+.qd-head h1{font:800 clamp(24px,4vw,32px)/1.15 "Be Vietnam Pro",sans-serif;color:#15112A}
+.card,.it,.stat{background:#fff;border:2.5px solid #15112A;border-radius:18px;
+  box-shadow:0 4px 0 #15112A}
+.stat b{font:800 30px "Be Vietnam Pro",sans-serif;color:#15112A}
+.stats .stat:nth-child(4n+1){background:#FED23E}
+.stats .stat:nth-child(4n+2){background:#7BDFAD}
+.stats .stat:nth-child(4n+3){background:#FE9AE0}
+.stats .stat:nth-child(4n+4){background:#C8B7FE}
+button{font-family:"Be Vietnam Pro",sans-serif}
+.qd-main button{background:#15112A;color:#fff;border:2.5px solid #15112A;border-radius:999px;
+  box-shadow:0 3px 0 #15112A;min-height:42px}
+.qd-main button.gray{background:#fff;color:#15112A}
+.qd-main button.red{background:#FE8FA2;color:#15112A}
+input,select{border:2.5px solid #15112A!important;border-radius:12px!important;background:#fff;
+  color:#15112A;font:600 14.5px "Be Vietnam Pro",sans-serif;min-height:44px}
+.qd-twrap{border:2.5px solid #15112A;border-radius:18px;box-shadow:0 4px 0 #15112A}
+.qd-t thead th{background:#ECE9FE;font:800 13px "Be Vietnam Pro",sans-serif}
+.tag{border:2px solid #15112A}
+@media (max-width:820px){
+  .qd-side{border-bottom:2.5px solid #15112A}
+  .nav-in{padding:12px 14px 4px}
+  .brand .wm{font-size:22px}
+}
+#gate button,.qd-head .ac-btn,.qd-head button{background:#FE9AE0!important;color:#15112A!important}
+@media (max-width:640px){
+  .nav-search{display:none!important}
+  .loginbtn,.setbtn{display:none!important}
+  .themebtn{width:40px;height:40px}
+  .xupill{min-height:40px;padding:0 12px}
+  .acct .ac-btn{min-height:40px;padding:0 14px}
+  .acct .ac-btn span:not(.ac-lv){display:none}
+}
