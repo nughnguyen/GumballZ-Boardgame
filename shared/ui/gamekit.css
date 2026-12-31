@@ -106,3 +106,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink,var(--ink2));box-
   .start-bar .btn{min-height:52px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* mau moi 2026-12-31 trong game */
+.btn{font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:800!important}
+.btn.pri{background:#8B6BFD!important;color:#fff!important}
+.panel,.modal-box{background:#fff;border:2.5px solid #15112A;box-shadow:0 4px 0 #15112A}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .modal-box{background:#241D42;border-color:#F4F1FF;box-shadow:0 4px 0 #0B0817}

@@ -336,3 +336,46 @@ body .close-x{border:2.5px solid var(--neo-ink);border-radius:10px;background:va
   body .foot-top{grid-template-columns:1fr 1fr}
   body .foot-bottom{font-size:12px}
 }
+
+/* ===== Mau moi 2026-12-31: giao dien trong game theo he mau trang chu ===== */
+:root{
+  --y1:#FED23E; --y2:#FFF3C4; --y3:#FFE9A8; --p1:#8B6BFD; --p2:#7BDFAD; --p3:#C8B7FE; --sky:#68B6FE;
+  --ink:#15112A; --ink2:#2A2445; --bg:#ECE9FE; --muted:#6B6584; --card:#FFFFFF; --text2:#3A3458; --line:#D8D2F5;
+  --on-accent:#15112A; --on-ink:#FFFFFF; --shc:#15112A;
+  --neo-y1:#FED23E; --neo-y2:#FFF3C4; --neo-pink:#FE9AE0; --neo-mauve:#7BDFAD; --neo-lav:#C8B7FE;
+  --neo-ink:#15112A; --neo-bg:#ECE9FE;
+  --font-head:"Be Vietnam Pro",system-ui,sans-serif;
+  --font-display:"Be Vietnam Pro",system-ui,sans-serif;
+  --font-body:"Be Vietnam Pro",system-ui,sans-serif;
+  --dot:rgba(21,17,42,.06); --dot-strong:rgba(21,17,42,.1);
+}
+html[data-theme="dark"]{
+  --ink:#F4F1FF; --ink2:#E4DEFF; --bg:#17122B; --muted:#B7ABD0; --card:#241D42; --text2:#DCD5EE; --line:#463C68;
+  --on-ink:#15112A; --neo-ink:#F4F1FF; --neo-bg:#17122B;
+}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background-color:var(--bg)}
+h1,h2,h3,.btn,button,input,select,textarea{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+a,a:hover{text-decoration:none!important}
+/* khung choi: man hinh nha/phong cho/panel/modal */
+#screen-home,#screen-lobby,.screen{background:var(--bg)}
+.panel,.modal-box,.lobby .panel,.card,.box,.sheet{
+  background:var(--card)!important;border:2.5px solid var(--ink)!important;border-radius:18px!important;
+  box-shadow:0 4px 0 var(--shc)!important;color:var(--ink)}
+.btn,button.btn,.seg button,.chip{
+  border:2.5px solid var(--ink)!important;border-radius:999px!important;background:#fff;color:var(--ink);
+  font-weight:800;box-shadow:0 3px 0 var(--shc)!important;text-decoration:none!important}
+.btn.pri,.btn.primary,.btn.big.pri{background:#8B6BFD!important;color:#fff!important}
+.btn.dark{background:#15112A!important;color:#fff!important}
+.btn:active,button.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shc)!important}
+.seg button[aria-pressed="true"],.seg button.on,.chip.on,.chip[aria-pressed="true"]{background:#15112A!important;color:#fff!important}
+input,select,textarea{border:2.5px solid var(--ink)!important;border-radius:12px!important;background:#fff;color:#15112A}
+.join-row input{background:#FFF3C4!important}
+.code-box,.room-code{background:#FED23E!important;border:2.5px solid var(--ink)!important;border-radius:14px!important;color:#15112A!important}
+.plist li,.player-row,.score-row,.log li{border-radius:12px}
+.modal{background:rgba(21,17,42,.55)!important}
+.gumballz-chip{background:#FED23E!important;border:2.5px solid #15112A!important;color:#15112A!important;
+  font-family:"Be Vietnam Pro",sans-serif!important;box-shadow:0 3px 0 #15112A!important}
+@media(max-width:640px){
+  .panel,.modal-box{border-radius:16px!important}
+  .btn{min-height:46px}
+}
