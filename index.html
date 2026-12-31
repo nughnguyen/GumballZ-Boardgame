@@ -819,10 +819,6 @@ const tiles = $$('#games-grid .tile[data-game]');
 tiles.forEach((t, i) => t.style.setProperty('--i', i));
 // 📅 Thử thách hôm nay (4 việc: Cờ thế + Giải đố Cờ vua + thắng 2 game theo ngày)
 import { mountDaily } from './shared/js/daily.js?v=3'; mountDaily(document.getElementById('daily'));
-{ const dq = document.getElementById('daily'), hero = document.querySelector('.hero'), hot = document.getElementById('hot');
-  const mq = matchMedia('(max-width:860px)');
-  const place = () => { if (mq.matches) hot.after(dq); else hero.append(dq); };
-  mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place); place(); }
 // 🔑 thẻ mời đăng nhập (khách quay lại): bấm → hộp đăng nhập; đăng nhập xong / Để sau → ẩn
 { const c = document.getElementById('lgcard');
   if (c && !c.hidden) {
@@ -1011,13 +1007,11 @@ function applyFilter() {
   const cf = document.getElementById('clear-filter'); if (cf) cf.hidden = !(cat !== 'all' || pf !== 'all' || df !== 'all' || q);
   const soon = document.querySelector('.tile.soon'); if (soon) soon.style.display = cat === 'all' && pf === 'all' && df === 'all' && !q ? '' : 'none';
   const fs = document.getElementById('favshelf'); if (fs) fs.hidden = !(favs.length && cat === 'all' && !q);
-  document.getElementById('games-grid').classList.toggle('filtering', !!(q || cat !== 'all' || pf !== 'all' || df !== 'all'));
-  for (const [c] of CATS) { const btn = shelfEls[c].querySelector('.shelf-all'); const n = tiles.filter(t => t.dataset.cat === c).length; btn.dataset.label = 'Xem cả ' + n + ' ›'; if (!shelfEls[c].classList.contains('expanded')) btn.textContent = btn.dataset.label; }
   ls.set('gumballz-hub-filter', pf); ls.set('gumballz-hub-cat', cat); ls.set('gumballz-hub-dur', df);
 }
 $$('.filter:not(.dur-filter) button').forEach(x => x.onclick = () => { cat = x.dataset.c; applyFilter(); });
 $$('.dur-filter button').forEach(x => x.onclick = () => { df = x.dataset.d; applyFilter(); });
-$$('.shelf-all').forEach(x => x.onclick = () => { const sh = document.getElementById('shelf-' + x.dataset.c); const open = sh.classList.toggle('expanded'); x.textContent = open ? 'Thu gọn ‹' : x.dataset.label; if (!open) sh.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$$('.shelf-all').forEach(x => x.onclick = () => { cat = x.dataset.c; applyFilter(); document.getElementById('shelf-' + cat).scrollIntoView({ behavior: 'smooth' }); });
 $('#pf').onchange = e => { pf = e.target.value; applyFilter(); };
 const gqTop = $('#gq-top');
 if (gqTop) { gqTop.oninput = () => { if (gqTop.value.trim()) { cat = 'all'; pf = 'all'; df = 'all'; } applyFilter(); }; $('#nav-search').onsubmit = e => { e.preventDefault(); applyFilter(); $('#games').scrollIntoView({ behavior: 'smooth' }); }; }

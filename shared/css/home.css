@@ -605,147 +605,22 @@ body .tabbar{border-top:2px solid var(--ink);box-shadow:0 -3px 0 rgba(36,26,56,.
 @media (max-width:360px){.grid,.shelf-row{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.tile .art{transition:none}}
 
-
-/* ===== 🌿 LÀM ĐẸP TRANG CHỦ (2026-12-31): gọn như ảnh mẫu, game lên tầm nhìn =====
-   User chê bản trước xấu: thẻ lọc khổng lồ ăn nửa màn hình, header chật,
-   tiêu đề mục bị đè, nền caro, thẻ trắng dưới icon, meta rối, nút nổi che game,
-   danh sách game chiếm hết tầm nhìn. Lớp này: header gọn, tìm kiếm pill,
-   lọc 1 hàng cuộn ngang, kệ sạch, tên dưới icon trên nền trang, ẩn meta. */
-body{background-image:none}
-main{max-width:1180px;padding:10px 16px 36px}
-/* header gọn: logo + ví/level hàng trên, tìm kiếm pill full-width hàng dưới (mobile) */
-header.nav{border-bottom:2px solid var(--ink)!important;background:var(--bg)}
-.nav-in{max-width:1180px;padding:8px 16px;gap:10px}
-.nav-search input{min-height:46px;border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:0 18px;font-size:15px;box-shadow:none}
-.nav-search input:hover,.nav-search input:focus{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--card)}
-.xupill{min-height:38px;box-shadow:2px 2px 0 var(--ink)}
-.themebtn,.loginbtn{width:38px;height:38px;box-shadow:2px 2px 0 var(--ink)}
-/* hero gọn: không còn khối bento khổng lồ */
-.hero{margin:4px 0 10px;gap:12px}
-.playzone{background:transparent;border:0;border-radius:0;box-shadow:none;padding:6px 2px;overflow:visible}
-.hero-kicker{background:none;border:0;box-shadow:none;transform:none;padding:0;color:var(--p1);letter-spacing:2px;font-size:12px}
-.hero-title{font-size:clamp(28px,3.4vw,40px);text-transform:none}
-.hero-sub{margin-bottom:10px;font-size:15px}
-.bento-stats{display:none}
-.play-card{border:2px solid var(--ink)!important;border-radius:16px!important;box-shadow:3px 3px 0 var(--ink)!important;min-height:46px}
-.code-card{padding:8px 12px}
-.code-row input{min-height:44px;border:2px solid var(--ink)!important;border-radius:12px!important}
-.code-row button{min-height:44px;border:2px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink)}
-.season-banner{border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);transform:none;padding:8px 12px;margin-bottom:10px}
-.season-sticker{display:none}
-.daily{border:2px solid var(--ink)!important;border-radius:20px!important;box-shadow:4px 4px 0 var(--ink)!important}
-/* phòng đang mở: thẻ nhẹ, không chiếm chỗ */
-.rooms-sec{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:12px 16px;margin:14px 0}
-.rooms-top h2{font-size:19px;text-transform:none}
-.room-card{border:0!important;border-bottom:2px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:10px 2px;min-height:52px}
-.room-card:hover{transform:none;box-shadow:none}
-/* kệ game tuyển chọn (mới/yêu thích/hot/gợi ý): tiêu đề sạch như ảnh mẫu */
-.hot{background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px 2px;margin:16px 0 6px}
-.hot h2{background:none;border:0;box-shadow:none;transform:none;padding:0;color:var(--ink);font-size:24px;text-transform:none}
-.hot-row{padding:8px 2px 10px;gap:12px}
-.hot-card{flex:0 0 132px;aspect-ratio:auto;padding:0;gap:6px}
-.hot-art{aspect-ratio:1/1;flex:none;width:100%;border:2px solid var(--ink);border-radius:24%;box-shadow:3px 3px 0 var(--ink)}
-.hot-tx b{font-size:14.5px;min-height:0}
-.hot-tx small{display:none}
-/* thanh lọc: hết thẻ khổng lồ, chỉ 2 hàng cuộn ngang gọn, không sticky đè tiêu đề */
-.sec-head{position:static;background:transparent;padding:14px 2px 4px;margin:10px 0 4px;gap:8px 10px}
-.sec-head h2{font-size:24px;text-transform:none}
-.random-btn{min-height:40px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:14px;padding:6px 14px}
-.psel{margin-left:0}
-.psel select{border:2px solid var(--ink)!important;box-shadow:2px 2px 0 var(--ink);min-height:40px;padding:6px 32px 6px 12px}
-.sec-head .filter{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0}
-.sec-head .filter::-webkit-scrollbar{display:none}
-.filter button{flex:none;min-height:38px;padding:5px 14px;font-size:13.5px;border:2px solid var(--ink)!important;box-shadow:2px 2px 0 var(--ink)}
-/* kệ theo thể loại: nền sạch, không caro, tiêu đề không bị đè */
-.shelf{background:transparent!important;background-image:none!important;border:0;border-radius:0;box-shadow:none;padding:8px 2px 4px;margin:14px 0 4px}
-.shelf-h{background:transparent!important;border:0;box-shadow:none;padding:2px;margin:0 0 10px;flex-wrap:nowrap}
-.shelf-h h3{font-size:23px}
-.shelf-h h3 span{text-transform:none}
-.shelf-h h3 small{display:block;margin:1px 0 0;font-size:13px;color:var(--muted)}
-.shelf-all{flex:none;border:2px solid var(--ink)!important;box-shadow:2px 2px 0 var(--ink);min-height:38px;padding:5px 12px;font-size:13px;background:var(--card)}
-/* tile: icon vuông gradient, tên dưới trên nền trang, không thẻ trắng, không meta */
-.grid{gap:18px 14px}
-.tile .art{border:2px solid var(--ink);border-radius:24%;box-shadow:3px 3px 0 var(--ink)}
-.tile:hover .art{transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
-.tile .info{background:transparent!important;border:0!important;padding:7px 1px 0}
-.grid .tile .info h2{font-size:14.5px;line-height:1.22;min-height:0}
-.tile .info .tags,.tile .dur-chip{display:none!important}
-.fav-btn{width:28px;height:28px;top:5px;right:5px;font-size:12px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:rgba(255,253,249,.92)}
-.tile .badge{top:5px;left:5px;font-size:10px;padding:2px 7px;border:2px solid var(--ink)!important;box-shadow:2px 2px 0 var(--ink);transform:none}
-.livetag{top:40px;left:5px;font-size:10.5px;padding:4px 7px}
-/* nút nổi nhỏ lại, không che tile */
-.gmf-top{width:44px;height:44px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));box-shadow:3px 3px 0 var(--ink)}
-@media (max-width:860px){
-  main{padding:8px 14px 30px}
-  .nav-in{flex-wrap:wrap;padding:8px 12px 10px;gap:8px}
-  .brand{order:1}.acct{order:2;margin-left:auto;gap:6px}
-  .nav-search{order:3;flex:1 1 100%;max-width:none}
-  .wm{font-size:21px}
-  .hero{grid-template-columns:1fr;gap:10px;margin:2px 0 6px}
-  .hero-title{font-size:27px}
-  .hero-sub{display:none}
-  .play-cards{grid-template-columns:1fr 1fr;gap:8px}
-  .play-card{min-height:44px;padding:7px 8px}
-  .play-card b{font-size:15.5px}
-  .code-card label b{font-size:14.5px}
-  .hot h2{font-size:21px}
-  .hot-card{flex-basis:104px}
-  .sec-head h2{font-size:21px}
-  .shelf-h h3{font-size:20px}
-  .grid{gap:16px 10px}
-  .grid .tile .info h2{font-size:13px}
-  .rooms-sec{padding:10px 12px}
+/* ===== FIX layout 2026-12-31 đợt 2: home.css nạp ĐẦU nên shell/topbar nạp sau đè được
+   -> block này dùng html body main + !important để thắng mọi rule trước/sau ===== */
+/* 1) bỏ sticky hộp lọc hẳn */
+html body main .sec-head{position:static!important;top:auto!important;z-index:auto!important}
+/* 2) chip row: desktop wrap (không cắt select), mobile cuộn ngang có chỗ cho select */
+html body main .sec-head .filter{flex-wrap:wrap!important;overflow:visible!important}
+html body main .sec-head .psel{flex:0 1 auto!important;min-width:0!important}
+html body main .sec-head .psel select{max-width:100%!important;text-overflow:ellipsis}
+@media (max-width:640px){
+ html body main .sec-head .filter{flex-wrap:nowrap!important;overflow-x:auto!important;padding-right:12px}
+ html body main .sec-head .psel select{max-width:150px!important}
 }
-/* kệ thể loại chỉ xem trước 8 ô, Xem cả mới mở hết — danh sách không nuốt tầm nhìn */
-.shelf:not(.expanded) .shelf-row .tile:nth-child(n+9){display:none}
-#games-grid.filtering .shelf .shelf-row .tile:not(.off){display:block}
-
-/* làm đẹp vòng 2: thắng shell.css, game lọt màn hình đầu mobile */
-body{background-image:none!important;background-color:var(--bg)}
-header.nav .nav-search input{border:2px solid var(--ink)!important;border-radius:999px!important;background:var(--card)!important;box-shadow:none!important;min-height:46px}
-header.nav .nav-search input:focus{box-shadow:3px 3px 0 var(--ink)!important}
-main{display:flex;flex-direction:column}
-main>.lgcard{order:0}main>.hero{order:1}main>#newshelf{order:2}main>#hot{order:3}
-main>#favshelf{order:4}main>#recshelf{order:5}main>#rooms{order:6}
-main>.sec-head{order:7}main>#games-grid{order:8}main>*{order:9}
-.favshelf:has(#fav-row:empty),.recshelf:has(#rec-row:empty),.newshelf:has(#new-row:empty){display:none!important}
-.season-banner{flex-wrap:nowrap;overflow:hidden}
-.season-banner small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:860px){
-  header.nav .nav-in{flex-wrap:wrap}
-  header.nav .nav-search{display:block!important;order:3;flex:1 1 100%;min-width:0;max-width:none;margin:0}
-  .season-banner span{font-size:15px;white-space:nowrap}
-  .season-banner small{display:none}
-  .hero-title{font-size:25px;margin-bottom:8px}
-  .hero-kicker{display:none}
-  .code-card{padding:7px 10px}
-  .code-card label b{display:none}
-  .code-row{margin-top:0}
-  .daily{padding:10px 12px!important}
-  .daily .dq-row{padding:6px 0!important}
-  .hot-card{flex-basis:96px}
-  .hot-art{border-radius:22%}
-}
-/* vòng 3: bỏ hộp quanh bộ lọc/phòng, chip 1 hàng, icon hot không bị cắt */
-.sec-head{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-.rooms-sec{box-shadow:none}
-.rooms-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
-.rooms-tools::-webkit-scrollbar{display:none}
-.rooms-filter{flex-wrap:nowrap}
-.rooms-filter button{flex:none;min-height:36px;padding:4px 12px;font-size:13px}
-.hot-art img{object-fit:contain;padding:8%}
-.tile.uno .art .uc{transform-origin:50% 130%}
-main>#daily{order:3.5}
-@media (max-width:860px){
-  .rooms-top{flex-wrap:nowrap}
-  .rooms-top h2{flex:none;font-size:18px}
-  .sec-head{padding-top:10px}
-  .daily{margin:12px 0 4px}
-}
-.hot-art img{width:100%;height:100%;padding:0;object-fit:cover;clip-path:inset(21% 0 0 0);transform:translateY(-9%) scale(1.18)}
-.tile.uno .uc{z-index:2;width:44px;height:66px;margin:-33px 0 0 -22px}
-@media (max-width:860px){
-  .rooms-top{flex-wrap:wrap}
-  .rooms-tools{order:3;flex:1 1 100%}
-  .sec-head .psel{margin-left:auto}
-}
+/* 3) art vuông 1:1 thật, thắng height:104px!important cũ + mọi max-height */
+html body main .grid .tile .art,html body main .shelf-row .tile .art{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important}
+html body main .tile:not(.bang):not(.uno) .art{height:auto!important;aspect-ratio:1/1!important}
+html body main .hot-card .hot-art{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;flex:none!important}
+/* tên cố định đúng 2 dòng, ellipsis, hàng đều nhau */
+html body main .tile .info h2,html body main .grid .tile .info h2{height:2.36em!important;min-height:2.36em!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis}
+html body main .hot-tx b{height:2.4em!important;min-height:2.4em!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis}
