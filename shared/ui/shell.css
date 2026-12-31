@@ -27,3 +27,7 @@ html.gumballz-scroll *,html.gumballz-scroll *::before,html.gumballz-scroll *::af
    Rule này có specificity cao hơn (2 class so với 1 class của rule pause) nên thắng dù cả 2 đều !important.
    Chỉ 1 chữ nhỏ nên không ảnh hưởng độ mượt khi cuộn; -132 đã đẩy 2 lớp logo lên compositor (will-change) nên animation chạy được trên compositor lúc cuộn. */
 html.gumballz-scroll .wm,html.gumballz-scroll .wm *,html.gumballz-scroll .wm *::before,html.gumballz-scroll .wm *::after{animation-play-state:running!important}
+
+/* 🧱 Bento × Neo-brutalism: nút về trang chủ viền đen dày, bóng cứng */
+.gumballz-chip{border:2.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important}
+.gumballz-chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)!important}

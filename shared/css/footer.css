@@ -106,3 +106,6 @@
 @media (prefers-reduced-motion:reduce){.gmf-top{transition:none}.gmf nav a,.gmf nav a::after{transition:none}}
 @media(max-width:760px){.gmf-band-in{flex-direction:column;align-items:flex-start;gap:16px}.gmf-cta{width:100%}.gmf-in{grid-template-columns:1fr 1fr;row-gap:30px}.gmf-brand{grid-column:1/-1}}
 @media(max-width:430px){.gmf-band h2{font-size:24px}.gmf-in{grid-template-columns:1fr}}
+
+/* 🧱 Bento × Neo-brutalism: chân trang viền trên dày */
+.gmf{border-top:3px solid var(--ink)}

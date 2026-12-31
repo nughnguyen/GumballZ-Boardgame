@@ -111,3 +111,6 @@ header.nav.game .links{justify-content:center}
    nhanh) — hướng dẫn chuyển vào trong ván (chỉ từng chỗ bấm). Trang huong-dan giữ cho
    SEO nhưng không còn nút dẫn vào từ home. Nút hướng dẫn trong ván (#btn-guide) giữ nguyên. */
 #screen-home #btn-guide-home,#screen-home .gumballz-tut-btn,#screen-home #btn-tut{display:none!important}
+
+/* 🧱 Bento × Neo-brutalism: thanh trên viền dày, bóng cứng */
+header,.topbar,.nav{border-bottom:3px solid var(--ink)!important}

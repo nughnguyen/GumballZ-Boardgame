@@ -7,7 +7,7 @@ const apiBase = () => cfHttp();
 
 const V = '10.12.2';
 const ROOT = new URL('../../', import.meta.url).href; // gốc web (dù đang ở trang game nào)
-const GAMES = { '': 'Trang chủ / chung', bang: 'CÀ ĐÙNG!', uno: 'UNÔ', typhu: 'Cờ Tỷ Phú', tamquoc: 'Tam Quốc Sát', meono: 'Mèo Nổ', masoi: 'Ma Sói', scribble: 'Scribble', tienlen: 'Tiến Lên', poker: 'Poker', xidach: 'Xì Dách', catte: 'Cát Tê', bacao: 'Ba Cào', cangua: 'Cờ Cá Ngựa', camel: 'Đua Lạc Đà', solitaire: 'Xếp bài', cotuong: 'Cờ tướng', thathaythach: 'Thật hay Thách', baitan: 'Bài Tấn', loto: 'Lô tô', covua: 'Cờ vua', tala: 'Tá lả', cholon: 'Chợ Lớn', tusac: 'Tứ sắc', bantau: 'Bắn Tàu', oanquan: 'Ô Ăn Quan', caro: 'Cờ Caro', tictactoe: 'TicTacToe', memory: 'Memory', covay: 'Cờ Vây', cothu: 'Cờ Thú', ranvathang: 'Rắn và Thang', sam: 'Sâm Lốc', baucua: 'Bầu Cua', noitu: 'Nối Từ', xuyenviet: 'Tàu Xuyên Việt', khaihoang: 'Đảo Khai Hoang', daochinh: 'Đảo Chính', cuuho: 'Đội Cứu Hộ', xiecthu: 'Gánh Xiếc Thú', chuongtraicay: 'Chuông Trái Cây', soidongco: 'Sói Đồng Cỏ', noithu: 'Nối Thú', phamau: 'Pha Màu', baccarat: 'Baccarat', cotuongup: 'Cờ Úp' };
+const GAMES = { '': 'Trang chủ / chung', typhu: "Cờ Tỷ Phú (Monopoly) Sài Gòn 3D", camel: "Đua Lạc Đà", cangua: "Cờ cá ngựa", cotuong: "Cờ tướng", uno: "UNÔ (UNO)", tienlen: "Tiến Lên miền Nam", catte: "Cát tê", bacao: "Ba Cào", xidach: "Xì dách", poker: "Poker", solitaire: "Xếp bài", bang: "CÀ ĐÙNG! (Bang!)", scribble: "Scribble it!", meono: "Mèo Nổ (Exploding Kittens)", tamquoc: "Tam Quốc Sát Việt", masoi: "Ma Sói (Werewolf)", thathaythach: "Thật hay Thách", baitan: "Bài Tấn", loto: "Lô tô", covua: "Cờ vua", tala: "Tá lả", cholon: "Chợ Lớn (Chinatown)", tusac: "Tứ sắc", bantau: "Bắn Tàu (Battleship)", oanquan: "Ô Ăn Quan", caro: "Cờ Caro", tictactoe: "TicTacToe", memory: "Memory", covay: "Cờ Vây", cothu: "Cờ Thú", ranvathang: "Rắn và Thang", sam: "Sâm lốc", daochinh: "Đảo Chính (Coup)", xiecthu: "Gánh Xiếc Thú", cuuho: "Đội Cứu Hộ", khaihoang: "Đảo Khai Hoang (Catan)", xuyenviet: "Tàu Xuyên Việt (Ticket to Ride)", noitu: "Nối từ", baucua: "Bầu cua", giandiep: "Ai là Gián Điệp", codam: "Cờ Đam", lieng: "Liêng", maubinh: "Mậu Binh", xito: "Xì Tố", colat: "Cờ Lật", domino: "Domino", connect4: "Connect 4", matthu: "Mật Thư", avalon: "Avalon", spyfall: "Spyfall", sudoku: "Sudoku", wordle: "Wordle", domi: "Dò Mìn", s2048: "2048", matchu: "Mạt Chược", loveletter: "Love Letter", sushigo: "Sushi Go", lay6: "Lấy 6", saboteur: "Saboteur", skull: "Skull", hanabi: "Hanabi", chan: "Chắn", totom: "Tổ Tôm", carcassonne: "Carcassonne", azul: "Azul", splendor: "Splendor", conhay: "Cờ Nhảy", backgammon: "Backgammon", rummikub: "Rummikub", quoridor: "Quoridor", blokus: "Blokus", scrabble: "Scrabble", mastermind: "Mastermind", ailatrieuphu: "Ai Là Triệu Phú", haithat1gia: "2 Thật 1 Giả", doanhdong: "Đoán Hành Động", wavelength: "Wavelength", resistance: "The Resistance", vetruyentin: "Vẽ Truyền Tin", tetris: "Tetris", ransanmoi: "Rắn Săn Mồi", xepkeo: "Xếp Kẹo", banbong: "Bắn Bóng", nonogram: "Nonogram", ghephinh: "Ghép Hình", nhen: "Nhện", bida8: "Bida 8-ball", dapenalty: "Đá Penalty", phitieu: "Phi Tiêu", keobuabao: "Kéo Búa Bao", dovui: "Đố Vui", hoisanquai: "Hội Săn Quái", lansau: "Lặn Sâu", vuatiengviet: "Vua Tiếng Việt", doannhac: "Đoán Nhạc", honkem: "Hơn Hay Kém", nganha: "Săn Thú Ngân Hà", doanop: "Đoán One Piece", doandb: "Đoán Dragon Ball", doanninja: "Đoán Naruto", ghepnguyento: "Ghép Nguyên Tố", netrau: "Né Trâu", sansao: "Săn Sao", matdanh: "Mật Danh", boba: "Bộ Ba", baysac: "Bảy Sắc", noidoi: "Bài Nói Dối", duongdua: "Đường Đua Kỳ Ảo", nayso: "Nảy Số", vuadaulau: "Vua Đầu Lâu", upmo: "Úp Mở", bangxx: "CÀ ĐÙNG! Xúc Xắc", bingo: "Bingo Siêu Tốc", loandau: "Loạn Đấu Hầm Ngục", baityphu: "Bài Tỷ Phú", macarong: "Đêm Ma Cà Rồng", phoxucxac: "Phố Xúc Xắc", thapdongho: "Đêm Tháp Đồng Hồ", kyquan: "Bảy Kỳ Quan", huyetno: "Huyết Nộ Viking", haitac: "Đua Thuyền Hải Tặc", rungloan: "Rừng Loạn", phetich: "Phế Tích Bí Ẩn", phaan: "Hồ Sơ Phá Án", chuongtraicay: "Chuông Trái Cây", soidongco: "Sói Đồng Cỏ", noithu: "Nối Thú", phamau: "Pha Màu", baccarat: "Baccarat", cotuongup: "Cờ Úp" };
 const curGame = () => { const seg = location.pathname.replace(/\/+$/, '').split('/').pop(); return GAMES[seg] !== undefined && seg !== '' ? seg : ''; };
 
 const CSS = `.fb-ov{position:fixed;inset:0;z-index:9999;background:var(--overlay);display:grid;place-items:center;padding:14px;animation:fbIn .2s}
@@ -55,17 +55,21 @@ function fb() {
 }
 const LAST = 'gumballz-fb-last';
 
-export function openFeedback(game = curGame()) {
+export function openFeedback(game = curGame(), type = 'bug') {
   const box = modal(`<h2>💌 Góp ý / Báo lỗi</h2>
     <p>Gặp lỗi hay có ý tưởng hay? Kể cho chủ web nghe với nha 🥰</p>
-    <div class="fb-chips" id="fb-t"><button data-t="bug" aria-pressed="true">🐞 Báo lỗi</button><button data-t="idea" aria-pressed="false">💡 Góp ý</button><button data-t="other" aria-pressed="false">💬 Khác</button></div>
-    <label for="fb-g">Game</label><select id="fb-g">${Object.entries(GAMES).map(([k, n]) => `<option value="${k}"${k === game ? ' selected' : ''}>${n}</option>`).join('')}</select>
+    <div class="fb-chips" id="fb-t"><button data-t="bug" aria-pressed="true">🐞 Báo lỗi</button><button data-t="idea" aria-pressed="false">💡 Góp ý</button><button data-t="other" aria-pressed="false">💬 Khác</button><button data-t="game" aria-pressed="false">🎲 Game mới</button></div>
+    <div id="fb-gwrap"><label for="fb-g">Game</label><select id="fb-g">${Object.entries(GAMES).map(([k, n]) => `<option value="${k}"${k === game ? ' selected' : ''}>${n}</option>`).join('')}</select></div><div id="fb-gname-wrap" hidden><label for="fb-gname">Tên game muốn có</label><input id="fb-gname" maxlength="80" placeholder="Ví dụ: Cờ tỷ phú phiên bản Hà Nội…"></div>
     <label for="fb-m">Nội dung</label><textarea id="fb-m" maxlength="2000" placeholder="Ví dụ: Ở Tiến Lên, lúc mình đánh đôi 3 thì nút Đánh bị mờ…"></textarea><div class="fb-count" id="fb-c">0/2000</div>
     <label for="fb-ct">Liên hệ (tuỳ chọn – Facebook, email… nếu muốn được trả lời)</label><input id="fb-ct" maxlength="100" autocomplete="off">
     <p class="fb-note">Đừng ghi mật khẩu hay thông tin nhạy cảm nha. Web tự gửi kèm tên trang và loại trình duyệt để dễ tìm lỗi.</p>
     <button class="fb-send" id="fb-s">Gửi 💌</button>`);
-  let t = 'bug';
-  box.querySelector('#fb-t').onclick = e => { const b = e.target.closest('button'); if (!b) return; t = b.dataset.t; box.querySelectorAll('#fb-t button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  let t = type;
+  const syncType = () => { box.querySelectorAll('#fb-t button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t));
+    box.querySelector('#fb-gwrap').hidden = t === 'game'; box.querySelector('#fb-gname-wrap').hidden = t !== 'game';
+    box.querySelector('#fb-m').placeholder = t === 'game' ? 'Luật chơi ra sao, mấy người chơi, chơi bao lâu…' : 'Ví dụ: Ở Tiến Lên, lúc mình đánh đôi 3 thì nút Đánh bị mờ…'; };
+  syncType();
+  box.querySelector('#fb-t').onclick = e => { const b = e.target.closest('button'); if (!b) return; t = b.dataset.t; syncType(); };
   const m = box.querySelector('#fb-m'), c = box.querySelector('#fb-c'), s = box.querySelector('#fb-s');
   m.oninput = () => { c.textContent = `${m.value.length}/2000`; };
   setTimeout(() => m.focus(), 50);
@@ -77,7 +81,7 @@ export function openFeedback(game = curGame()) {
     s.disabled = true; s.textContent = 'Đang gửi…';
     try {
       let ts = ''; try { const { humanToken } = await import('./turnstile.js?v=1').catch(() => ({})); if (humanToken) ts = await humanToken('feedback'); } catch (e) {} /* 🛡️ Turnstile: chống spam góp ý (chưa cài khoá thì rỗng, máy chủ bỏ qua) */
-      const data = { t, msg: msg.slice(0, 2000), game: box.querySelector('#fb-g').value, contact: box.querySelector('#fb-ct').value.trim().slice(0, 100), page: location.pathname.slice(0, 200), ts };
+      const data = { t, msg: (t === 'game' ? ('Game muốn có: ' + box.querySelector('#fb-gname').value.trim().slice(0, 80) + '\n') : '') + msg.slice(0, 1900), game: t === 'game' ? '' : box.querySelector('#fb-g').value, contact: box.querySelector('#fb-ct').value.trim().slice(0, 100), page: location.pathname.slice(0, 200), ts };
       const timeout = ms => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms));
       let sent = false;
       try {
@@ -112,6 +116,6 @@ function openDonateStatic() { /* dự phòng khi không nạp được hộp m�
 
 // tự gắn nút cho phần tử có data-feedback / data-donate
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-feedback]'); if (f) { e.preventDefault(); openFeedback(f.dataset.feedback || curGame()); return; }
+  const f = e.target.closest('[data-feedback]'); if (f) { e.preventDefault(); openFeedback(f.dataset.feedback || curGame(), f.dataset.fbType || 'bug'); return; }
   const d = e.target.closest('[data-donate]'); if (d) { e.preventDefault(); openDonate(); }
 });
