@@ -59,7 +59,7 @@ const CSS = `
 .rk-row:hover{background:var(--bg)}
 .rk-row.me{background:#FFF3D6}
 .rk-no{width:30px;text-align:center;font:800 16px "Baloo 2",Nunito,sans-serif;color:var(--muted);flex:none}
-.rk-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;box-shadow:inset 0 -2px 0 #0002}
+.rk-av{width:40px;height:40px;overflow:hidden}.pf-av,.pf-fr{display:inline-grid;place-items:center;flex:none;overflow:hidden;border-radius:50%}.pf-av img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;display:block}.rk-row .pf-av,.rk-row .pf-fr,.rk-sub-row .pf-av,.rk-sub-row .pf-fr{width:44px!important;height:44px!important}.rk-pd .pf-av,.rk-pd .pf-fr{width:56px!important;height:56px!important}.rk-sub-row .pf-av,.rk-sub-row .pf-fr{width:32px!important;height:32px!important}.rk-av{border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;box-shadow:inset 0 -2px 0 #0002}
 .rk-inf{flex:1;min-width:0}
 .rk-nm{font:800 15px/1.2 Nunito,sans-serif;color:var(--ink);display:flex;align-items:center;gap:6px; flex-wrap:wrap}
 .rk-nm small{font:700 12px Nunito,sans-serif;color:var(--muted)}

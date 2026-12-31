@@ -5,7 +5,7 @@
 // mục 4 top phụ; chọn "Tất cả game" thì hiện lại.
 // Patch -158: #rk-subs đứng TRONG #rk-root, SAU .rk-layout (dưới cả 2 cột) — bục/sidebar không bị
 // chèn vào .rk-box nữa; tab dính (.rk-stick) chỉ giữ trong phạm vi bảng chính rồi nhả khi cuộn qua.
-import { mountLeaderboardPage, mountSubTops } from '../../shared/ui/leaderboard.js?v=39';
+import { mountLeaderboardPage, mountSubTops } from '../../shared/ui/leaderboard.js?v=40';
 const q = new URLSearchParams(location.search);
 const ctl = mountLeaderboardPage(document.getElementById('rk-root'), q.get('game') || 'all');
 const subs = document.getElementById('rk-subs');

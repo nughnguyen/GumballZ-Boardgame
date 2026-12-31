@@ -318,3 +318,5 @@ input:focus{border-color:var(--acc)}
 @keyframes emo-pop{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:0}14%{transform:translate(-50%,-50%) scale(1.15) rotate(5deg);opacity:1}24%{transform:translate(-50%,-50%) scale(1) rotate(0)}85%{transform:translate(-50%,-62%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(.8);opacity:0}}
 @keyframes emo-shiver{0%,100%{margin-left:0}25%{margin-left:-3px}75%{margin-left:3px}}
 @media (prefers-reduced-motion:reduce){.emo-pop.shiver{animation:emo-pop 2.4s ease-out forwards}}
+
+.me-av img{object-fit:cover;border-radius:24px}.me-av img:not([src]),.me-av img[src='']{opacity:0}

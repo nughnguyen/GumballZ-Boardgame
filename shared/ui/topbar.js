@@ -113,10 +113,10 @@
   import('./daily-login.js?v=3').then(function (m) { m.mountDailyLogin(document.getElementById('btn-login')); }).catch(function () {});
   // cài đặt
   var setBtn = document.getElementById('btn-set');
-  if (setBtn) setBtn.onclick = function () { import('./settings.js?v=49').then(function (m) { m.openSettings(); }).catch(function () {}); };
+  if (setBtn) setBtn.onclick = function () { import('./settings.js?v=50').then(function (m) { m.openSettings(); }).catch(function () {}); };
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('#btn-set-tab')) {
-      import('./settings.js?v=49').then(function (m) { m.openSettings(); }).catch(function () {});
+      import('./settings.js?v=50').then(function (m) { m.openSettings(); }).catch(function () {});
     }
   });
   // Trang chủ: nút tab dưới cuộn lên đầu trang (điều hướng thật do page-trans.js lo).

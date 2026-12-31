@@ -231,3 +231,27 @@ header.nav .nav-in{padding-bottom:10px}
   header.nav .nav-search{display:none}
   header.nav .links a,header.nav .links button{padding:7px 9px}
 }
+
+/* ui-fix-dot3: topbar co giãn 1 hàng mọi trang + dark + chống dịch khi mở dialog */
+html{scrollbar-gutter:stable}
+@media(min-width:901px){
+  header.nav .nav-in{flex-wrap:nowrap!important;min-width:0}
+  header.nav .brand{flex:0 1 auto;min-width:0}
+  header.nav .nav-search{flex:0 1 200px;min-width:0}
+  header.nav .links{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  header.nav .links::-webkit-scrollbar{display:none}
+  header.nav .links a,header.nav .links button{flex:none;white-space:nowrap}
+  header.nav .acct{flex:none}
+}
+html[data-theme="dark"] header.nav{background:#1D1738!important}
+html[data-theme="dark"] header.nav.stuck{box-shadow:0 2px 0 #0B0817}
+html[data-theme="dark"] .brand .wm,html[data-theme="dark"] .brand .wm .actual-text{color:#F4F1FF}
+html[data-theme="dark"] .links a,html[data-theme="dark"] .links button,
+html[data-theme="dark"] .setbtn,html[data-theme="dark"] .themebtn{background:#241D42;color:#F4F1FF;border-color:#463C68;box-shadow:0 3px 0 #0B0817}
+html[data-theme="dark"] .links a:hover,html[data-theme="dark"] .links button:hover{background:#FED23E;color:#15112A}
+html[data-theme="dark"] .links a.active,html[data-theme="dark"] .links a[aria-current="page"]{background:#FED23E;color:#15112A!important}
+html[data-theme="dark"] .nav-search input{background:#241D42;color:#F4F1FF;border-color:#463C68;box-shadow:0 3px 0 #0B0817}
+html[data-theme="dark"] .nav-search input::placeholder{color:#B7ABD0}
+html[data-theme="dark"] .tabbar{background:#1D1738;border-top-color:#463C68}
+html[data-theme="dark"] .tabbar button,html[data-theme="dark"] .tabbar a{color:#F4F1FF}
+html[data-theme="dark"] .tabbar [aria-current="page"]{background:#FED23E;color:#15112A}

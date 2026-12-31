@@ -19,7 +19,7 @@ const CSS = `.st-ov{position:fixed;inset:0;z-index:9999;background:var(--overlay
 .st-row input[type=checkbox]:checked{background:#FFB98A}
 .st-row input[type=checkbox]:checked::after{transform:translateX(24px);background:var(--on-accent)}
 .st-vol{display:flex;align-items:center;gap:10px;min-height:44px}
-.st-vol span{flex:none;width:86px;font-weight:800}
+.st-vol span{flex:none;width:112px;font-weight:800;white-space:nowrap}
 .st-vol input[type=range]{flex:1;min-width:0;accent-color:#FFB98A}
 .st-vol b{flex:none;width:44px;text-align:right;font-size:13.5px}
 .st-box input[type=text]{width:100%;box-sizing:border-box;border:2.5px solid var(--ink2);border-radius:12px;padding:10px 12px;font:600 16px Nunito,sans-serif}
