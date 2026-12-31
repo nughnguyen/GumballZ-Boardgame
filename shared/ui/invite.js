@@ -46,7 +46,7 @@ export async function openInvite({ code, url, title = document.title.split(/[–
   });
   document.body.append(ov);
   friendsPart(ov, code, url); /* mời thẳng bạn bè trong web */
-  try { const q = (await loadQr())(0, 'Q'); q.addData(url); q.make(); ov.querySelector('.iv-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) + `<img src="${ROOT}favicon.svg?v=1" alt="">`; }
+  try { const q = (await loadQr())(0, 'Q'); q.addData(url); q.make(); ov.querySelector('.iv-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) + `<img src="${ROOT}favicon.svg?v=9" alt="">`; }
   catch (e) { ov.querySelector('.iv-qr').remove(); }
 }
 
