@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+<rect width="1200" height="340" fill="#ECE9FE"/><rect x="46" y="66" width="262" height="220" rx="30" fill="#15112A"/>
+    <rect x="40" y="58" width="262" height="220" rx="30" fill="#fff" stroke="#15112A" stroke-width="4"/>
+    <circle cx="171" cy="132" r="44" fill="#FED23E" stroke="#15112A" stroke-width="4"/>
+    <text x="171" y="150" text-anchor="middle" font-size="46">🤖</text>
+    <text x="171" y="222" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="900" fill="#15112A">Đấu với máy</text>
+    <text x="171" y="256" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#5A5480">Nhiều mức độ khó</text><rect x="336" y="66" width="262" height="220" rx="30" fill="#15112A"/>
+    <rect x="330" y="58" width="262" height="220" rx="30" fill="#fff" stroke="#15112A" stroke-width="4"/>
+    <circle cx="461" cy="132" r="44" fill="#7BDFAD" stroke="#15112A" stroke-width="4"/>
+    <text x="461" y="150" text-anchor="middle" font-size="46">🌐</text>
+    <text x="461" y="222" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="900" fill="#15112A">Phòng online</text>
+    <text x="461" y="256" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#5A5480">Mã phòng 5 ký tự</text><rect x="626" y="66" width="262" height="220" rx="30" fill="#15112A"/>
+    <rect x="620" y="58" width="262" height="220" rx="30" fill="#fff" stroke="#15112A" stroke-width="4"/>
+    <circle cx="751" cy="132" r="44" fill="#FE9AE0" stroke="#15112A" stroke-width="4"/>
+    <text x="751" y="150" text-anchor="middle" font-size="46">🏆</text>
+    <text x="751" y="222" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="900" fill="#15112A">Bảng xếp hạng</text>
+    <text x="751" y="256" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#5A5480">Cấp · XP · chuỗi thắng</text><rect x="916" y="66" width="262" height="220" rx="30" fill="#15112A"/>
+    <rect x="910" y="58" width="262" height="220" rx="30" fill="#fff" stroke="#15112A" stroke-width="4"/>
+    <circle cx="1041" cy="132" r="44" fill="#C9B8FF" stroke="#15112A" stroke-width="4"/>
+    <text x="1041" y="150" text-anchor="middle" font-size="46">🌙</text>
+    <text x="1041" y="222" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="900" fill="#15112A">Sáng / tối</text>
+    <text x="1041" y="256" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#5A5480">Điện thoại + máy tính</text></svg>
