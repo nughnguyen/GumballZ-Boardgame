@@ -123,9 +123,8 @@ $('#btn-daily').onclick = () => {
 };
 const recipeText = recipe => recipe.map((v, i) => v ? `${v} ${PAINTS[i].name.toLowerCase()}` : '').filter(Boolean).join(' + ') || 'không giọt nào';
 function jarHtml(p, i, cnt, disabled) {
-  return `<div class="pm-jar" data-jar="${i}" role="button" aria-label="Nhỏ giọt ${esc(p.name)}" ${disabled ? 'aria-disabled="true"' : ''}>
-    <span class="paint" style="background:${rgbCss(p.rgb)}"></span>
-    <span class="nm">${esc(p.name)}</span>
+  return `<div class="pm-jar" data-jar="${i}">
+    <button type="button" class="paint-btn" data-add="${i}" aria-label="Nhỏ giọt ${esc(p.name)}" ${disabled ? 'disabled' : ''}><span class="paint" style="background:${rgbCss(p.rgb)}"></span><span class="nm">${esc(p.name)}</span></button>
     <span class="row"><button type="button" class="minus" data-minus="${i}" aria-label="Bớt giọt ${esc(p.name)}" ${disabled || !cnt ? 'disabled' : ''}>−</button><span class="cnt">${cnt}</span></span>
   </div>`;
 }
@@ -174,13 +173,14 @@ function renderLobby(info, ui2) {
     ? `<div class="row-btns"><button class="btn" id="btn-addbot-easy">🤖 Thêm máy Dễ</button><button class="btn" id="btn-addbot-hard">🧠 Thêm máy Khó</button></div>`
     : '');
   const o = info.opts || DEFAULT_OPTS, dis = ui2.isHost ? '' : 'disabled';
-  const seg = (key, labels) => `<div class="seg">${CHOICES[key].map(v => `<button type="button" data-opt="${key}" data-v="${v}" aria-pressed="${String(o[key]) === v}" ${dis}>${labels[v]}</button>`).join('')}</div>`;
+  const seg = (key, labels) => `<div class="seg">${CHOICES[key].map(v => { const hintLocked = key === 'mode' && v === 'hint' && n < 2; return `<button type="button" data-opt="${key}" data-v="${v}" aria-pressed="${String(o[key]) === v}" ${dis || hintLocked ? 'disabled' : ''}${hintLocked ? ' title="Gợi ý cần ít nhất 2 người (thêm máy hoặc mời bạn)"' : ''}>${labels[v]}${hintLocked ? ' 🔒' : ''}</button>`; }).join('')}</div>`;
   $('#opts').innerHTML = `
-    <div class="opt"><b>🎭 Chế độ pha</b>${seg('mode', MODE_LABEL)}<small>Gợi ý cần ít nhất 2 người. Cả phòng pha cùng một màu mẫu mỗi vòng.</small></div>
+    <div class="opt"><b>🎭 Chế độ pha</b>${seg('mode', MODE_LABEL)}<small>${n < 2 ? '💬 Gợi ý cần ít nhất 2 người — thêm máy hoặc mời bạn vào phòng mới chọn được. ' : ''}Cả phòng pha cùng một màu mẫu mỗi vòng.</small></div>
     <div class="opt"><b>🔁 Số vòng</b>${seg('rounds', { 3: '3 vòng', 5: '5 vòng', 8: '8 vòng' })}</div>
     <div class="opt"><b>⏱️ Giờ mỗi vòng</b>${seg('seconds', { 30: '30 giây', 60: '60 giây', 90: '90 giây' })}</div>`;
   $('#btn-start-online').style.display = ui2.isHost ? '' : 'none';
-  $('#btn-start-online').disabled = n < 1 || n > 12;
+  $('#btn-start-online').disabled = n < 1 || n > 12 || (o.mode === 'hint' && n < 2);
+  $('#btn-start-online').title = o.mode === 'hint' && n < 2 ? 'Chế độ Gợi ý cần ít nhất 2 người' : '';
   $('#wait-msg').style.display = ui2.isHost ? 'none' : '';
   $('#wait-msg').textContent = 'Đang chờ chủ phòng bắt đầu…';
 }

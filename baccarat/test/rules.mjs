@@ -110,6 +110,8 @@ function rigged(cardsInDealOrder) {
   ok(applyAction(s, 'p0', { type: 'lock', now: 1000 }).ok, 'p0 chốt');
   ok(!applyAction(s, 'p0', { type: 'bet', spot: 'con', amount: 10, now: 1000 }).ok, 'chốt rồi không đặt thêm');
   ok(s.phase === 'betting', 'chưa đủ người chốt thì chưa chia');
+  ok(!applyAction(s, 'p1', { type: 'lock', now: 1000 }).ok, 'chưa đặt xu thì không chốt được');
+  applyAction(s, 'p1', { type: 'bet', spot: 'cai', amount: 10, now: 1000 });
   applyAction(s, 'p1', { type: 'lock', now: 1000 });
   ok(s.phase === 'reveal' && s.hand && s.road.length === 1, 'cả bàn chốt → chia bài');
   const sumXu = s.players.reduce((x, p) => x + s.prog[p.id].xu, 0);
@@ -122,8 +124,10 @@ function rigged(cardsInDealOrder) {
   /* hết giờ tự chốt + cứu trợ */
   const s = createGame(P(1), { rounds: '10', seconds: '15', seed: 3, now: 0 });
   s.prog.p0.xu = 5;
+  applyAction(s, 'p0', { type: 'bet', spot: 'con', amount: 5, now: 1000 });
   applyAction(s, 'p0', { type: 'lock', now: 1000 });
   ok(s.phase === 'reveal', 'một mình chốt là chia');
+  s.prog.p0.xu = 5; /* ép dưới ngưỡng cứu trợ bất kể thắng/thua lượt này */
   applyAction(s, 'p0', { type: 'next', now: 2000 });
   ok(s.prog.p0.xu >= 5 + 200 - 0 && s.reliefTotal === 200, 'dưới 10 xu được cứu trợ 200');
   const r = applyAction(s, 'p0', { type: 'timeup', now: s.deadline + 1 });
@@ -133,12 +137,11 @@ function rigged(cardsInDealOrder) {
   /* xào lại khi hộp gần hết + kết ván */
   const s = createGame(P(2), { rounds: '10', seconds: '15', seed: 9, now: 0 });
   s.shoe = s.shoe.slice(0, 30);
-  applyAction(s, 'p0', { type: 'lock', now: 1 });
-  applyAction(s, 'p1', { type: 'lock', now: 1 });
+  for (const id of ['p0', 'p1']) { applyAction(s, id, { type: 'bet', spot: 'con', amount: 10, now: 1 }); applyAction(s, id, { type: 'lock', now: 1 }); }
   applyAction(s, 'p0', { type: 'next', now: 2 });
   ok(s.reshuffles === 1 && s.shoe.length === 416, 'hộp dưới 52 lá xào lại');
   for (let i = 0; i < 30 && s.phase !== 'ended'; i++) {
-    if (s.phase === 'betting') { applyAction(s, 'p0', { type: 'lock', now: 10 + i }); applyAction(s, 'p1', { type: 'lock', now: 10 + i }); }
+    if (s.phase === 'betting') { for (const id of ['p0', 'p1']) { applyAction(s, id, { type: 'bet', spot: 'con', amount: 10, now: 10 + i }); applyAction(s, id, { type: 'lock', now: 10 + i }); } }
     else applyAction(s, 'p0', { type: 'next', now: 10 + i });
   }
   ok(s.phase === 'ended' && s.winnerIds.length >= 1, 'hết lượt có người thắng');

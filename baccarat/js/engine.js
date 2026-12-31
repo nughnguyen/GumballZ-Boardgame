@@ -310,6 +310,7 @@ export function applyAction(s, pid, a) {
     return { ok: true };
   }
   if (a.type === 'lock') {
+    if (!totalBet(pr.bets)) return { ok: false, reason: 'Đặt xu vào một cửa trước đã rồi mới chốt.' };
     pr.locked = true;
     s.seq++;
     pushLog(s, `✅ ${p.name} đã chốt cược${totalBet(pr.bets) ? ` (${totalBet(pr.bets)} xu)` : ' (không đặt)'}.`);
