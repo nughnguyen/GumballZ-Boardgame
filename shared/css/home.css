@@ -332,3 +332,68 @@ main{max-width:1240px}
 .daily{position:relative;z-index:1}
 .daily .dq-hd{position:relative;z-index:2}
 .daily .dq-hd small{white-space:nowrap;flex:none;background:var(--card);border-radius:999px;padding:2px 8px;position:relative;z-index:2}
+
+/* ===== danh sách game: icon vuông bo góc kiểu app icon ===== */
+.grid,.shelf-row{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:20px 14px}
+.tile:not(.soon){padding-top:0;background:transparent;border:0!important;box-shadow:none!important;overflow:visible;border-radius:0!important}
+.tile:not(.soon):hover{transform:none;box-shadow:none!important}
+.tile:not(.soon):active{transform:none;box-shadow:none!important}
+.tile .art{position:relative;left:auto;right:auto;top:auto;width:100%;aspect-ratio:1/1;height:auto!important;padding:0!important;border:3px solid var(--ink);border-radius:26%;overflow:hidden;background:var(--card);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.tile:hover .art{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.tile:active .art{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.tile .art .ic{width:100%;height:100%;max-width:none;object-fit:cover;animation:none}
+.tile .art canvas.riv-cv{width:100%;height:100%!important}
+.tile.bang .art{display:grid;grid-template-columns:repeat(3,1fr)}
+.tile.uno .art{display:grid;place-items:center}
+.tile.uno .uc{position:absolute;left:50%;top:50%}
+.tile .info{padding:9px 2px 0;text-align:center;align-items:center}
+.tile .info h2,.grid .tile .info h2{font-size:15.5px;line-height:1.2;min-height:2.4em;color:var(--ink)}
+.tile .info .tags{margin-top:3px;justify-content:center}
+.tile .tags i{font-size:11.5px}
+.tile .play{display:none}
+.tile .play.resume{display:block;left:6px;right:auto;top:6px}
+.tile .badge{left:6px;right:auto;top:6px}
+.tile .fav-btn{top:6px;right:6px}
+.tile:has(.badge) .fav-btn{top:6px}
+.tile.soon{aspect-ratio:1/1;min-height:0;border-radius:26%!important;padding:14px}
+.hot-card{flex:0 0 148px;align-items:center;text-align:center}
+.hot-art{aspect-ratio:1/1;border-radius:26%;border-width:3px}
+.hot-art img{width:100%;height:100%;object-fit:cover}
+.hot-tx{text-align:center}
+.hot-tx b{font-size:16px}
+@media (max-width:640px){
+ .grid,.shelf-row{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 10px}
+ .tile .art{box-shadow:4px 4px 0 var(--ink)}
+ .tile .info h2,.grid .tile .info h2{font-size:13.5px}
+ .tile .tags i{font-size:10.5px}
+ .hot-card{flex-basis:118px}
+}
+@media (prefers-reduced-motion:reduce){.tile .art{transition:none}}
+
+/* ===== tính năng + trang trí đợt boardgamevui: gợi ý, credits, confetti, mùa Tết ===== */
+.recshelf .rec-why{font-size:13.5px;font-weight:800;color:var(--muted);text-transform:none;letter-spacing:0}
+.credits-bento{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
+.credit-cell{border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px;background:var(--card);color:var(--ink);text-decoration:none;display:block}
+.credit-cell b{font:800 18px "Baloo 2",Nunito,sans-serif;display:block}
+.credit-cell p{margin:6px 0 0;line-height:1.45}
+.credit-cell small{display:block;margin-top:5px;color:var(--muted);font-weight:700;line-height:1.4}
+.cc-main{background:var(--y1);color:#241A38}
+.cc-main p{color:#241A38}
+a.credit-cell{transition:transform .12s,box-shadow .12s}
+a.credit-cell:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+a.credit-cell:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.confetti-cv{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.playzone{position:relative;overflow:hidden}
+.season-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(90deg,#FF5A60,#FF8FAB);color:#FFFDF9;padding:10px 14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.6deg)}
+.season-banner span{font:800 18px "Baloo 2",Nunito,sans-serif}
+.season-banner small{font-weight:800}
+.season-sticker{position:absolute;z-index:1;font-size:30px;filter:drop-shadow(2px 2px 0 var(--ink));pointer-events:none;animation:seasonBob 2.6s ease-in-out infinite}
+.ss0{top:10px;right:14px;transform:rotate(10deg)}
+.ss1{bottom:12px;right:52px;animation-delay:.5s}
+.ss2{top:64px;right:76px;font-size:24px;animation-delay:1s}
+.ss3{bottom:10px;left:12px;font-size:24px;animation-delay:1.4s}
+@keyframes seasonBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.daily-streak{white-space:nowrap;flex:none;background:var(--y1);color:#241A38;border:2px solid var(--ink);border-radius:999px;padding:2px 9px;font:800 12.5px Nunito,sans-serif;box-shadow:2px 2px 0 var(--ink)}
+@media (max-width:900px){.credits-bento{grid-template-columns:1fr 1fr}.cc-main{grid-column:1/-1}}
+@media (max-width:640px){.credits-bento{grid-template-columns:1fr 1fr;gap:10px}.credit-cell{padding:13px;box-shadow:4px 4px 0 var(--ink)}.season-sticker{font-size:22px}.ss2{display:none}.season-banner span{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.season-sticker{animation:none}a.credit-cell{transition:none}}
