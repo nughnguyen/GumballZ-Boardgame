@@ -27,11 +27,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
 <link rel="stylesheet" href="shared/css/home.css?v=29">
 <link rel="stylesheet" href="shared/css/skeleton.css?v=2">
-<link rel="stylesheet" href="./shared/ui/shell.css?v=25">
+<link rel="stylesheet" href="./shared/ui/shell.css?v=26">
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=14">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
-<link rel="stylesheet" href="shared/css/template.css?v=12">
+<link rel="stylesheet" href="shared/css/template.css?v=13">
 </head>
 <body>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
@@ -828,7 +828,13 @@
       <div class="info"><h2>Rạp Phim</h2><p>Dán link YouTube, cả rạp xem chung đồng bộ từng giây, thả reaction bắp rang và bỏ phiếu chọn phim chiếu tiếp! 🍿</p>
         <div class="tags"><i>1–30 người</i><i>Xem chung</i><i>Có bot</i></div></div>
     </a>
-<button type="button" class="tile soon" data-feedback="" data-fb-type="game"><div><b style="font-size:22px">Sắp có thêm…</b><br>Góp ý game tiếp theo nhé 💌</div></button>
+    <a class="tile tamsao" href="tamsao/" data-game="tamsao" data-cat="party" data-min="2" data-max="12" data-mins="8-15">
+      <div class="art"><img class="ic" src="shared/img/icons/tamsao.svg?v=1" alt="" draggable="false"></div>
+      <span class="play"><span class="play-top">Chơi ▶</span></span>
+      <div class="info"><h2>Tam Sao Thất Bản</h2><p>Viết một câu, người kế vẽ lại, người sau đoán câu — cuối ván mở chuỗi cười xỉu! 🤣</p>
+        <div class="tags"><i>2–12 người</i><i>Vẽ đoán</i><i>Có bot</i></div></div>
+    </a>
+<button type="button" class="tile soon" data-feedback="" data-fb-type="game" aria-label="Góp ý game tiếp theo"><span class="soon-ic" aria-hidden="true">💌</span><b>Sắp có thêm…</b><small>Góp ý game tiếp theo nhé</small></button>
     </div>
 
   <p class="empty-filter" id="empty-filter">Chưa có game nào hợp với lựa chọn này – thử đổi bộ lọc nha.</p>
@@ -846,7 +852,7 @@ function fitTitles(){document.querySelectorAll('#games-grid .tile .info h2').for
 addEventListener('load',fitTitles);addEventListener('resize',()=>{clearTimeout(fitTitles.t);fitTitles.t=setTimeout(fitTitles,120)});document.fonts&&document.fonts.ready.then(fitTitles);
 </script>
 <script type="module" src="shared/ui/feedback.js?v=38"></script>
-<script type="module">import { mountOnline } from "./shared/net/presence.js?v=26"; mountOnline(document.getElementById("online")); const fo = document.getElementById("foot-online"); const drawFo = () => { const n = window.__gumballzOnline; if (n != null && fo) fo.innerHTML = `🟢 <b>${n}</b> đang online`; }; drawFo(); addEventListener('gumballz-online', drawFo); try { if (localStorage.getItem("gumballz-hide-online") === "1") document.getElementById("online").style.display = "none"; } catch (e) {} import('./shared/ui/worldchat.js?v=3').then(m => m.mountWorldChat());</script>
+<script type="module">import { mountOnline } from "./shared/net/presence.js?v=26"; mountOnline(document.getElementById("online")); const drawFo = () => { const fo = document.getElementById("foot-online"); const n = window.__gumballzOnline; if (n != null && fo) fo.innerHTML = `🟢 <b>${n}</b> đang online`; }; drawFo(); addEventListener('gumballz-online', drawFo); addEventListener('DOMContentLoaded', drawFo); setTimeout(drawFo, 1500); try { if (localStorage.getItem("gumballz-hide-online") === "1") document.getElementById("online").style.display = "none"; } catch (e) {} import('./shared/ui/worldchat.js?v=3').then(m => m.mountWorldChat());</script>
 <script type="module">
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const json = k => { try { return JSON.parse(ls.get(k)); } catch (e) { return null; } };
