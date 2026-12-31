@@ -7,10 +7,10 @@ const GAMES = ['bang', 'uno', 'typhu', 'tamquoc', 'meono', 'masoi', 'scribble', 
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 const CSS = `.st-ov{position:fixed;inset:0;z-index:9999;background:var(--overlay);display:grid;place-items:center;padding:14px}
-.st-box{width:min(480px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink2);border:3px solid var(--ink2);border-radius:20px;padding:18px;box-shadow:3px 3px 0 var(--sh-soft);font:600 15px/1.45 Nunito,system-ui,sans-serif;position:relative}
+.st-box{width:min(520px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink2);border:3px solid var(--ink2);border-radius:22px;padding:20px;box-shadow:3px 3px 0 var(--sh-soft);font:600 15px/1.45 'Be Vietnam Pro',system-ui,sans-serif;position:relative}
 .st-box h2{margin:0 36px 10px 0;font:400 22px var(--font-display,"Bungee","Baloo 2",Nunito,sans-serif)}
 .st-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;border:3px solid var(--on-accent);background:#FFE3A3;font-size:18px;cursor:pointer;color:var(--on-accent);box-shadow:3px 3px 0 var(--sh-soft-sm)}
-.st-sec{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0;border:3px solid var(--ink2);box-shadow:3px 3px 0 var(--sh-soft-sm)}
+.st-sec{background:color-mix(in srgb,var(--card) 88%,#8B6BFD 12%);border-radius:18px;padding:10px 14px;margin:10px 0;border:3px solid var(--ink2);box-shadow:3px 3px 0 var(--sh-soft-sm)}
 .st-sec h3{margin:2px 0 6px;font:800 15px Nunito,sans-serif;color:var(--ink2)}
 .st-row{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .st-row span{flex:1}.st-row small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}

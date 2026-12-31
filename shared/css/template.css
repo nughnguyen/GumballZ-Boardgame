@@ -537,3 +537,31 @@ html body main .tile .art .ic,html body main .hot-art img{
   max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
   object-fit:cover!important;transform:none!important;clip-path:none!important;
   animation:none!important;transition:none!important;filter:none!important;display:block!important}
+
+/* tile góp ý gọn đẹp, cùng khổ ô game */
+.tile.soon{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  aspect-ratio:1/1;width:100%;padding:12px 10px!important;text-align:center;cursor:pointer;
+  background:linear-gradient(160deg,#FFF3C4,#FFE29A)!important;border:2.5px dashed var(--tpl-ink)!important;
+  border-radius:24%!important;box-shadow:none!important;color:var(--tpl-ink)}
+.tile.soon .soon-ic{font-size:34px;line-height:1}
+.tile.soon b{font:800 16px/1.15 "Be Vietnam Pro",sans-serif}
+.tile.soon small{font:600 12px/1.3 "Be Vietnam Pro",sans-serif;opacity:.75}
+.tile.soon:hover{background:linear-gradient(160deg,#FFE29A,#FFD166)!important}
+@media(max-width:640px){.tile.soon .soon-ic{font-size:26px}.tile.soon b{font-size:13px}.tile.soon small{font-size:10.5px}}
+
+/* ---------- chế độ tối đẹp: tím đêm, thẻ nâng, chữ tương phản ---------- */
+html[data-theme="dark"]{
+  --ink:#F4F1FF; --bg:#17122B; --card:#241D42; --muted:#B7ABD0;
+  --tpl-ink:#F4F1FF; --sh:0 4px 0 rgba(0,0,0,.55); --sh-sm:0 3px 0 rgba(0,0,0,.55);
+}
+html[data-theme="dark"] body{background:#17122B!important;color:#F4F1FF}
+html[data-theme="dark"] .rooms-sec,html[data-theme="dark"] .hot,html[data-theme="dark"] .daily,
+html[data-theme="dark"] .shelf,html[data-theme="dark"] .lgcard{background:#241D42!important;color:#F4F1FF;border-color:#463C68}
+html[data-theme="dark"] .playzone{background:linear-gradient(140deg,#6D4BD8,#4C2FA3);border-color:#0D0A1C}
+html[data-theme="dark"] .tile .info h2,html[data-theme="dark"] .tile .info p{color:#F4F1FF}
+html[data-theme="dark"] .tile .info p{opacity:.78}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .fchip{background:#241D42;color:#F4F1FF;border-color:#463C68}
+html[data-theme="dark"] .chip.on,html[data-theme="dark"] .fchip.on{background:#FED23E;color:#15112A;border-color:#15112A}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#1D1738;color:#F4F1FF;border-color:#463C68}
+html[data-theme="dark"] .tile.soon{background:linear-gradient(160deg,#3A2F63,#2A2150)!important;border-color:#8B6BFD!important;color:#F4F1FF}
+html[data-theme="dark"] footer.gmf{background:#120E24;color:#E4DEFF}

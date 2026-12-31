@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tam Sao Thất Bản online – viết câu, vẽ tranh, đoán câu cùng bạn bè | GumballZ Boardgame</title>
+<meta name="description" content="Tam Sao Thất Bản online miễn phí 2–12 người: viết một câu, người kế vẽ thành tranh, người nữa đoán lại thành câu, hết vòng mở album xem câu gốc thất bản tới đâu. Chuyền máy, đấu máy hoặc tạo phòng online.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/tamsao/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tam Sao Thất Bản online – viết câu, vẽ tranh, đoán câu | GumballZ Boardgame">
+<meta property="og:description" content="Viết câu → vẽ tranh → đoán câu → mở album cười xỉu 🌀 2–12 người, chuyền máy, đấu máy hoặc online.">
+<meta property="og:url" content="https://gumballzgames.vercel.app/tamsao/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/tamsao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=9">
+<link rel="stylesheet" href="css/tamsao.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=26">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=14">
+<script>
+window.GAME_META = { game: 'tamsao', name: 'Tam Sao Thất Bản', gid: 'tamsao', color: '#8B4FE3', icon: '🌀' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=12"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>✍️</span><span class="hero-mid">🌀</span><span>🎨</span></div>
+    <h1 class="logo" translate="no">Tam Sao <span>Thất Bản</span></h1>
+    <p class="tag">Viết câu → người kế <b>vẽ</b> → người nữa <b>đoán</b> lại. Hết vòng mở album, câu gốc còn nhận ra không? 😂</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="local" aria-pressed="false">👥 Chuyền máy</button>
+      <button type="button" data-mode="ai" aria-pressed="false">🤖 Đấu máy</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người quanh bàn (bạn + máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="3" aria-pressed="false">3</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="6" aria-pressed="false">6</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+        <button type="button" data-count="12" aria-pressed="false">12</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🌀 Vào bàn Tam Sao</button>
+      </div>
+      <p class="note" id="mode-note">Chuyền máy: vào phòng chờ rồi thêm tên từng người chơi chung thiết bị này.</p>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — cả bàn tối đa 12 người, thiếu người thêm máy được.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">2–12 người · mỗi người mở một chuỗi, chuyền vòng quanh bàn · vẽ bằng chuột/ngón tay, cấm viết chữ trong tranh · mở album thả tim chuỗi buồn cười nhất.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>✍️ Mỗi người <b>viết một câu</b> mở đầu chuỗi của mình.</li>
+          <li>🎨 Chuỗi chuyền vòng quanh: người kế <b>vẽ</b> câu, người nữa nhìn tranh <b>đoán</b> lại thành câu, rồi lại vẽ…</li>
+          <li>🚫 Vẽ hình thôi, <b>cấm viết chữ</b> trong tranh.</li>
+          <li>📖 Đi đủ một vòng thì <b>mở album</b> — thả ❤️ cho chuỗi thất bản nhất!</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🌀 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="ts-wrap">
+    <header class="topbar ts-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🌀 Tam Sao Thất Bản</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="ts-hud" id="hud">
+      <div class="ts-step" id="step-label">Bước 1</div>
+      <div class="ts-kind" id="kind-label">✍️ Viết câu</div>
+      <div class="ts-timer" id="timer" aria-live="polite">⏱️ --:--</div>
+      <div class="ts-done" id="done-label">0/0 đã nộp</div>
+    </div>
+    <div id="stage"></div>
+    <div class="ts-players" id="players"></div>
+    <div class="ts-log" id="log" aria-live="polite"></div>
+    <div class="ts-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>
