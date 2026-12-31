@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <rect width="120" height="120" rx="24" fill="#FFF3C4"/>
-  <circle cx="34" cy="88" r="15" fill="#FF5A76" stroke="#4A3E5C" stroke-width="3"/>
-  <path d="M34 74 q2 -8 10 -10" fill="none" stroke="#3E7C4F" stroke-width="4" stroke-linecap="round"/>
-  <path d="M86 96 q14 -4 12 -18 q-14 2 -16 14 q0 6 4 4Z" fill="#FFD23F" stroke="#4A3E5C" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 22 a7 7 0 0 1 7 7 c10 3 16 12 16 24 l0 14 l6 10 l-58 0 l6 -10 l0 -14 c0 -12 6 -21 16 -24 a7 7 0 0 1 7 -7Z" fill="#F5B301" stroke="#4A3E5C" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="60" cy="86" r="8" fill="#E8734A" stroke="#4A3E5C" stroke-width="3"/>
-  <path d="M44 44 q4 -8 12 -10" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="chuongtraicay">
+<circle cx="120" cy="120" r="96" fill="#FFFFFF" fill-opacity="0.92"/>
+<circle cx="120" cy="120" r="96" fill="none" stroke="#15112A" stroke-width="5"/>
+<text x="120" y="128" font-size="118" text-anchor="middle" dominant-baseline="central">🔔</text>
 </svg>

@@ -121,7 +121,7 @@ main{max-width:1280px;padding:18px 22px 40px}
   box-shadow:none!important;overflow:visible;border-radius:0!important}
 .tile .art{position:relative;width:100%;aspect-ratio:1/1;height:auto!important;padding:0!important;
   border:2.5px solid var(--tpl-ink);border-radius:24%;overflow:hidden;
-  box-shadow:var(--sh-sm);transition:transform .12s,box-shadow .12s}
+  box-shadow:none;transition:none}
 .tile:nth-child(8n+1) .art{background:#FE8FA2}
 .tile:nth-child(8n+2) .art{background:#FED23E}
 .tile:nth-child(8n+3) .art{background:#7BDFAD}
@@ -130,10 +130,10 @@ main{max-width:1280px;padding:18px 22px 40px}
 .tile:nth-child(8n+6) .art{background:#FD9E44}
 .tile:nth-child(8n+7) .art{background:#4ED0C4}
 .tile:nth-child(8n+8) .art{background:#FE9AE0}
-.tile:hover .art{transform:translateY(-3px);box-shadow:0 7px 0 var(--tpl-ink)}
-.tile:active .art{transform:translateY(2px);box-shadow:0 1px 0 var(--tpl-ink)}
-.tile .art .ic{width:76%;height:76%;max-width:none;object-fit:contain;animation:none;
-  position:absolute;inset:12%;margin:auto}
+.tile:hover .art{transform:none;box-shadow:none}
+.tile:active .art{transform:none;box-shadow:none}
+.tile .art .ic{width:94%;height:94%;max-width:none;object-fit:contain;animation:none!important;transition:none!important;
+  position:absolute;inset:3%;margin:auto}
 .tile .art canvas.riv-cv{width:100%;height:100%!important}
 .tile.bang .art{display:grid;grid-template-columns:repeat(3,1fr)}
 .tile.bang .art img{width:100%;height:100%;object-fit:cover}
@@ -331,3 +331,7 @@ html body main .tile,html body main .tile:hover,html body main .hot-card,html bo
 html body main .tile .art{aspect-ratio:1/1!important;height:auto!important;overflow:hidden}
 html body main .tile .art .ic{width:100%!important;height:100%!important;inset:0!important;object-fit:cover}
 @media(max-width:640px){html body main .sec-head .filter{flex-wrap:nowrap!important;overflow-x:auto!important}html body main .sec-head .psel select{max-width:150px!important}}
+
+/* icon tinh, khong animation, khong gach/bong duoi icon (2026-12-31) */
+.tile .art,.tile:hover .art,.tile:active .art,.hot-card .art{box-shadow:none!important;transform:none!important;animation:none!important;transition:none!important}
+.tile .art img,.hot-card img{animation:none!important;transition:none!important}

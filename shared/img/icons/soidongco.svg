@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <rect width="120" height="120" rx="24" fill="#1E3A34"/>
-  <circle cx="92" cy="28" r="13" fill="#FEE686"/>
-  <circle cx="86" cy="24" r="11" fill="#1E3A34"/>
-  <path d="M0 96 Q30 82 60 94 T120 92 L120 120 L0 120Z" fill="#3E7C4F"/>
-  <path d="M38 44 L30 20 L52 34 M82 44 L90 20 L68 34" fill="#8FA6B8" stroke="#22303C" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 30 C40 30 32 46 36 62 L52 92 Q60 100 68 92 L84 62 C88 46 80 30 60 30Z" fill="#B8C9D6" stroke="#22303C" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="48" cy="56" r="4" fill="#22303C"/><circle cx="72" cy="56" r="4" fill="#22303C"/>
-  <ellipse cx="60" cy="84" rx="8" ry="6" fill="#22303C"/>
-  <path d="M52 92 q8 6 16 0" fill="none" stroke="#22303C" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="soidongco">
+<circle cx="120" cy="120" r="96" fill="#FFFFFF" fill-opacity="0.92"/>
+<circle cx="120" cy="120" r="96" fill="none" stroke="#15112A" stroke-width="5"/>
+<text x="120" y="128" font-size="118" text-anchor="middle" dominant-baseline="central">🌕</text>
 </svg>

@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <rect width="120" height="120" rx="24" fill="#FDE7F1"/>
-  <path d="M28 58 h64 q-4 34 -32 34 q-28 0 -32 -34Z" fill="#FFFDF9" stroke="#4A3E5C" stroke-width="3" stroke-linejoin="round"/>
-  <ellipse cx="60" cy="58" rx="32" ry="8" fill="#B565D8" stroke="#4A3E5C" stroke-width="3"/>
-  <path d="M44 54 q16 -6 32 0" fill="none" stroke="#E84A8A" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="34" cy="34" r="11" fill="#E63946" stroke="#4A3E5C" stroke-width="3"/>
-  <circle cx="60" cy="26" r="11" fill="#FFD23F" stroke="#4A3E5C" stroke-width="3"/>
-  <circle cx="86" cy="34" r="11" fill="#4361EE" stroke="#4A3E5C" stroke-width="3"/>
-  <path d="M60 40 q-5 7 0 11 q5 -4 0 -11Z" fill="#FFD23F" stroke="#4A3E5C" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="phamau">
+<circle cx="120" cy="120" r="96" fill="#FFFFFF" fill-opacity="0.92"/>
+<circle cx="120" cy="120" r="96" fill="none" stroke="#15112A" stroke-width="5"/>
+<text x="120" y="128" font-size="118" text-anchor="middle" dominant-baseline="central">🖌️</text>
 </svg>
