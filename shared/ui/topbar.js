@@ -36,7 +36,7 @@
 
   var header =
     '<header class="nav' + (page === 'game' ? ' game' : '') + '" id="nav"><div class="nav-in">' + /* patch -112: class "game" để CSS xếp lại topbar trên trang game (cao ~72px, không ô tìm kiếm, menu giữa hơi lệch trái) */
-    '<a class="brand" href="' + homeHref + '" aria-label="GumballZ Boardgame – trang chủ"><span class="wm"><span class="actual-text">&nbsp;GUMBALLZ&nbsp;</span><span aria-hidden="true" class="hover-text">&nbsp;GUMBALLZ&nbsp;</span><span aria-hidden="true" class="auto-text">&nbsp;GUMBALLZ&nbsp;</span><small>Boardgame</small></span></a>' + /* patch -124: logo chữ kiểu Uiverse quick-chicken-50 (2 lớp tràn khi hover + sweep RGB tự động), icon MARK đã bỏ */
+    '<a class="brand" href="' + homeHref + '" aria-label="GumballZ Boardgame – trang chủ"><span class="wm"><span class="actual-text">GumballZ</span><span aria-hidden="true" class="hover-text">GumballZ</span><span aria-hidden="true" class="auto-text">GumballZ</span><small>Boardgame</small></span></a>' + /* patch -124: logo chữ kiểu Uiverse quick-chicken-50 (2 lớp tràn khi hover + sweep RGB tự động), icon MARK đã bỏ */
     '<form class="nav-search" id="nav-search" role="search"><input id="gq-top" type="search" placeholder="🔎 Tìm game…" aria-label="Tìm game theo tên" autocomplete="off"></form>' +
     '<nav class="links" aria-label="Điều hướng">' +
     navA(homeHref, 'Trang chủ', page === 'home') +

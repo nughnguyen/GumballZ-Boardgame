@@ -114,3 +114,72 @@ header.nav.game .links{justify-content:center}
 
 /* 🧱 Bento × Neo-brutalism: thanh trên viền dày, bóng cứng */
 header,.topbar,.nav{border-bottom:3px solid var(--ink)!important}
+
+/* ===== Navbar theo mẫu user gửi (2026-12-31): nền lavender, logo chữ đậm,
+   pill trắng viền mực bóng cứng, đăng nhập hồng, active đen. Desktop + mobile. ===== */
+header.nav{background:#ECE9FE;border-bottom:0;box-shadow:none}
+header.nav.stuck{box-shadow:0 2px 0 #15112A}
+.nav-in{max-width:1280px;padding:14px 22px 10px;gap:12px;flex-wrap:wrap}
+.brand .wm{font:800 25px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:0;
+  text-transform:none;color:#15112A;-webkit-text-stroke:0}
+.brand .wm .actual-text{color:#15112A;-webkit-text-stroke:0}
+.brand .wm .hover-text,.brand .wm .auto-text{display:none}
+.nav-search{flex:1 1 240px;max-width:420px;margin:0}
+.nav-search input{min-height:46px;border:2.5px solid #15112A;border-radius:999px;
+  background:#fff;color:#15112A;font:600 14.5px "Be Vietnam Pro",sans-serif;
+  padding:0 18px;box-shadow:0 3px 0 #15112A}
+.nav-search input::placeholder{color:#5B5470}
+.nav-search input:hover,.nav-search input:focus{border:2.5px solid #15112A;
+  box-shadow:0 3px 0 #15112A;background:#fff}
+.links{gap:8px;flex:none;margin-left:auto}
+.links a,.links button{font:800 14.5px "Be Vietnam Pro",sans-serif;color:#15112A;
+  background:#fff;border:2.5px solid #15112A;border-radius:999px;padding:9px 16px;
+  box-shadow:0 3px 0 #15112A;transition:transform .12s,box-shadow .12s}
+.links a:hover,.links button:hover{background:#FED23E;color:#15112A;
+  transform:translateY(-2px);box-shadow:0 5px 0 #15112A}
+.links a:active,.links button:active{transform:translateY(2px);box-shadow:0 1px 0 #15112A}
+.links a.active,.links a[aria-current="page"],.links button.active{
+  background:#15112A;color:#fff}
+.nav-ind{display:none}
+.acct{gap:8px}
+.setbtn,.themebtn{width:44px;height:44px;border:2.5px solid #15112A;background:#fff;
+  color:#15112A;box-shadow:0 3px 0 #15112A}
+.xupill{min-height:44px;border:2.5px solid #15112A;background:#FED23E;color:#15112A;
+  box-shadow:0 3px 0 #15112A;font:800 14px "Be Vietnam Pro",sans-serif;padding:0 16px}
+.loginbtn,.acct .ac-btn{border:2.5px solid #15112A!important;background:#FE9AE0!important;
+  color:#15112A!important;border-radius:999px!important;box-shadow:0 3px 0 #15112A!important;
+  font:800 14.5px "Be Vietnam Pro",sans-serif!important;min-height:44px;padding:0 18px;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.tabbar{background:#fff;border-top:2.5px solid #15112A;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+.tabbar button,.tabbar a{border-radius:14px;color:#15112A;min-height:54px;
+  font-family:"Be Vietnam Pro",sans-serif}
+.tabbar button span,.tabbar a span{font:800 11.5px "Be Vietnam Pro",sans-serif}
+.tabbar button:hover,.tabbar a:hover{background:#ECE9FE;color:#15112A}
+.tabbar [aria-current="page"]{background:#15112A;color:#fff}
+.tab-ind{display:none}
+@media (max-width:1150px){
+  .links{display:none}
+  .tabbar{display:flex}
+}
+@media (max-width:640px){
+  .nav-in{padding:12px 14px 8px;gap:8px}
+  .brand .wm{font-size:22px}
+  .nav-search{order:3;flex:1 1 100%;max-width:none}
+  .nav-search input{min-height:44px}
+  .acct{margin-left:auto}
+  .setbtn{display:none}
+  .themebtn{width:40px;height:40px}
+  .xupill{min-height:40px;padding:0 12px}
+  .loginbtn,.acct .ac-btn{min-height:40px;padding:0 14px;font-size:13.5px!important}
+  .acct .ac-btn span:not(.ac-lv){display:none}
+}
+header.nav{background:#ECE9FE!important;border-bottom:0!important}
+.brand .wm{text-transform:capitalize}
+.links a.active,.links a[aria-current="page"]{color:#fff!important}
+@media (min-width:1151px){
+  .nav-in{flex-wrap:nowrap}
+  .nav-search{max-width:300px}
+  .links a,.links button{padding:8px 13px;font-size:13.5px}
+  .acct{flex:none}
+}
