@@ -456,3 +456,12 @@ html body main .rooms-tools{margin-left:auto;flex:none}
 html body main .sk-lines{flex:1}
 html body main .rooms-top h2{flex:none;white-space:nowrap}
 html body main .rooms-tools{flex-wrap:nowrap}
+
+/* logo moi hoan toan (2026-12-31) */
+html body .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important}
+html body .brand-logo{width:42px;height:42px;flex:none;display:block}
+html body .brand .wm{font:800 24px/1 "Be Vietnam Pro",sans-serif;letter-spacing:0;text-transform:none;color:#15112A;-webkit-text-stroke:0}
+html body .brand .wm .actual-text{color:#15112A;-webkit-text-stroke:0}
+html body .brand .wm b{color:#8B6BFD}
+html body .brand .wm small{display:block;font:800 10px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:3.5px;text-transform:uppercase;color:#6B6584;margin-top:2px}
+@media(max-width:640px){html body .brand-logo{width:36px;height:36px}html body .brand .wm{font-size:20px}}
