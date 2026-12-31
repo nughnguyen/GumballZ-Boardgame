@@ -577,3 +577,18 @@ html[data-theme="dark"] .hero-yellow,html[data-theme="dark"] .hero-yellow b{colo
 html[data-theme="dark"] .hero-mint,html[data-theme="dark"] .hero-mint b{color:#0B2E1F!important}
 html[data-theme="dark"] .games-search input{background:#241D42;color:#F4F1FF;border-color:#463C68;box-shadow:0 3px 0 #0B0817}
 html[data-theme="dark"] .recshelf,html[data-theme="dark"] .newshelf,html[data-theme="dark"] .favshelf{background:#241D42!important;color:#F4F1FF;border-color:#463C68}
+
+/* ui-fix-dot3b: pill sang trong dark mode giu chu toi */
+html[data-theme="dark"] .rooms-all,html[data-theme="dark"] .shelf-all,
+html[data-theme="dark"] .rooms-filter button,html[data-theme="dark"] #rooms-refresh,
+html[data-theme="dark"] .hot-nav{background:#241D42!important;color:#F4F1FF!important;border-color:#463C68!important}
+html[data-theme="dark"] .rooms-filter button[aria-pressed="true"]{background:#FED23E!important;color:#15112A!important;border-color:#15112A!important}
+html[data-theme="dark"] .random-btn,html[data-theme="dark"] .code-row button,
+html[data-theme="dark"] #clear-filter{background:#FED23E!important;color:#15112A!important;border-color:#15112A!important}
+html[data-theme="dark"] .bstat{color:#15112A!important;border-color:#15112A}
+html[data-theme="dark"] .bs-r{background:#241D42;color:#F4F1FF!important;border-color:#463C68}
+/* dang tim kiem: chi ket qua, an moi ke/carousel/section khac */
+body.searching .hero,body.searching .rooms-sec,body.searching #hot,
+body.searching #newshelf,body.searching #favshelf,body.searching #recshelf,
+body.searching .daily,body.searching .lgcard,body.searching .shelf-h{display:none!important}
+body.searching .tile.off,body.searching .shelf.off{display:none!important}

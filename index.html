@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="./shared/css/footer.css?v=13">
 <link rel="stylesheet" href="shared/css/topbar.css?v=16">
 <link rel="stylesheet" href="shared/css/page-trans.css?v=1">
-<link rel="stylesheet" href="shared/css/template.css?v=15">
+<link rel="stylesheet" href="shared/css/template.css?v=16">
 </head>
 <body>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
@@ -991,7 +991,7 @@ let hotFilled = false; /* đã có game hot thật: skeleton được thay, khô
 let hotPlays = null; /* lượt chơi thật từ máy chủ (/lobby/hot): game chơi nhiều nhất lên Đang hot */
 function drawHotPlays() {
   if (!hotPlays || !hotPlays.length || ls.get('gumballz-hide-online') === '1') return false;
-  $('#hot').hidden = false;
+  if(!document.body.classList.contains('searching')) $('#hot').hidden = false;
   $('#hot-row').innerHTML = hotPlays.map(([g, n], i) => hotCard(g, i, `🔥 ${n.toLocaleString('vi-VN')} lượt chơi`)).join('');
   hotBadges(hotPlays.slice(0, 3).map(([g]) => g));
   hotFilled = true; hotNav(); hotAutoStart(); return true;
@@ -1012,7 +1012,7 @@ function live(lv) {
   hotBadges(hide ? [] : top.filter(([, n]) => n >= 2).slice(0, 3).map(([g]) => g));
   if (hotPlays && hotPlays.length) { drawHotPlays(); }
   else if (top.length && !hide) {
-    $('#hot').hidden = false;
+    if(!document.body.classList.contains('searching')) $('#hot').hidden = false;
     $('#hot-row').innerHTML = top.map(([g, n], i) => hotCard(g, i, `🟢 ${n} người đang chơi`)).join('');
     hotFilled = true;
     hotNav();
@@ -1028,7 +1028,7 @@ function hotFallback() {
   if (!picks.length || hotFilled) return;
   $('#hot-row').innerHTML = picks.map((t, i) => hotCard(t.dataset.game, i, '⭐ Nổi bật')).join('');
   hotFilled = true;
-  $('#hot').hidden = false;
+  if(!document.body.classList.contains('searching')) $('#hot').hidden = false;
   hotNav();
   hotAutoStart();
 }
@@ -1065,7 +1065,8 @@ function applyFilter() {
   const cf = document.getElementById('clear-filter'); if (cf) cf.hidden = !(cat !== 'all' || pf !== 'all' || df !== 'all' || q);
   const soon = document.querySelector('.tile.soon'); if (soon) soon.style.display = cat === 'all' && pf === 'all' && df === 'all' && !q ? '' : 'none';
   const fs = document.getElementById('favshelf'); if (fs) fs.hidden = !(favs.length && cat === 'all' && !q);
-  ['hot','recshelf','newshelf'].forEach(id=>{const e=document.getElementById(id); if(e&&q)e.hidden=true; else if(e&&id!=='hot'&&e.querySelector('.hot-card'))e.hidden=false;});
+  document.body.classList.toggle('searching', !!q);
+  ['hot','recshelf','newshelf','favshelf'].forEach(id=>{const e=document.getElementById(id); if(!e)return; if(q)e.hidden=true; else if(id==='hot'){ if(e.querySelector('.hot-card')&&ls.get('gumballz-hide-online')!=='1')e.hidden=false; } else if(id==='favshelf'){ e.hidden=!favs.length; } else if(e.querySelector('.hot-card'))e.hidden=false;});
   ls.set('gumballz-hub-filter', pf); ls.set('gumballz-hub-cat', cat); ls.set('gumballz-hub-dur', df);
 }
 $$('.filter:not(.dur-filter) button').forEach(x => x.onclick = () => { cat = x.dataset.c; applyFilter(); });
@@ -1085,7 +1086,7 @@ let favs = (json('gumballz-favs') || []).filter(g => tiles.some(t => t.dataset.g
 function drawFavs() {
   tiles.forEach(t => { const b = t.querySelector('.fav-btn'); if (b) { const on = favs.includes(t.dataset.game); b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍'; b.setAttribute('aria-pressed', on); } });
   $('#fav-row').innerHTML = favs.map((g, i) => hotCard(g, i, '❤️ Yêu thích')).join('');
-  const fs = $('#favshelf'); if (fs) fs.hidden = !favs.length;
+  const fs = $('#favshelf'); if (fs) fs.hidden = !favs.length || document.body.classList.contains('searching');
 }
 tiles.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fav-btn'; b.setAttribute('aria-label', 'Yêu thích ' + t.querySelector('h2').textContent);
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); const g = t.dataset.game;
@@ -1167,7 +1168,7 @@ function drawRecs() {
   const catName = { board: 'cờ bàn', card: 'game bài', party: 'tụ tập', other: 'kiểu khác' };
   document.getElementById('rec-why').textContent = hasTaste && topCat ? ` · vì bạn hay chơi ${catName[topCat[0]] || ''}` : ' · game nổi bật & mới lên kệ';
   document.getElementById('rec-row').innerHTML = picks.map((p, i) => hotCard(p.g, i, hasTaste ? '💡 Hợp gu của bạn' : '⭐ Đáng thử')).join('');
-  shelf.hidden = false;
+  shelf.hidden = document.body.classList.contains('searching');
 }
 drawRecs();
 // ⏱ Chip thời lượng trong dòng meta của ô icon vuông
