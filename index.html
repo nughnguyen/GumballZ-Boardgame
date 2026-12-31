@@ -802,7 +802,7 @@
 
   <p class="empty-filter" id="empty-filter">Chưa có game nào hợp với lựa chọn này – thử đổi bộ lọc nha.</p>
 <footer class="gmf"></footer>
-<script src="./shared/ui/footer.js?v=34"></script>
+<script src="./shared/ui/footer.js?v=35"></script>
 </main>
 <script>
 // tên game dài (vd. "Tiến Lên miền Nam") thì thu nhỏ cho vừa 1 dòng
@@ -906,8 +906,6 @@ function hotCard(g, i, sub) {
 const hotRow = $('#hot-row');
 function hotNav() {
   const prev = $('#hot-prev'), next = $('#hot-next'); if (!prev || !next) return;
-  const noOverflow = hotRow.scrollWidth <= hotRow.clientWidth + 4;
-  prev.style.display = next.style.display = noOverflow ? 'none' : '';
   prev.disabled = hotRow.scrollLeft <= 4;
   next.disabled = hotRow.scrollLeft + hotRow.clientWidth >= hotRow.scrollWidth - 4;
 }
@@ -1000,7 +998,7 @@ function applyFilter() {
   tiles.forEach(t => { const [lo, hi] = (t.dataset.mins || '5-15').split('-').map(Number);
     const ok = +t.dataset.min <= b && +t.dataset.max >= a && lo <= db && hi >= da && (cat === 'all' || (cat === 'fav' ? favs.includes(t.dataset.game) : t.dataset.cat === cat)) && (!q || fold(t.querySelector('h2').textContent + ' ' + t.dataset.game).includes(q));
     t.classList.toggle('off', !ok); if (ok) t.style.setProperty('--i', shown++); });
-  for (const [c] of CATS) { const n = tiles.filter(t => t.dataset.cat === c && !t.classList.contains('off')).length; const sh = shelfEls[c]; sh.classList.toggle('off', ((cat !== 'all' && cat !== 'fav' && cat !== c)) || !n); sh.querySelector('.shelf-h b').textContent = n; }
+  for (const [c] of CATS) { const n = tiles.filter(t => t.dataset.cat === c && !t.classList.contains('off')).length; const sh = shelfEls[c]; sh.classList.toggle('off', ((cat !== 'all' && cat !== 'fav' && cat !== c)) || !n); sh.querySelector('.shelf-h b').textContent = n; const sa=sh.querySelector('.shelf-all'); if(sa)sa.textContent='Xem cả '+n+' ›'; }
   $$('.filter:not(.dur-filter) button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
   $$('.dur-filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === df));
   $('#pf').value = pf; $('#empty-filter').style.display = shown ? 'none' : 'block';
@@ -1136,6 +1134,12 @@ drawRecs();
   }
   if (dailyEl) { new MutationObserver(() => checkDaily()).observe(dailyEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); checkDaily(); }
 }
+
+
+// ⏱ Chip thời lượng trong dòng meta của ô icon vuông
+tiles.forEach(t=>{ const mins=t.dataset.mins; if(!mins||t.querySelector('.dur-chip'))return;
+  const [a,b2]=mins.split('-'); const c=document.createElement('span'); c.className='dur-chip';
+  c.textContent=' · ⏱'+(a===b2?a+'′':a+'–'+b2+'′'); const tg=t.querySelector('.tags'); if(tg)tg.append(c); });
 
 applyFilter();
 if (_q) document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
