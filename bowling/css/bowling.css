@@ -1,0 +1,78 @@
+/* 🎳 Bowling — đường băng gỗ, pin trắng vạch đỏ, bóng lăn có
+   hoạt hình, thanh trượt ngắm/lực/xoáy to dễ chạm. Điện thoại:
+   điều khiển dính đáy. */
+.bw-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.bw-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.bw-topbar .back-hub { position: static; flex: none; }
+.bw-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.bw-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: bwbounce 1.6s ease-in-out infinite; }
+@keyframes bwbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD */
+.bw-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.bw-frame, .bw-turn, .bw-score { font-weight: 900; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 14px; }
+.bw-turn { background: #dbeafe; }
+.bw-score { background: #ffeec2; }
+
+/* đường băng */
+.bw-stage { max-width: 520px; margin: 0 auto 12px; }
+.bw-lane { position: relative; height: clamp(340px, 62vw, 470px); border: 4px solid #2a2340; border-radius: 22px; box-shadow: 5px 5px 0 rgba(42,35,64,.2); overflow: hidden;
+  background:
+    linear-gradient(90deg, #334155 0 9%, transparent 9% 91%, #334155 91% 100%),
+    repeating-linear-gradient(90deg, #e8b06a 0 34px, #dfa355 34px 68px),
+    #e8b06a; }
+.bw-pins { position: absolute; left: 0; right: 0; top: 0; height: 46%; }
+.bw-pin { position: absolute; width: 34px; height: 62px; transform: translate(-50%, -50%); transition: transform .45s ease, opacity .45s ease; }
+.bw-pin svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 0 rgba(42,35,64,.25)); }
+.bw-pin.fallen { transform: translate(-50%, -38%) rotate(96deg); opacity: .25; }
+.bw-ball { position: absolute; width: 52px; height: 52px; border-radius: 50%; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: radial-gradient(circle at 32% 28%, #93c5fd 0 12%, #2563EB 42%, #1e3a8a 100%);
+  border: 3px solid #2a2340; box-shadow: inset -8px -10px 0 rgba(0,0,0,.25), 0 4px 0 rgba(42,35,64,.25); }
+.bw-ball::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(10,10,30,.55); top: 14px; left: 22px; box-shadow: 11px 4px 0 rgba(10,10,30,.55), 4px 12px 0 rgba(10,10,30,.55); }
+.bw-ball.rolling { transition: bottom .85s cubic-bezier(.3,.6,.6,1), left .85s ease-in, transform .85s ease-in; }
+.bw-label { position: absolute; left: 0; right: 0; top: 47%; text-align: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(24px, 6vw, 38px); color: #2a2340; text-shadow: 2px 2px 0 #fffdf5; pointer-events: none; }
+
+/* điều khiển ngắm/lực/xoáy */
+.bw-controls { max-width: 640px; margin: 0 auto 14px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 20px; box-shadow: 4px 4px 0 rgba(42,35,64,.2); padding: 12px 16px; }
+.bw-slider { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 16px; margin: 8px 0; }
+.bw-slider span { flex: none; width: 118px; }
+.bw-slider b { background: #2a2340; color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 14px; }
+.bw-slider input[type="range"] { flex: 1; height: 34px; accent-color: #2563EB; touch-action: pan-y; }
+.bw-slider input[type="range"]:disabled { opacity: .4; }
+.bw-btns { display: flex; gap: 12px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-top: 10px; }
+#btn-throw, #btn-next { min-height: 60px; font-size: 20px; padding: 8px 30px; }
+.bw-btns .btn { align-self: center; }
+
+/* bảng điểm */
+.bw-cards { display: flex; flex-direction: column; gap: 10px; max-width: 820px; margin: 0 auto 12px; }
+.bw-card { background: #fffdf5; border: 3px solid rgba(42,35,64,.5); border-radius: 16px; padding: 8px 10px; }
+.bw-card.me { border-color: #2a2340; background: #eaf6e3; }
+.bw-card.now { border-color: #2563EB; box-shadow: 3px 3px 0 rgba(37,99,235,.3); }
+.bw-card.out { opacity: .45; filter: grayscale(.7); }
+.bw-card-head { display: flex; gap: 10px; font-weight: 900; font-size: 15px; margin-bottom: 6px; }
+.bw-card-head .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bw-frames { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.bw-f { border: 2px solid rgba(42,35,64,.45); border-radius: 10px; text-align: center; padding: 3px 1px; background: #fff; min-width: 0; }
+.bw-f.cur { border-color: #2563EB; background: #dbeafe; }
+.bw-f .rolls { font-weight: 900; font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+.bw-f .cum { font-weight: 800; font-size: 13px; color: #5b2a86; min-height: 16px; }
+.bw-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.bw-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.bw-log .win { color: #1c7c3c; font-weight: 900; }
+.bw-log .out { color: #b3232a; font-weight: 800; }
+.bw-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .bw-wrap { padding: 8px 6px 240px; }
+  .bw-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; border-radius: 20px 20px 0 0; border-bottom: 0; margin: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .bw-slider span { width: 104px; font-size: 15px; }
+  .bw-slider { margin: 4px 0; }
+  #btn-throw, #btn-next { flex: 1; min-height: 56px; }
+  .bw-pin { width: 28px; height: 52px; }
+  .bw-f .rolls { font-size: 12px; }
+  .bw-f .cum { font-size: 11px; }
+}

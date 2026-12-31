@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rạp Phim online – xem YouTube chung, đồng bộ phát/tua, 1–30 người | GumballZ Boardgame</title>
+<meta name="description" content="Rạp Phim online miễn phí: dán link YouTube, cả phòng 1–30 người xem chung đồng bộ phát, tạm dừng và tua, thả reaction bắp rang, đề xuất video và bỏ phiếu chọn video chiếu tiếp.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/rapphim/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rạp Phim online – xem YouTube chung, đồng bộ phát/tua, 1–30 người | GumballZ Boardgame">
+<meta property="og:description" content="Dán link YouTube, mời bạn vào rạp xem chung — đồng bộ từng giây, reaction bay đầy màn hình!">
+<meta property="og:url" content="https://gumballzgames.vercel.app/rapphim/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/rapphim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/rapphim.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'rapphim', name: 'Rạp Phim', gid: 'rapphim', color: '#8E2E4F', icon: '🎬' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>🍿</span><span class="hero-mid">🎬</span><span>🎞️</span></div>
+    <h1 class="logo" translate="no">Rạp <span>Phim</span></h1>
+    <p class="tag">Dán link YouTube, cả rạp <b>xem chung đồng bộ</b> từng giây 🍿</p>
+    <p class="note">Thả reaction, đề xuất video, bỏ phiếu chọn phim chiếu tiếp.</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ xem</span></label>
+    <div class="seg">
+      <button type="button" data-mode="solo" aria-pressed="false">🎟️ Một mình</button>
+      <button type="button" data-mode="ambient" aria-pressed="false">🍿 Khán giả máy</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số ghế trong rạp (bạn + khán giả máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+        <button type="button" data-count="12" aria-pressed="false">12</button>
+        <button type="button" data-count="20" aria-pressed="false">20</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🎬 Mở rạp</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo rạp online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo rạp rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — rạp tối đa 30 ghế.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách dùng</button>
+      <a class="chip" href="huong-dan/">📜 Hướng dẫn chi tiết</a>
+    </div>
+    <p class="note">1–30 người · video nhúng chính thức từ YouTube (youtube-nocookie), game không lưu trữ video · đồng bộ phát/tạm dừng/tua, tự sửa lệch.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Khán giả <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🎬 Chủ rạp dán link YouTube để chiếu; cả rạp xem <b>đồng bộ</b> phát/tạm dừng/tua.</li>
+          <li>🍿 Thả reaction và câu mẫu sẵn cho vui — ghế của bạn sẽ nổi lên.</li>
+          <li>📋 Ai cũng đề xuất video vào hàng chờ và 👍 bỏ phiếu; video nhiều phiếu chiếu trước.</li>
+          <li>🎛️ Chủ rạp chọn: chỉ chủ rạp điều khiển, hoặc ai cũng điều khiển được.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ rạp mở màn…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🎬 Mở màn</button></div>
+  </div>
+</section>
+
+<!-- RẠP CHIẾU -->
+<section id="screen-game" class="screen">
+  <div class="rp-wrap">
+    <header class="topbar rp-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🎬 Rạp Phim</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời rạp · về trang chủ" aria-label="Rời rạp, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh giao diện" aria-label="Âm thanh giao diện">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký rạp" aria-label="Nhật ký rạp">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách dùng" aria-label="Cách dùng">📖</button>
+        <button class="chip" id="btn-close-cinema" title="Đóng rạp, chốt buổi xem" style="display:none">🚪 Đóng rạp</button>
+      </div>
+    </header>
+    <div class="rp-now" id="now"></div>
+    <div class="rp-stage" id="stage">
+      <div class="rp-screen" id="screen-box">
+        <div class="rp-empty" id="empty">🎬<br><b>Rạp chưa chiếu gì</b><br><span id="empty-hint">Chủ rạp dán link YouTube ở dưới để bắt đầu.</span></div>
+        <iframe id="yt" title="Trình phát YouTube" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none"></iframe>
+        <div class="rp-float" id="float"></div>
+      </div>
+    </div>
+    <div class="rp-controls" id="controls">
+      <button type="button" class="btn" id="btn-back10">⏪ 10s</button>
+      <button type="button" class="btn big pri" id="btn-playpause">▶️ Phát</button>
+      <button type="button" class="btn" id="btn-fwd10">10s ⏩</button>
+      <span class="rp-time" id="time">0:00</span>
+      <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Tua video">
+      <button type="button" class="btn" id="btn-next">⏭️ Chiếu tiếp</button>
+    </div>
+    <div class="rp-seats" id="seats"></div>
+    <div class="rp-reactions" id="reactions"></div>
+    <div class="rp-phrases" id="phrases"></div>
+    <div class="rp-feed" id="feed" aria-live="polite"></div>
+    <form class="rp-form" id="form-set">
+      <label><span>🎞️ Chiếu video mới (link hoặc mã YouTube)</span>
+        <input id="set-url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+      <label><span>Tên gợi nhớ (không bắt buộc)</span>
+        <input id="set-title" maxlength="80" placeholder="vd: Nhạc chill buổi tối" autocomplete="off"></label>
+      <button type="submit" class="btn pri" id="btn-set">🎬 Chiếu</button>
+    </form>
+    <form class="rp-form" id="form-queue">
+      <label><span>📋 Đề xuất vào hàng chờ</span>
+        <input id="queue-url" placeholder="Dán link YouTube…" autocomplete="off"></label>
+      <label><span>Tên gợi nhớ</span>
+        <input id="queue-title" maxlength="80" placeholder="vd: Clip mèo hài" autocomplete="off"></label>
+      <button type="submit" class="btn" id="btn-queue">➕ Đề xuất</button>
+    </form>
+    <h3 class="rp-h">📋 Hàng chờ <small id="queue-count"></small></h3>
+    <div class="rp-queue" id="queue"></div>
+    <div class="rp-log" id="log"></div>
+    <div class="rp-foot">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

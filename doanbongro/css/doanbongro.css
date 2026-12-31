@@ -1,0 +1,74 @@
+/* 🏀 Đoán Bóng Rổ — bảng phản hồi đoán nhân vật: ô xanh khớp,
+   vàng gần đúng, mũi tên ↑↓. Điện thoại: bảng cuộn ngang, ô đoán
+   dính đáy. */
+.gd-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.gd-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.gd-topbar .back-hub { position: static; flex: none; }
+.gd-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.gd-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: gdbounce 1.6s ease-in-out infinite; }
+@keyframes gdbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+.gd-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.gd-pill { font-weight: 900; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 14px; }
+#left-label { background: #ffeec2; }
+.gd-timer { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 4px 14px; min-width: 118px; text-align: center; }
+.gd-timer.low { background: #ffe3e9; color: #b3232a; animation: gdpulse 1s ease-in-out infinite; }
+@keyframes gdpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.gd-mystery { text-align: center; font-weight: 900; font-size: 19px; margin-bottom: 12px; color: #5b2a86; }
+
+.gd-guessbox { display: flex; gap: 10px; max-width: 720px; margin: 0 auto 10px; align-items: stretch; }
+.gd-search { position: relative; flex: 1; }
+.gd-search input { width: 100%; height: 100%; min-height: 56px; font: inherit; font-weight: 700; font-size: 17px; padding: 10px 14px; border: 3px solid #2a2340; border-radius: 16px; box-sizing: border-box; background: #fffdf5; }
+.gd-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 50; background: #fffdf5; border: 3px solid #2a2340; border-radius: 16px; box-shadow: 4px 4px 0 rgba(42,35,64,.22); overflow: hidden; max-height: 320px; overflow-y: auto; }
+.gd-suggest button { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; border-bottom: 1.5px dashed rgba(42,35,64,.18); padding: 9px 14px; cursor: pointer; color: #2a2340; }
+.gd-suggest button:last-child { border-bottom: 0; }
+.gd-suggest button:hover, .gd-suggest button:active { background: #ffeec2; }
+.gd-suggest small { display: block; font-weight: 600; opacity: .72; font-size: 13px; }
+#btn-guess, #d-guess { min-height: 56px; font-size: 19px; padding: 8px 26px; }
+.gd-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+
+.gd-tablewrap { max-width: 860px; margin: 0 auto 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gd-empty { text-align: center; font-weight: 800; color: #5b2a86; padding: 18px 0; }
+.gd-table { border-collapse: separate; border-spacing: 5px; margin: 0 auto; font-weight: 800; font-size: 14px; }
+.gd-table th { font-size: 13px; color: #5b2a86; padding: 2px 6px; white-space: nowrap; }
+.gd-table td { background: #efe9fb; border: 2.5px solid rgba(42,35,64,.45); border-radius: 12px; padding: 8px 10px; text-align: center; min-width: 74px; max-width: 190px; }
+.gd-table td.nm, .gd-table th.nm { text-align: left; white-space: nowrap; background: #fffdf5; border-color: #2a2340; }
+.gd-table td.fb .v { display: block; }
+.gd-table td.fb .s { display: block; font-size: 16px; line-height: 1.1; }
+.gd-table td.fb.eq { background: #b8e986; border-color: #2e7d32; }
+.gd-table td.fb.close { background: #ffe082; border-color: #b8860b; }
+.gd-table td.fb.ne, .gd-table td.fb.up, .gd-table td.fb.down { background: #e8e4f2; }
+.gd-table tr.correct td { background: #b8e986; border-color: #2e7d32; }
+.gd-table tr.latest td { box-shadow: 0 0 0 2.5px #2a2340 inset; }
+
+.gd-players { display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto 12px; }
+.gd-player { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 6px 12px; }
+.gd-player.me { border-color: #2a2340; background: #eaf6e3; }
+.gd-player .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-player.out { opacity: .55; filter: grayscale(.6); }
+.gd-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.gd-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.gd-log .win { color: #1c7c3c; font-weight: 900; }
+.gd-log .out { color: #b3232a; font-weight: 800; }
+.gd-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.gd-target { text-align: center; background: #eaf6e3; border: 3px solid #2e7d32; border-radius: 18px; padding: 14px; margin: 10px 0; }
+.gd-target-name { font-family: 'Baloo 2', sans-serif; font-size: 26px; font-weight: 800; }
+.gd-target-attrs { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-weight: 700; font-size: 14px; margin-top: 6px; }
+.gd-reveal-rows { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.gd-reveal-row { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 6px 12px; }
+.gd-reveal-row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .gd-wrap { padding: 8px 6px 190px; }
+  .gd-table { font-size: 13px; border-spacing: 4px; }
+  .gd-table td { min-width: 64px; padding: 7px 7px; }
+  .gd-guessbox { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,250,238,.97); border-top: 3px solid #2a2340; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); margin: 0; max-width: none; }
+  .gd-suggest { top: auto; bottom: calc(100% + 6px); }
+  .gd-timer { font-size: 19px; min-width: 104px; }
+  .gd-player { font-size: 14px; }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bowling online – ném strike 10 frame, 1–6 người | GumballZ Boardgame</title>
+<meta name="description" content="Bowling online miễn phí: chỉnh ngắm, lực, xoáy rồi ném bóng đổ pin, tính điểm chuẩn strike/spare 10 frame, tối đa 300 điểm. Chơi một mình, đấu máy hoặc phòng 6 người, đường thường và đường khó.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/bowling/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bowling online – ném strike 10 frame, 1–6 người | GumballZ Boardgame">
+<meta property="og:description" content="Chỉnh ngắm, lực, xoáy rồi ném — vào túi pin là STRIKE! Điểm chuẩn tối đa 300.">
+<meta property="og:url" content="https://gumballzgames.vercel.app/bowling/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/bowling.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/bowling.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'bowling', name: 'Bowling', gid: 'bowling', color: '#2563EB', icon: '🎳' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>🎳</span><span class="hero-mid">💥</span><span>🏆</span></div>
+    <h1 class="logo" translate="no">Bowl<span>ing</span></h1>
+    <p class="tag">Chỉnh <b>ngắm, lực, xoáy</b> rồi ném — vào túi pin là <b>STRIKE</b>! 🎳</p>
+    <p class="note">Mẹo: ngắm lệch tâm một chút, lực 75–90, xoáy vừa 10–20 là cú đẹp.</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="solo" aria-pressed="false">🧩 Một mình</button>
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người ném (bạn + máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2</button>
+        <button type="button" data-count="3" aria-pressed="false">3</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="6" aria-pressed="false">6</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🎳 Bắt đầu ném bóng</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — cả phòng tối đa 6 người ném lần lượt 10 frame.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">1–6 người · 10 frame chuẩn strike/spare, frame 10 ném 3 bóng · tối đa 300 điểm · đường thường / đường khó dầu nhiều.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🎯 Chỉnh <b>ngắm / lực / xoáy</b> rồi bấm <b>Ném bóng</b>. Vào túi pin lệch tâm quét đẹp nhất.</li>
+          <li>🎳 <b>Strike</b>: 10 + 2 bóng kế. <b>Spare</b>: 10 + 1 bóng kế. Frame 10 strike/spare được bóng thứ ba.</li>
+          <li>💪 Lực điểm ngọt 75–90, xoáy vừa 10–20. Quá tay bóng rơi rãnh hoặc pin bay qua nhau.</li>
+          <li>🏆 10 frame, tối đa <b>300 điểm</b>. Ba strike liên tiếp là Turkey 🦃!</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🎳 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="bw-wrap">
+    <header class="topbar bw-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🎳 Bowling</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="bw-hud" id="hud">
+      <div class="bw-frame" id="frame-label">Frame 1/10</div>
+      <div class="bw-turn" id="turn-label">🎳 Tới lượt bạn</div>
+      <div class="bw-score" id="score">⭐ 0 điểm</div>
+    </div>
+    <div class="bw-stage" id="stage">
+      <div class="bw-lane" id="lane">
+        <div class="bw-pins" id="pins"></div>
+        <div class="bw-ball" id="ball" aria-hidden="true"></div>
+        <div class="bw-label" id="throw-label"></div>
+      </div>
+    </div>
+    <div class="bw-controls" id="controls">
+      <label class="bw-slider"><span>🎯 Ngắm <b id="aim-val">5</b></span>
+        <input type="range" id="aim" min="-50" max="50" step="1" value="5" aria-label="Ngắm trái phải"></label>
+      <label class="bw-slider"><span>💪 Lực <b id="power-val">84</b></span>
+        <input type="range" id="power" min="0" max="100" step="1" value="84" aria-label="Lực ném"></label>
+      <label class="bw-slider"><span>🌀 Xoáy <b id="spin-val">14</b></span>
+        <input type="range" id="spin" min="-50" max="50" step="1" value="14" aria-label="Độ xoáy"></label>
+      <div class="bw-btns">
+        <button class="btn big pri" id="btn-throw" type="button">🎳 Ném bóng</button>
+        <button class="btn big" id="btn-next" type="button" style="display:none">▶ Tiếp</button>
+        <button class="btn" id="btn-resign" type="button">🏳️ Xin thua</button>
+      </div>
+    </div>
+    <div class="bw-cards" id="cards"></div>
+    <div class="bw-log" id="log" aria-live="polite"></div>
+    <div class="bw-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gấp Giấy Origami online – đua gấp mèo, hạc, máy bay, 1–10 người | GumballZ Boardgame</title>
+<meta name="description" content="Gấp Giấy Origami online miễn phí: cả phòng cùng gấp một hình mẫu mèo/thỏ/máy bay/hạc/thuyền/hoa theo từng bước, kéo điểm gấp tới vòng đích. Chấm độ chính xác + thưởng tốc độ, chơi một mình, đấu máy hoặc phòng 10 người.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/gapgiay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gấp Giấy Origami online – đua gấp mèo, hạc, máy bay, 1–10 người | GumballZ Boardgame">
+<meta property="og:description" content="Kéo điểm gấp tới vòng đích, gấp đúng thứ tự bước — chính xác và nhanh thì nhiều điểm!">
+<meta property="og:url" content="https://gumballzgames.vercel.app/gapgiay/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/gapgiay.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/gapgiay.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'gapgiay', name: 'Gấp Giấy', gid: 'gapgiay', color: '#8B5CF6', icon: '📄' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>🐱</span><span class="hero-mid">📄</span><span>🕊️</span></div>
+    <h1 class="logo" translate="no">Gấp <span>Giấy</span></h1>
+    <p class="tag">Đua gấp <b>origami</b> cùng cả phòng: kéo điểm gấp tới vòng đích, đúng thứ tự bước! ✋</p>
+    <p class="note">Mẹo: kéo chậm lại gần tâm vòng đích rồi mới thả, nếp gấp sẽ đẹp hơn.</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="solo" aria-pressed="false">🧩 Một mình</button>
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người gấp (bạn + máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="6" aria-pressed="false">6</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+        <button type="button" data-count="10" aria-pressed="false">10</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">📄 Bắt đầu gấp giấy</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — cả phòng tối đa 10 người cùng gấp một hình mẫu.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">1–10 người · 5 vòng, mỗi vòng một hình mèo/thỏ/máy bay/hạc/thuyền/hoa… · điểm = 80% chính xác + tối đa 20 thưởng tốc độ · giấy người khác giấu tới lúc lật kết quả.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>📄 Cả phòng gấp <b>cùng một hình mẫu</b> theo từng bước chỉ dẫn.</li>
+          <li>✋ <b>Kéo</b> điểm gấp tới <b>vòng đích</b> rồi thả — sát tâm vòng nhỏ nhất được 100 điểm cho bước đó.</li>
+          <li>✅ Gấp đủ bước bấm <b>Hoàn thành</b> để ăn thưởng tốc độ tối đa 20 điểm.</li>
+          <li>🏆 Điểm vòng = 80% chính xác + tốc độ, tối đa 100. Hết giờ chấm luôn phần đã gấp.</li>
+          <li>🙈 Giấy người khác giấu tới lúc lật kết quả vòng.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">📄 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="gg-wrap">
+    <header class="topbar gg-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>📄 Gấp Giấy</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="gg-hud" id="hud">
+      <div class="gg-round" id="round-label">Vòng 1/5</div>
+      <div class="gg-shape" id="shape-label">📄 Hình mẫu</div>
+      <div class="gg-timer" id="timer" aria-live="polite">⏱️ --:--</div>
+      <div class="gg-score" id="score">⭐ 0 điểm</div>
+    </div>
+    <div class="gg-stepbar" id="stepbar">Bước 1: …</div>
+    <div class="gg-stage" id="stage">
+      <svg id="paper" viewBox="0 0 100 100" role="img" aria-label="Tờ giấy gấp origami"></svg>
+    </div>
+    <div class="gg-steps" id="steps"></div>
+    <div class="gg-controls" id="controls">
+      <button class="btn big pri" id="btn-finish" type="button">✅ Hoàn thành</button>
+      <button class="btn" id="btn-resign" type="button">🏳️ Xin thua</button>
+    </div>
+    <div class="gg-players" id="players"></div>
+    <div class="gg-log" id="log" aria-live="polite"></div>
+    <div class="gg-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>

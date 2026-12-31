@@ -152,6 +152,12 @@ export const GAME_CATALOG = [
   { id: 'phamau', name: 'Pha Màu', min: 1, max: 12, hasBot: true , mins: [5, 8] },
   { id: 'baccarat', name: 'Baccarat', min: 1, max: 8, hasBot: true , mins: [10, 15] },
   { id: 'cotuongup', name: 'Cờ Úp', min: 2, max: 2, hasBot: true , mins: [15, 30] },
+  { id: 'gapgiay', name: 'Gấp Giấy', min: 1, max: 10, hasBot: true , mins: [5, 10] },
+  { id: 'bowling', name: 'Bowling', min: 1, max: 6, hasBot: true , mins: [5, 15] },
+  { id: 'doanbongro', name: 'Đoán Bóng Rổ', min: 1, max: 16, hasBot: true , mins: [3, 10] },
+  { id: 'doanaot', name: 'Đoán Thợ Săn Khổng Lồ', min: 1, max: 16, hasBot: true , mins: [3, 10] },
+  { id: 'traimuadong', name: 'Trại Mùa Đông', min: 2, max: 6, hasBot: true , mins: [15, 30] },
+  { id: 'rapphim', name: 'Rạp Phim', min: 1, max: 30, hasBot: true , mins: [15, 60] },
 ];
 
 export const gameById = id => GAME_CATALOG.find(g => g.id === id) || null;

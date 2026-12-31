@@ -1,0 +1,76 @@
+/* 📄 Gấp Giấy — bàn gấp giấy pastel: tờ giấy SVG to ở giữa,
+   vòng đích + điểm gấp kéo được. Điện thoại: nút Hoàn thành
+   dính đáy. */
+.gg-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.gg-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.gg-topbar .back-hub { position: static; flex: none; }
+.gg-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.gg-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: ggbounce 1.6s ease-in-out infinite; }
+@keyframes ggbounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD */
+.gg-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.gg-round, .gg-shape, .gg-score { font-weight: 900; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 14px; }
+.gg-shape { background: #ece4ff; }
+.gg-score { background: #ffeec2; }
+.gg-timer { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 14px; box-shadow: 3px 3px 0 rgba(42,35,64,.16); padding: 4px 14px; min-width: 118px; text-align: center; }
+.gg-timer.low { background: #ffe3e9; color: #b3232a; animation: ggpulse 1s ease-in-out infinite; }
+@keyframes ggpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.gg-stepbar { text-align: center; font-weight: 900; font-size: 18px; min-height: 26px; margin-bottom: 8px; color: #5b2a86; }
+
+/* tờ giấy */
+.gg-stage { max-width: 520px; margin: 0 auto 12px; }
+#paper { width: 100%; aspect-ratio: 1; display: block; background: linear-gradient(145deg, #fffdf5, #fdf3e3); border: 4px solid #2a2340; border-radius: 22px; box-shadow: 5px 5px 0 rgba(42,35,64,.2); touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; }
+#paper:active { cursor: grabbing; }
+#paper .crease { stroke: #b9a8e8; stroke-width: 0.7; stroke-dasharray: 2.4 1.8; stroke-linecap: round; }
+#paper .folded { stroke: rgba(42,35,64,.45); stroke-width: 0.8; stroke-linecap: round; }
+#paper .fold-dot { fill: #2a2340; }
+#paper .target-ring { fill: rgba(139,92,246,.14); stroke: #8B5CF6; stroke-width: 0.9; }
+#paper .target-core { fill: none; stroke: #8B5CF6; stroke-width: 0.7; }
+#paper .target-dot { fill: #8B5CF6; }
+#paper .handle { fill: #F59E0B; stroke: #2a2340; stroke-width: 1.1; }
+#paper .handle-line { stroke: #F59E0B; stroke-width: 0.8; stroke-dasharray: 1.6 1.4; }
+#paper .shape-emoji { font-size: 15px; text-anchor: middle; dominant-baseline: central; opacity: .9; }
+
+/* dãy bước */
+.gg-steps { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.gg-step { font-weight: 900; font-size: 14px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.45); border-radius: 999px; padding: 4px 12px; }
+.gg-step.now { background: #ece4ff; border-color: #2a2340; }
+.gg-step.done { background: #eaf6e3; border-color: #2a2340; }
+
+/* điều khiển */
+.gg-controls { display: flex; gap: 12px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-bottom: 14px; }
+#btn-finish { min-height: 64px; font-size: 20px; padding: 8px 30px; }
+.gg-controls .btn { align-self: center; }
+
+/* người chơi + nhật ký */
+.gg-players { display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto 12px; }
+.gg-player { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 6px 12px; }
+.gg-player.me { border-color: #2a2340; background: #eaf6e3; }
+.gg-player .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gg-player.out { opacity: .45; filter: grayscale(.7); }
+.gg-log { max-width: 720px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.gg-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.gg-log .win { color: #1c7c3c; font-weight: 900; }
+.gg-log .out { color: #b3232a; font-weight: 800; }
+.gg-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* hộp lật kết quả */
+.gg-reveal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 12px 0; }
+.gg-reveal-cell { text-align: center; font-weight: 800; font-size: 14px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 16px; padding: 10px 6px; }
+.gg-reveal-cell .big { font-size: 30px; line-height: 1.2; }
+
+@media (max-width: 640px) {
+  .gg-wrap { padding: 8px 6px 120px; }
+  .gg-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,250,238,.96); border-top: 3px solid #2a2340; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); margin: 0; }
+  #btn-finish { flex: 1; min-height: 60px; }
+  .gg-timer { font-size: 19px; min-width: 104px; }
+  .gg-stepbar { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .gg-player { font-size: 14px; }
+}

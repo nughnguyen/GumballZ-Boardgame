@@ -1,4 +1,4 @@
-// 🧭 Dữ liệu hướng dẫn trong ván — lô A (ailatrieuphu → covay, 31 game).
+// 🧭 Dữ liệu hướng dẫn trong ván — lô A (ailatrieuphu → covay, 35 game).
 // Format giống shared/ingame-steps.js: glow = nút hành động chính (sáng khi tới lượt),
 // steps = [{sel|txt, t: tiêu đề, d: chữ ngắn}] chỉ từng chỗ cần bấm cho người lần đầu.
 export const STEPS_A = {
@@ -144,6 +144,14 @@ export const STEPS_A = {
       { sel: '#table', t: '🃏 Lật lá giữa bàn', d: 'Tới lượt bạn: chạm 1 lá úp giữa bàn để lật, hoặc hỏi lá <b>nhỏ nhất / lớn nhất</b> của một người chơi.' },
       { txt: 'lật lá nhỏ nhất', t: '❓ Hỏi bài người khác', d: 'Nút hỏi nằm cạnh mỗi người chơi — họ phải lật lá nhỏ nhất hoặc lớn nhất của họ cho bạn xem.' },
       { sel: '#screen-game', t: '🏆 Gom 3 lá cùng số', d: 'Lật được <b>3 lá cùng số</b> là gom thành 1 bộ. Gom đủ số bộ quy định trước là thắng.' },
+    ],
+  },
+  bowling: {
+    glow: ['#controls', '#btn-throw'],
+    steps: [
+      { sel: '#lane', t: '🎳 Đường băng và 10 pin', d: 'Tới lượt bạn, 10 pin dựng ở cuối đường băng. Bảng điểm mọi người ở dưới.' },
+      { sel: '#controls', t: '🎯 Ngắm, lực, xoáy', d: 'Ngắm lệch tâm vào <b>túi pin</b>, lực <b>75–90</b>, xoáy vừa <b>10–20</b> là cú đẹp. Quá tay bóng rơi rãnh!' },
+      { sel: '#btn-throw', t: '💥 Ném bóng', d: 'Bấm <b>Ném bóng</b>, xem pin đổ rồi bấm <b>Tiếp</b>. Strike cộng 2 bóng kế, spare cộng 1 bóng kế.' },
     ],
   },
   camel: {

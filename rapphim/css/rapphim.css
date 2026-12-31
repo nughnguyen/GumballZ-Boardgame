@@ -1,0 +1,84 @@
+/* 🎬 Rạp Phim — rạp tối ấm: màn hình 16:9, ghế khán giả, reaction
+   bay, hàng chờ bỏ phiếu. Điện thoại: reaction dính đáy. */
+.rp-wrap { max-width: 960px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.rp-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.rp-topbar .back-hub { position: static; flex: none; }
+.rp-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.rp-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: rpbob 1.8s ease-in-out infinite; }
+@keyframes rpbob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+.rp-now { text-align: center; font-weight: 900; font-size: 16px; margin-bottom: 10px; color: #5b1f38; }
+
+/* màn hình chiếu */
+.rp-stage { max-width: 880px; margin: 0 auto 10px; }
+.rp-screen { position: relative; aspect-ratio: 16 / 9; background: #17101f; border: 4px solid #2a2340; border-radius: 22px; box-shadow: 6px 6px 0 rgba(42,35,64,.25); overflow: hidden; }
+.rp-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rp-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #f3e8ff; font-size: 20px; text-align: center; padding: 16px; background: radial-gradient(circle at 50% 38%, #3a2347 0%, #17101f 72%); }
+.rp-empty span { font-size: 15px; font-weight: 700; color: #cdb8e8; }
+.rp-float { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.rp-float-item { position: absolute; bottom: 6%; font-size: 34px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.65); animation: rpfloat 2.8s ease-out forwards; white-space: nowrap; }
+@keyframes rpfloat {
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  14% { opacity: 1; transform: translateY(-26px) scale(1.12); }
+  100% { transform: translateY(-46vh) scale(1); opacity: 0; }
+}
+
+/* điều khiển trình chiếu */
+.rp-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: center; max-width: 880px; margin: 0 auto 12px; }
+.rp-controls .btn { min-height: 52px; }
+.rp-controls #btn-playpause { min-width: 150px; font-size: 18px; }
+.rp-time { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; background: #fffdf5; border: 3px solid #2a2340; border-radius: 12px; padding: 6px 12px; min-width: 96px; text-align: center; }
+.rp-controls input[type="range"] { flex: 1 1 180px; min-width: 140px; height: 34px; accent-color: #8e2e4f; cursor: pointer; }
+
+/* ghế khán giả */
+.rp-seats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 880px; margin: 0 auto 12px; }
+.rp-seat { display: flex; align-items: center; gap: 7px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 999px; padding: 4px 12px 4px 5px; font-weight: 800; font-size: 14px; transition: transform .2s ease, background .2s ease; }
+.rp-seat.me { border-color: #2a2340; background: #ffe9f2; }
+.rp-seat.reacting { background: #ffeec2; transform: translateY(-4px) scale(1.05); }
+.rp-seat .nm { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-seat small { color: #5a5470; font-weight: 800; }
+
+/* reaction + câu mẫu + dòng chảy */
+.rp-reactions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 9px; }
+.rp-react { width: 58px; height: 58px; font-size: 30px; border: 3px solid #2a2340; border-radius: 18px; background: #fffdf5; box-shadow: 3px 3px 0 rgba(42,35,64,.2); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.rp-react:active { transform: translateY(3px) scale(1.08); box-shadow: 1px 1px 0 rgba(42,35,64,.2); }
+.rp-phrases { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; max-width: 880px; margin: 0 auto 10px; }
+.rp-feed { max-width: 640px; margin: 0 auto 14px; font-weight: 700; font-size: 14.5px; line-height: 1.55; text-align: center; min-height: 24px; }
+.rp-feed div { padding: 1px 0; }
+
+/* biểu mẫu chiếu / đề xuất */
+.rp-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; max-width: 880px; margin: 0 auto 12px; background: #fffdf5; border: 3px solid rgba(42,35,64,.45); border-radius: 18px; padding: 12px 14px; }
+.rp-form label { flex: 2 1 240px; display: flex; flex-direction: column; gap: 5px; font-weight: 900; font-size: 14px; }
+.rp-form label:nth-child(2) { flex: 1 1 170px; }
+.rp-form input { font: inherit; font-weight: 700; padding: 11px 13px; border: 3px solid #2a2340; border-radius: 13px; background: #fff; color: #2a2340; min-height: 48px; box-sizing: border-box; width: 100%; }
+.rp-form input:disabled { opacity: .5; }
+.rp-form .btn { min-height: 50px; }
+
+/* hàng chờ */
+.rp-h { max-width: 880px; margin: 4px auto 9px; font-family: 'Baloo 2', sans-serif; }
+.rp-queue { display: flex; flex-direction: column; gap: 8px; max-width: 880px; margin: 0 auto 14px; }
+.rp-qitem { display: flex; align-items: center; gap: 11px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 16px; padding: 8px 12px; }
+.rp-qitem .rank { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; width: 28px; text-align: center; flex: none; }
+.rp-qitem img { border-radius: 9px; border: 2px solid rgba(42,35,64,.4); object-fit: cover; flex: none; }
+.rp-qitem .info { flex: 1; display: flex; flex-direction: column; min-width: 0; font-weight: 800; }
+.rp-qitem .info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-qitem .info small { color: #5a5470; font-weight: 700; }
+.rp-qitem .btn { min-height: 46px; flex: none; }
+
+.rp-log { max-width: 880px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.rp-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.rp-log .win { color: #1c7c3c; font-weight: 900; }
+.rp-foot { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .rp-wrap { padding: 8px 6px 120px; }
+  .rp-react { width: 50px; height: 52px; font-size: 26px; }
+  .rp-controls #btn-playpause { min-width: 128px; }
+  .rp-qitem img { width: 52px; height: 39px; }
+  .rp-seat .nm { max-width: 92px; }
+  .rp-float-item { font-size: 27px; }
+}

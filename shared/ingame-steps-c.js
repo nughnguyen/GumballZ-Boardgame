@@ -218,6 +218,14 @@ export const STEPS_C = {
       { sel: '#screen-game', t: '🏁 Về đúng ô 100', d: 'Ai về <b>đúng ô 100</b> trước thì thắng. Thắng thua chủ yếu nhờ may mắn — chúc tung toàn 6!' },
     ],
   },
+  rapphim: {
+    glow: ['#form-set', '#reactions'],
+    steps: [
+      { sel: '#form-set', t: '🎬 Dán link phim', d: 'Chủ rạp dán <b>link YouTube</b> rồi bấm Chiếu — cả rạp vào phim cùng một mốc giây.' },
+      { sel: '#reactions', t: '🍿 Thả reaction', d: 'Bấm emoji hoặc <b>câu mẫu sẵn</b>, reaction bay lên màn hình chiếu.' },
+      { sel: '#queue', t: '📋 Hàng chờ bỏ phiếu', d: 'Đề xuất video và bấm <b>👍</b> — video nhiều phiếu nhất được chiếu tiếp!' },
+    ],
+  },
   resistance: {
     glow: ['#btn-propose'],
     steps: [

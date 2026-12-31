@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FBCFE8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <circle cx="34" cy="36" r="5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="208" cy="52" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="196" cy="204" r="5" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="40" cy="196" r="4" fill="#FFFFFF" opacity="0.55"/>
+  <g stroke="#2A2340" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cánh sau -->
+    <polygon points="122,138 48,38 108,142" fill="#C7D2FE"/>
+    <!-- đuôi -->
+    <polygon points="84,158 28,104 52,96 102,148" fill="#F9A8D4"/>
+    <!-- thân -->
+    <polygon points="62,166 122,118 182,166 122,198" fill="#F472B6"/>
+    <polygon points="122,118 182,166 122,198" fill="#EC4899"/>
+    <!-- cánh trước -->
+    <polygon points="118,142 188,30 146,148" fill="url(#wing)"/>
+    <!-- cổ + đầu -->
+    <polygon points="164,162 196,88 210,96 184,168" fill="#FFFFFF"/>
+    <polygon points="196,88 228,102 204,114" fill="#FDE68A"/>
+  </g>
+  <circle cx="201" cy="97" r="3.6" fill="#2A2340"/>
+</svg>

@@ -1,4 +1,4 @@
-// 🧭 Dữ liệu hướng dẫn trong ván — lô B (31 game). Format như shared/ingame-steps.js:
+// 🧭 Dữ liệu hướng dẫn trong ván — lô B (34 game). Format như shared/ingame-steps.js:
 // STEPS_B[slug] = { glow:[selector hoặc chữ nút hành động chính], steps:[{sel|txt, t, d}] }.
 export const STEPS_B = {
   covua: {
@@ -31,6 +31,22 @@ export const STEPS_B = {
       { sel: '.dp-zone', t: '⚽ Chọn góc sút', d: 'Chạm <b>1 ô trong khung thành</b> để sút vào góc đó. Thủ môn chỉ bay được 1 hướng thôi!' },
       { sel: '#dp-goal', t: '🧤 Tới lượt bắt gôn', d: 'Khi đối thủ sút, bạn chạm ô đoán hướng bóng để <b>cản phá</b>. Đoán đúng hướng là bóng bị đẩy ra.' },
       { sel: '#screen-game', t: '🏆 Loạt sút luân lưu', d: 'Hai bên sút luân phiên, ai <b>vào nhiều hơn</b> sau loạt sút là thắng. Góc cao khó bắt nhưng cũng dễ sút ra ngoài!' },
+    ],
+  },
+  doanaot: {
+    glow: ['#guess-input', '#btn-guess'],
+    steps: [
+      { sel: '#guessbox', t: '🕵️ Gõ tên để đoán', d: 'Gõ tên thợ săn (<b>không cần dấu</b>) rồi bấm gợi ý. Bạn có <b>8 lượt</b> mỗi vòng.' },
+      { sel: '#tablewrap', t: '🟩 Đọc gợi ý', d: '<b>Xanh</b> là khớp, <b>vàng</b> gần đúng, <b>↑</b> đáp án cao hơn, <b>↓</b> đáp án thấp hơn.' },
+      { sel: '#btn-roster', t: '📋 Tra danh sách', d: 'Chưa thuộc 40 thợ săn? Mở <b>Danh sách</b> đối chiếu phe/gia tộc/dạng khổng lồ.' },
+    ],
+  },
+  doanbongro: {
+    glow: ['#guess-input', '#btn-guess'],
+    steps: [
+      { sel: '#guessbox', t: '🕵️ Gõ tên để đoán', d: 'Gõ tên cầu thủ (<b>không cần dấu</b>) rồi bấm gợi ý. Bạn có <b>8 lượt</b> mỗi vòng.' },
+      { sel: '#tablewrap', t: '🟩 Đọc gợi ý', d: '<b>Xanh</b> là khớp, <b>vàng</b> gần đúng, <b>↑</b> đáp án lớn hơn, <b>↓</b> đáp án nhỏ hơn.' },
+      { sel: '#btn-roster', t: '📋 Tra danh sách', d: 'Chưa thuộc 60 cầu thủ? Mở <b>Danh sách</b> đối chiếu thuộc tính, loại trừ dần.' },
     ],
   },
   doandb: {
@@ -102,6 +118,14 @@ export const STEPS_B = {
       { sel: '.rc', t: '🐇 Bốc tay đua', d: 'Chạm vào con vật bạn muốn lấy vào đội. Mỗi con có <b>khả năng riêng</b> ghi ngay trên thẻ — đọc kỹ trước khi chọn!' },
       { sel: '.roll', wait: true, t: '🎲 Tung xúc xắc', d: 'Mỗi chặng tung 1 tay đua chưa dùng. Tới lượt thì bấm <b>tung xúc xắc</b> cho nó chạy về đích.' },
       { sel: '#screen-game', t: '🏁 Về nhất ghi điểm', d: 'Hai tay đua đầu tiên về đích là hết chặng. Sau các chặng, ai <b>nhiều điểm nhất</b> là vô địch!' },
+    ],
+  },
+  gapgiay: {
+    glow: ['#paper', '#btn-finish'],
+    steps: [
+      { sel: '#stepbar', t: '📄 Hình mẫu và bước hiện tại', d: 'Cả phòng gấp <b>cùng một hình</b>. Đọc lời chỉ dẫn của bước hiện tại trên tờ giấy.' },
+      { sel: '#paper', t: '✋ Kéo điểm gấp tới vòng đích', d: '<b>Kéo</b> điểm cam tới <b>vòng đích</b> rồi thả. Sát tâm vòng nhỏ nhất được <b>100 điểm</b> cho bước đó!' },
+      { sel: '#btn-finish', t: '✅ Hoàn thành ăn thưởng tốc độ', d: 'Gấp đủ bước thì bấm <b>Hoàn thành</b> ngay — càng sớm thưởng tốc độ càng nhiều, tối đa 20 điểm.' },
     ],
   },
   ghephinh: {

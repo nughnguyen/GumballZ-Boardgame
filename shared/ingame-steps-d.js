@@ -144,6 +144,14 @@ export const STEPS_D = {
       { sel: '#players', t: '🗑 Đánh lá thừa', d: 'Cuối lượt chọn lá không vào phu nào rồi bấm <b>Đánh lá này</b>. Hết nọc mà chưa ai ù thì hoà.' },
     ],
   },
+  traimuadong: {
+    glow: ['#crisis', '#actions'],
+    steps: [
+      { sel: '#crisis', t: '🚨 Khủng hoảng vòng này', d: 'Trại cần đủ lá <b>đúng loại</b> góp úp mặt. Chọn lá trên tay rồi bấm <b>Góp úp</b> trong lượt của bạn.' },
+      { sel: '#hand', t: '🃏 Bài và mục tiêu bí mật', d: 'Bài trên tay + <b>mục tiêu bí mật</b> chỉ mình bạn thấy. Sống sót hết mùa đông và xong mục tiêu là thắng!' },
+      { sel: '#actions', t: '🎲 Tiêu xúc xắc', d: '🔎 lục đồ, 🧱 xây rào, ⚔️ chống zombie, 🤲 chia sẻ. Cuối vòng còn <b>bỏ phiếu trục xuất</b> kẻ đáng ngờ!' },
+    ],
+  },
   tusac: {
     glow: ['Đánh', 'Tới!'],
     steps: [

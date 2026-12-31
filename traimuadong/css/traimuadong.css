@@ -1,0 +1,73 @@
+/* ❄️ Trại Mùa Đông — trại tuyết xanh lạnh: HUD chỉ số, thẻ khủng
+   hoảng, bài trên tay chạm lớn. Điện thoại: hành động dính đáy. */
+.tmd-wrap { max-width: 920px; margin: 0 auto; padding: 10px 12px 110px; box-sizing: border-box; }
+.tmd-topbar { flex-wrap: wrap; margin-bottom: 10px; }
+.tmd-topbar .back-hub { position: static; flex: none; }
+.tmd-topbar h1 { font-family: 'Baloo 2', sans-serif; font-size: 26px; margin: 0; }
+.tmd-topbar .sp { flex: 1; }
+.hero { font-size: 52px; line-height: 1.15; text-align: center; }
+.hero-mid { display: inline-block; animation: tmdbob 1.8s ease-in-out infinite; }
+@keyframes tmdbob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.12); } }
+.rules-mini { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.55; }
+.rules-mini li { margin: 6px 0; }
+
+/* HUD chỉ số trại */
+.tmd-hud { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+.tmd-stat { font-weight: 900; font-size: 15px; background: #eef6fb; border: 3px solid #2a2340; border-radius: 14px; padding: 6px 12px; }
+.tmd-stat.bad { background: #ffe3e9; color: #b3232a; }
+
+/* khủng hoảng + mục tiêu bí mật */
+.tmd-crisis { max-width: 760px; margin: 0 auto 10px; background: #fff3d6; border: 3.5px solid #2a2340; border-radius: 18px; box-shadow: 4px 4px 0 rgba(42,35,64,.2); padding: 12px 16px; font-weight: 700; line-height: 1.5; }
+.tmd-objective { max-width: 760px; margin: 0 auto 12px; background: #eaf6e3; border: 3px dashed rgba(42,35,64,.55); border-radius: 18px; padding: 10px 16px; font-weight: 700; line-height: 1.5; }
+.tmd-objective.traitor { background: #f3e8ff; border-color: #5b2a86; }
+.tmd-prog { display: inline-block; background: #2a2340; color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-left: 6px; }
+
+/* người chơi */
+.tmd-players { display: flex; flex-direction: column; gap: 6px; max-width: 760px; margin: 0 auto 12px; }
+.tmd-player { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; font-size: 15px; background: #fffdf5; border: 2.5px solid rgba(42,35,64,.5); border-radius: 14px; padding: 7px 12px; cursor: default; }
+.tmd-player.me { border-color: #2a2340; background: #eaf6e3; }
+.tmd-player.turn { border-color: #2e6e8e; box-shadow: 0 0 0 3px rgba(46,110,142,.35); }
+.tmd-player.out { opacity: .45; filter: grayscale(.7); }
+.tmd-player .nm { flex: 1; min-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tmd-player .sub { font-size: 13px; color: #5a5470; font-weight: 700; }
+
+.tmd-turn { text-align: center; font-weight: 900; font-size: 17px; min-height: 26px; margin-bottom: 10px; color: #1d4e66; }
+
+/* bài trên tay */
+.tmd-hand { max-width: 760px; margin: 0 auto 12px; }
+.tmd-hand-title { font-weight: 900; margin-bottom: 7px; }
+.tmd-cards { display: flex; gap: 9px; flex-wrap: wrap; }
+.tmd-card { width: 104px; min-height: 96px; border: 3.5px solid #2a2340; border-radius: 18px; background: #fffdf5; box-shadow: 4px 4px 0 rgba(42,35,64,.2); cursor: pointer; padding: 9px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; color: #2a2340; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.tmd-card .ic { font-size: 36px; line-height: 1.1; }
+.tmd-card small { font-size: 11px; color: #b3232a; font-weight: 900; }
+.tmd-card.need { background: #ffeec2; }
+.tmd-card.on { background: #cdeffd; transform: translateY(-5px); box-shadow: 4px 8px 0 rgba(42,35,64,.25); outline: 3px solid #2e6e8e; }
+.tmd-card:disabled { opacity: .75; cursor: default; }
+
+/* xúc xắc + nút hành động */
+.tmd-actions { max-width: 760px; margin: 0 auto 12px; }
+.tmd-dice { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+.tmd-die { width: 68px; height: 68px; border: 3.5px solid #2a2340; border-radius: 18px; background: #fff; font-size: 42px; line-height: 1; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #2a2340; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tmd-die small { font-size: 12px; font-weight: 900; font-family: 'Baloo 2', sans-serif; }
+.tmd-die.on { background: #cdeffd; outline: 3px solid #2e6e8e; transform: translateY(-4px); }
+.tmd-btns { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
+.tmd-btns .btn { min-height: 54px; font-size: 16px; }
+.tmd-actions .note { text-align: center; margin-top: 8px; }
+
+.tmd-log { max-width: 760px; margin: 0 auto 12px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.tmd-log div { padding: 2px 0; border-bottom: 1px dashed rgba(42,35,64,.15); }
+.tmd-log .win { color: #1c7c3c; font-weight: 900; }
+.tmd-log .out { color: #b3232a; font-weight: 800; }
+.tmd-foot { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .tmd-wrap { padding: 8px 6px 230px; }
+  .tmd-card { width: calc(33.333% - 7px); min-width: 92px; min-height: 90px; }
+  .tmd-card .ic { font-size: 31px; }
+  .tmd-stat { font-size: 13.5px; padding: 5px 9px; }
+  .tmd-actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(238,246,251,.97); border-top: 3px solid #2a2340; padding: 9px 9px calc(9px + env(safe-area-inset-bottom)); margin: 0; max-width: none; }
+  .tmd-actions .note { display: none; }
+  .tmd-die { width: 56px; height: 56px; font-size: 34px; }
+  .tmd-btns .btn { min-height: 50px; font-size: 14.5px; flex: 1 1 30%; }
+  .tmd-player { font-size: 14px; }
+}

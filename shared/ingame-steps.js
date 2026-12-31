@@ -1,4 +1,4 @@
-// 🧭 Dữ liệu hướng dẫn trong ván từng game (dùng bởi shared/ui/ingame-guide.js), đủ 130 game.
+// 🧭 Dữ liệu hướng dẫn trong ván từng game (dùng bởi shared/ui/ingame-guide.js), đủ 136 game.
 // steps: [{sel|txt, t: tiêu đề, d: chữ ngắn}] – chỉ từng chỗ cần bấm cho người lần đầu.
 // glow: selector hoặc chữ của nút hành động chính (sáng lên khi tới lượt). ownTour: game đã có tour riêng.
 import { STEPS_A } from './ingame-steps-a.js?v=1';

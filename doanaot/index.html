@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đoán Thợ Săn Khổng Lồ online – đoán nhân vật bí ẩn trong 8 lượt, 1–16 người | GumballZ Boardgame</title>
+<meta name="description" content="Đoán Thợ Săn Khổng Lồ online miễn phí: đoán nhân vật bí ẩn trong 40 thợ săn tự chế, đọc gợi ý khớp/gần đúng/lớn hơn/nhỏ hơn từng thuộc tính. Chơi một mình, đấu máy hoặc đua cả phòng 16 người, có nhân vật hôm nay chung đề.">
+<link rel="canonical" href="https://gumballzgames.vercel.app/doanaot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đoán Thợ Săn Khổng Lồ online – đoán nhân vật bí ẩn trong 8 lượt, 1–16 người | GumballZ Boardgame">
+<meta property="og:description" content="8 lượt đoán, gợi ý ↑↓ từng thuộc tính — ai phá án nhanh nhất?">
+<meta property="og:url" content="https://gumballzgames.vercel.app/doanaot/">
+<meta property="og:image" content="https://gumballzgames.vercel.app/shared/img/og/doanaot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/brand/apple-touch-icon.png?v=3"><link rel="manifest" href="../manifest.webmanifest?v=6"><meta name="apple-mobile-web-app-title" content="GumballZ Boardgame"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ui/gamekit.css?v=8">
+<link rel="stylesheet" href="css/doanaot.css?v=1">
+<script src="../shared/lib/peerjs.min.js?v=1"></script>
+<link rel="stylesheet" href="../shared/ui/shell.css?v=24">
+<link rel="stylesheet" href="../shared/css/topbar.css?v=9">
+<script>
+window.GAME_META = { game: 'doanaot', name: 'Đoán Thợ Săn Khổng Lồ', gid: 'doanaot', color: '#7A4FA3', icon: '🧱' };
+</script>
+</head>
+<body>
+<script src="../shared/ui/topbar.js?v=9"></script>
+
+<!-- MÀN HÌNH CHÍNH -->
+<section id="screen-home" class="screen active">
+  <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+  <div class="home-card">
+    <div class="hero" aria-hidden="true"><span>🧱</span><span class="hero-mid">🕵️</span><span>⚔️</span></div>
+    <h1 class="logo" translate="no">Đoán <span>Thợ Săn</span></h1>
+    <p class="tag">Một thợ săn bí ẩn sau <b>bức tường GumballZ</b> trong 40 nhân vật tự chế. Đoán tên, đọc gợi ý phe/gia tộc/dạng khổng lồ và phá án trong <b>8 lượt</b>!</p>
+    <p class="note">Xanh = khớp · vàng = gần đúng · ↑ đáp án lớn hơn · ↓ đáp án nhỏ hơn.</p>
+    <label class="fld"><span>Tên của bạn</span><input id="name" maxlength="16" placeholder="Nhập tên…" autocomplete="nickname"></label>
+    <label class="fld"><span>Chế độ chơi</span></label>
+    <div class="seg">
+      <button type="button" data-mode="solo" aria-pressed="false">🧩 Một mình</button>
+      <button type="button" data-mode="ai-easy" aria-pressed="false">🤖 Máy Dễ</button>
+      <button type="button" data-mode="ai-hard" aria-pressed="false">🧠 Máy Khó</button>
+      <button type="button" data-mode="online" aria-pressed="false">🌐 Online</button>
+    </div>
+    <div id="count-box">
+      <label class="fld"><span>Số người đua (bạn + máy)</span></label>
+      <div class="seg" id="count-seg">
+        <button type="button" data-count="2" aria-pressed="false">2</button>
+        <button type="button" data-count="4" aria-pressed="false">4</button>
+        <button type="button" data-count="8" aria-pressed="false">8</button>
+        <button type="button" data-count="12" aria-pressed="false">12</button>
+        <button type="button" data-count="16" aria-pressed="false">16</button>
+      </div>
+    </div>
+    <div id="local-box">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-start">🧱 Bắt đầu đoán</button>
+        <button class="btn big" id="btn-daily">📅 Thợ săn hôm nay</button>
+        <button class="btn" id="btn-roster-home">📋 Danh sách 40 thợ săn</button>
+      </div>
+    </div>
+    <div id="online-box" style="display:none">
+      <div class="btn-col">
+        <button class="btn big pri" id="btn-create">🌐 Tạo phòng online</button>
+        <div class="join-row"><input id="join-code" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="btn" id="btn-join">Vào</button></div>
+      </div>
+      <p class="note">Tạo phòng rồi gửi mã 5 ký tự (hoặc link mời) cho bạn — cả phòng tối đa 16 người đua đoán cùng một nhân vật bí ẩn.</p>
+    </div>
+    <div class="home-tools">
+      <button class="chip" id="btn-guide-home">📖 Cách chơi</button>
+      <a class="chip" href="huong-dan/">📜 Luật chi tiết</a>
+    </div>
+    <p class="note">1–16 người · 8 lượt đoán mỗi vòng · đoán đúng lượt 1 được 90 điểm, đúng đầu tiên trong phòng +10 · dữ liệu tự chế GumballZ, không dùng người thật.</p>
+  </div>
+</section>
+
+<!-- PHÒNG CHỜ ONLINE -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby">
+    <div class="lobby-head">
+      <button class="chip" id="btn-leave-lobby">← Thoát</button>
+      <div class="code-box" id="code-box">Mã phòng <b id="room-code">…</b> <button class="chip" id="btn-copy">Sao chép link</button></div>
+    </div>
+    <div class="lobby-grid">
+      <div class="panel">
+        <h3>Người chơi <small id="pcount"></small></h3>
+        <ul id="plist" class="plist"></ul>
+        <div id="add-box"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="panel">
+        <h3>Luật nhanh</h3>
+        <ul class="rules-mini">
+          <li>🕵️ Cả phòng đoán <b>cùng một nhân vật bí ẩn</b>, mỗi người <b>8 lượt</b> riêng.</li>
+          <li>🟩 Xanh = khớp · 🟨 vàng = gần đúng · <b>↑</b> đáp án lớn hơn · <b>↓</b> đáp án nhỏ hơn.</li>
+          <li>⭐ Đúng ở lượt k được <b>(10−k)×10</b> điểm; đúng <b>đầu tiên</b> trong phòng +10.</li>
+          <li>📋 Chưa thuộc danh sách thì mở <b>Danh sách</b> xem thuộc tính — suy luận thôi!</li>
+        </ul>
+      </div>
+    </div>
+    <p class="wait" id="wait-msg">Đang chờ chủ phòng bắt đầu…</p>
+    <div class="start-bar"><button class="btn big pri" id="btn-start-online">🧱 Bắt đầu chơi</button></div>
+  </div>
+</section>
+
+<!-- VÁN CHƠI -->
+<section id="screen-game" class="screen">
+  <div class="gd-wrap">
+    <header class="topbar gd-topbar">
+      <a class="back-hub gumballz-chip" href="../" aria-label="Về trang chủ GumballZ Boardgame" title="Về trang chủ GumballZ Boardgame"><img src="../favicon.svg?v=3" alt="" width="26" height="26"><span>GumballZ</span></a>
+      <h1>🧱 Đoán Thợ Săn Khổng Lồ</h1>
+      <span class="sp"></span>
+      <div class="tools">
+        <button class="chip ic" id="btn-leave" title="Rời ván · về trang chủ" aria-label="Rời ván, về trang chủ">🏠</button>
+        <button class="chip ic" id="btn-sound" title="Âm thanh" aria-label="Âm thanh">🔊</button>
+        <button class="chip ic" id="btn-log" title="Nhật ký ván chơi" aria-label="Nhật ký ván chơi">📜</button>
+        <button class="chip ic" id="btn-guide" title="Cách chơi" aria-label="Cách chơi">📖</button>
+        <button class="chip" id="btn-new" title="Ván mới">🆕 Ván mới</button>
+      </div>
+    </header>
+    <div class="gd-hud" id="hud">
+      <div class="gd-pill" id="round-label">Vòng 1/3</div>
+      <div class="gd-pill" id="left-label">🎯 Còn 8 lượt</div>
+      <div class="gd-timer" id="timer" aria-live="polite">⏱️ --:--</div>
+      <div class="gd-pill" id="score">⭐ 0 điểm</div>
+    </div>
+    <div class="gd-mystery" id="mystery">❓ Thợ săn bí ẩn đang chờ bạn phá án…</div>
+    <div class="gd-guessbox" id="guessbox">
+      <div class="gd-search">
+        <input id="guess-input" placeholder="Gõ tên nhân vật (không cần dấu)…" autocomplete="off" aria-label="Gõ tên nhân vật">
+        <div class="gd-suggest" id="suggest" style="display:none"></div>
+      </div>
+      <button class="btn big pri" id="btn-guess" type="button">🕵️ Đoán</button>
+    </div>
+    <div class="gd-controls">
+      <button class="btn" id="btn-roster" type="button">📋 Danh sách</button>
+      <button class="btn" id="btn-giveup" type="button">🏳️ Bỏ cuộc vòng này</button>
+    </div>
+    <div class="gd-tablewrap" id="tablewrap"></div>
+    <div class="gd-players" id="players"></div>
+    <div class="gd-log" id="log" aria-live="polite"></div>
+    <div class="gd-actions">
+      <a class="chip" href="huong-dan/">📖 Hướng dẫn chi tiết</a>
+      <a class="chip" href="../" id="btn-home-bottom">🏠 Về trang chủ</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/main.js?v=1"></script>
+<script type="module" async src="../shared/ui/homebtn.js?v=71"></script>
+<script type="module" async src="../shared/ui/homesplit.js?v=1"></script>
+<script type="module" async src="../shared/ui/feel.js?v=57"></script>
+</body>
+</html>
