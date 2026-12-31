@@ -4,6 +4,8 @@ Nhật ký thay đổi của dự án. Mỗi lần hoàn thành một yêu cầu
 
 ## Unreleased
 
+- Tam Sao Thất Bản (game thứ 137, từ mục Mới ra lò boardgamevui) + sửa số Đang online ở footer (footer dựng sau DOMContentLoaded nên script trang chủ bắt hụt phần tử) + tile góp ý gọn đẹp + cài đặt/chế độ tối theo hệ mẫu + bump shell.css v26/neo v24 để giao diện trong game nạp bản mới.
+
 - Xoá hết ảnh hướng dẫn cũ (patch -207): 122 file shared/img/guide/*.webp + 192 file */img/guide/* — đã thay bằng 372 ảnh chụp mới shared/img/guide-new/ ở patch -206, không còn trang/code nào trỏ tới ảnh cũ.
 
 - Trang hướng dẫn ảnh mới đủ 124 game (patch -206): bỏ hết ảnh cũ (thẻ gp-card shared/img/guide + img/guide từng game, xoá file ở patch kế), chụp ảnh MỚI giao diện hiện tại bằng Playwright mobile cho cả 124 game (home → phòng chờ → vào ván, 372 ảnh WebP shared/img/guide-new/), mỗi trang huong-dan thêm mục đầu "🧭 Lần đầu chơi? Cứ làm theo 3 bước này" với 3 ảnh đánh số + bước thao tác trong ván; luật chi tiết giữ nguyên phía sau, SEO/meta/canonical/OG/JSON-LD giữ nguyên. guidepics.js + tutorials.js cũng trỏ sang ảnh mới. Sửa lỗi phaan hiện "Chặng NaN/4" (v.stage là object, lấy v.stage.n). Bump guidepage 7/9→10, guidepics 5→6, tutorials 28→29, tutorial 37→38, feel 57→58, phaan main 1→2. Kiểm PW mobile cangua/typhu/azul huong-dan: mục mới + 3 ảnh + 0 ảnh cũ + 0 lỗi 404. Chưa kiểm: điện thoại thật.
