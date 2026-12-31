@@ -209,3 +209,25 @@ header.nav .nav-in{padding-bottom:10px}
   html.gb-fixed-screens #screen-home{padding-top:14px!important}
   html.gb-fixed-screens #screen-lobby{padding-top:14px!important}
 }
+
+/* topbar khong tran o trang khac (2026-12-31): search co duoc, profile luon du */
+@media(min-width:1151px){
+  header.nav .nav-in{box-sizing:border-box;width:100%;max-width:1440px;padding-left:16px;padding-right:16px;gap:8px;flex-wrap:nowrap}
+  header.nav .brand{flex:0 1 auto;min-width:0}
+  header.nav .nav-search{flex:0 1 210px;min-width:110px;max-width:210px}
+  header.nav .links{flex:1 1 auto;min-width:0;overflow:visible;justify-content:center}
+  header.nav .acct{flex:none;margin-left:0}
+  header.nav .acct .ac-btn{max-width:190px}
+  header.nav .acct .ac-btn span:not(.ac-lv){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(min-width:1151px) and (max-width:1380px){
+  header.nav .nav-search{flex-basis:150px;max-width:150px}
+  header.nav .links a,header.nav .links button{padding:8px 10px;font-size:13px}
+  header.nav .xupill{padding:0 11px}
+  header.nav .setbtn,header.nav .themebtn{width:40px;height:40px}
+  header.nav .loginbtn{padding:0 12px}
+}
+@media(min-width:1151px) and (max-width:1240px){
+  header.nav .nav-search{display:none}
+  header.nav .links a,header.nav .links button{padding:7px 9px}
+}
