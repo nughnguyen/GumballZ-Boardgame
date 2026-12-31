@@ -370,18 +370,7 @@ main{max-width:1240px}
 }
 @media (prefers-reduced-motion:reduce){.tile .art{transition:none}}
 
-/* ===== tính năng + trang trí đợt boardgamevui: gợi ý, credits, confetti, mùa Tết ===== */
 .recshelf .rec-why{font-size:13.5px;font-weight:800;color:var(--muted);text-transform:none;letter-spacing:0}
-.credits-bento{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
-.credit-cell{border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px;background:var(--card);color:var(--ink);text-decoration:none;display:block}
-.credit-cell b{font:800 18px "Baloo 2",Nunito,sans-serif;display:block}
-.credit-cell p{margin:6px 0 0;line-height:1.45}
-.credit-cell small{display:block;margin-top:5px;color:var(--muted);font-weight:700;line-height:1.4}
-.cc-main{background:var(--y1);color:#241A38}
-.cc-main p{color:#241A38}
-a.credit-cell{transition:transform .12s,box-shadow .12s}
-a.credit-cell:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-a.credit-cell:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .confetti-cv{position:fixed;inset:0;z-index:9999;pointer-events:none}
 .playzone{position:relative;overflow:hidden}
 .season-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(90deg,#FF5A60,#FF8FAB);color:#FFFDF9;padding:10px 14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-.6deg)}
@@ -394,6 +383,5 @@ a.credit-cell:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink
 .ss3{bottom:10px;left:12px;font-size:24px;animation-delay:1.4s}
 @keyframes seasonBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .daily-streak{white-space:nowrap;flex:none;background:var(--y1);color:#241A38;border:2px solid var(--ink);border-radius:999px;padding:2px 9px;font:800 12.5px Nunito,sans-serif;box-shadow:2px 2px 0 var(--ink)}
-@media (max-width:900px){.credits-bento{grid-template-columns:1fr 1fr}.cc-main{grid-column:1/-1}}
-@media (max-width:640px){.credits-bento{grid-template-columns:1fr 1fr;gap:10px}.credit-cell{padding:13px;box-shadow:4px 4px 0 var(--ink)}.season-sticker{font-size:22px}.ss2{display:none}.season-banner span{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.season-sticker{animation:none}a.credit-cell{transition:none}}
+@media (max-width:640px){.season-sticker{font-size:22px}.ss2{display:none}.season-banner span{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.season-sticker{animation:none}}
