@@ -192,3 +192,7 @@ header.nav{background:#ECE9FE!important;border-bottom:0!important}
   .acct{flex:none}
 }
 html,body{overflow-x:clip}
+
+/* vien duoi topbar khong bi cat (2026-12-31) */
+.links{padding:3px 2px 8px}
+.nav-in{padding-bottom:10px}

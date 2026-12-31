@@ -510,3 +510,20 @@ html body main .tile .art .ic,html body main .hot-art img{object-fit:cover!impor
   html body .acct .xupill{padding:0 10px}
 }
 @media(min-width:901px){html body .links [data-donate]{display:inline-flex!important}}
+
+/* vien duoi topbar khong bi cat (2026-12-31): hop cuon .links can padding doc
+   de bong cung 3px + vien duoi pill khong bi overflow cat, nav-in du cho duoi */
+html body .links{padding:3px 2px 8px}
+html body .nav-in{padding-bottom:10px}
+@media(min-width:901px){
+  html body .nav-in{padding:10px 18px 10px}
+  html body .links{padding:3px 2px 8px}
+}
+@media(max-width:900px){
+  html body .links{padding:3px 2px 8px}
+  html body .nav-in{padding-bottom:8px}
+}
+@media(max-width:640px){
+  html body .links{padding:3px 2px 8px}
+  html body .nav-in{padding:10px 14px 8px}
+}
