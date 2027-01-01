@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--font-display,"Bungee","Baloo 2",Nunito,sans-serif);ma
 /* màn hình đầu */
 #screen-home{display:none;place-items:center;padding:64px 16px 28px}#screen-home.active{display:grid}
 .home-card{width:min(480px,100%);background:var(--card);border:3px solid var(--ink,var(--ink2));border-radius:20px;padding:22px 22px 18px;box-shadow:3px 3px 0 var(--sh-soft-sm);text-align:center}
-.home-card .hero{height:150px;display:grid;place-items:center;margin:-4px 0 4px}.home-card .hero img{height:100%;max-width:90%;object-fit:contain;animation:gk-bob 3.2s ease-in-out infinite}
+.home-card .hero{height:150px;display:grid;place-items:center;margin:-4px 0 4px;overflow:hidden}.home-card .hero img{height:auto;width:auto;max-height:150px;max-width:min(90%,150px);min-height:0;object-fit:contain;animation:gk-bob 3.2s ease-in-out infinite}
 @keyframes gk-bob{50%{transform:translateY(-8px)}}
 .logo{font-family:var(--font-display,"Bungee","Baloo 2",Nunito,sans-serif);font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:0;color:var(--ink,var(--ink2))}
 .logo span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -85,6 +85,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink,var(--ink2));box-
   #screen-home{padding:14px 12px 20px}
   .home-card{padding:14px 14px 12px}
   .home-card .hero{height:84px}
+  .home-card .hero img{max-height:84px;max-width:min(90%,84px)}
+  #screen-home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .logo{font-size:32px}
   .tag{margin:6px 0 10px;font-size:14.5px}
   .fld{margin-bottom:10px}

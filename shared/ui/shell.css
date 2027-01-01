@@ -31,3 +31,8 @@ html.gumballz-scroll .wm,html.gumballz-scroll .wm *,html.gumballz-scroll .wm *::
 /* 🧱 Bento × Neo-brutalism: nút về trang chủ viền đen dày, bóng cứng */
 .gumballz-chip{border:2.5px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important}
 .gumballz-chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)!important}
+
+/* fix 2027-01-01: anh hero game khong tran de UI + chừa navbar duoi mobile */
+.home-card .hero:not(.dn-hero)>img,.home-card .hero:not(.dn-hero)>svg,.home-card .hero:not(.dn-hero)>canvas{width:auto!important;height:auto!important;max-width:min(90%,150px)!important;max-height:150px!important;min-height:0!important;object-fit:contain}
+@media (max-width:1150px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){.home-card .hero:not(.dn-hero)>img,.home-card .hero:not(.dn-hero)>svg,.home-card .hero:not(.dn-hero)>canvas{max-width:min(90%,84px)!important;max-height:84px!important}}
